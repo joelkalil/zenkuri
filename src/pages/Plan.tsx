@@ -133,7 +133,7 @@ function EntryRow({ item, today, inQueue, onToggleQueue }: {
   const otherFlags = entry.flags?.filter((flag) => flag !== 'risco') ?? [];
 
   return (
-    <li className="grid grid-cols-[4.5rem_minmax(0,1fr)_2.5rem] items-start gap-x-4 gap-y-3 border-b border-gray-800 px-1 py-3 transition-colors hover:bg-gray-850 sm:grid-cols-[4.5rem_minmax(0,1fr)_9.5rem_2.5rem] sm:items-center">
+    <li className="grid grid-cols-[4.5rem_minmax(0,1fr)_2.5rem] items-start gap-x-4 gap-y-3 border-b border-gray-800 px-1 py-3 transition-colors hover:bg-glass-hover sm:grid-cols-[4.5rem_minmax(0,1fr)_9.5rem_2.5rem] sm:items-center">
       <span className={`relative col-start-1 row-start-1 ${done ? 'opacity-60' : ''}`}>
         {game ? <Link to={`/game/${game.appid}`} tabIndex={-1} aria-hidden="true">{cover}</Link> : cover}
       </span>
@@ -165,7 +165,7 @@ function EntryRow({ item, today, inQueue, onToggleQueue }: {
             aria-pressed={inQueue}
             aria-label={inQueue ? t('view.queueRemoveAria', { title: entry.title }) : t('view.queueAddAria', { title: entry.title })}
             title={inQueue ? t('view.inQueue') : t('view.addToQueue')}
-            className={`grid h-10 w-10 place-items-center rounded transition-colors ${inQueue ? 'text-violet-400 hover:bg-gray-850' : 'text-gray-500 hover:bg-gray-850 hover:text-gray-100'}`}
+            className={`grid h-10 w-10 place-items-center rounded transition-colors ${inQueue ? 'text-violet-400 hover:bg-glass-hover' : 'text-gray-500 hover:bg-glass-hover hover:text-gray-100'}`}
           >
             {inQueue ? <ListChecks className="h-[18px] w-[18px]" aria-hidden="true" /> : <ListPlus className="h-[18px] w-[18px]" aria-hidden="true" />}
           </button>

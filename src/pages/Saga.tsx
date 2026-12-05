@@ -20,6 +20,7 @@ import {
   type SagaFlag,
 } from '../types/community';
 import type { Game } from '../types/steam';
+import { useBackdropArt } from '../context/BackdropContext';
 import '../styles/sagas.css';
 
 type EntryStatus = 'done' | 'progress' | 'owned' | 'missing';
@@ -224,6 +225,7 @@ function SagaView({ saga, meta, sagas }: { saga: SagaData; meta: SagaWithMeta['m
   const [artFailed, setArtFailed] = useState(false);
   const heroGame = next?.game ?? owned.find((entry) => entry.game?.heroUrl)?.game ?? null;
   const heroArt = !artFailed && heroGame?.heroUrl ? heroGame.heroUrl : null;
+  useBackdropArt(heroArt);
   const outNumber = String(phases.length + 1).padStart(2, '0');
 
   return (
@@ -312,7 +314,7 @@ function SagaView({ saga, meta, sagas }: { saga: SagaData; meta: SagaWithMeta['m
             <p className="lede -mt-1 mb-3 max-w-3xl" lang={language}>{phase.summary}</p>
             {loading ? (
               <div className="space-y-2">
-                {phase.entries.map((entry) => <div key={entry.appid} className="h-20 animate-pulse rounded-sm bg-gray-900" />)}
+                {phase.entries.map((entry) => <div key={entry.appid} className="h-20 animate-pulse rounded-sm bg-glass-fill" />)}
               </div>
             ) : (
               <ol>
@@ -352,8 +354,8 @@ export default function Saga() {
   if (loading) {
     return (
       <div className="page" aria-busy="true">
-        <div className="h-28 animate-pulse rounded-sm bg-gray-850" />
-        <div className="h-4 w-2/3 animate-pulse rounded-sm bg-gray-850" />
+        <div className="h-28 animate-pulse rounded-sm bg-glass-fill" />
+        <div className="h-4 w-2/3 animate-pulse rounded-sm bg-glass-fill" />
       </div>
     );
   }

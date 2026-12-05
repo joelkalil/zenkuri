@@ -66,7 +66,7 @@ export function LevelBadge({ level, compact = false }: { level: UserLevel; compa
     return (
       <div
         title={caption}
-        className={`mx-auto grid h-10 w-10 place-items-center rounded bg-gray-900 text-[13px] font-bold tabular-nums ring-1 ${style.ring} ${style.text}`}
+        className={`mx-auto grid h-10 w-10 place-items-center rounded bg-glass-fill text-[13px] font-bold tabular-nums ring-1 ${style.ring} ${style.text}`}
       >
         {level.level}
       </div>

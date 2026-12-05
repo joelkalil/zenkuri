@@ -8,10 +8,10 @@
   .crumb { display: inline-flex; align-items: center; gap: 0.25rem; width: fit-content; min-height: 28px; color: var(--color-gray-400); font-size: 0.8125rem; text-decoration: none; transition: color var(--motion-fast); }
   .crumb:hover { color: var(--color-violet-400); }
 
-  .jogo-head { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto; grid-template-areas: 'cover main stamp numbers' 'cover actions stamp numbers'; gap: 0.5rem 1.25rem; align-items: start; padding: 1rem; border-radius: var(--radius-panel); background: var(--color-gray-900); }
+  .jogo-head { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto; grid-template-areas: 'cover main stamp numbers' 'cover actions stamp numbers'; gap: 0.5rem 1.25rem; align-items: start; padding: 1rem; border-radius: var(--radius-panel); background: var(--glass-panel); box-shadow: inset 0 0 0 1px var(--glass-border); }
   /* art as background: header strip only, low opacity, no gradient */
   .jogo-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: var(--backdrop-opacity); }
-  .jogo-cover { grid-area: cover; width: 72px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius-cover); background: var(--color-gray-850); }
+  .jogo-cover { grid-area: cover; width: 72px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius-cover); background: var(--glass-fill); }
   .jogo-main { grid-area: main; min-width: 0; }
   .jogo-title { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; color: var(--color-gray-100); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .jogo-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1rem; margin-top: 0.25rem; font-size: 0.8125rem; color: var(--color-gray-300); }
@@ -42,7 +42,7 @@
   .trophy-head, .trophy-row { display: grid; grid-template-columns: 2rem 40px minmax(0, 1fr) 6.5rem 5rem 6.5rem 28px; align-items: center; gap: 0 0.875rem; }
   .trophy-head { padding-block: 0.375rem; border-bottom: 1px solid var(--color-gray-800); }
   .trophy-row { min-height: 52px; padding-block: 0.375rem; border-bottom: 1px solid var(--color-gray-800); font-size: 0.8125rem; transition: background var(--motion-fast); }
-  .trophy-row:hover { background: var(--color-gray-850); }
+  .trophy-row:hover { background: var(--glass-hover); }
   .trophy-row[data-platinum="true"] { border-top: 2px solid var(--color-gray-700); }
   .trophy-row .n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-gray-500); }
   .trophy-row .r, .trophy-head .r, .next3-row .r { text-align: right; }

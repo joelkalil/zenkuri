@@ -199,7 +199,7 @@ function ListHead() {
 function SkeletonList() {
   return (
     <div className="space-y-3" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-[72px] rounded-sm bg-gray-850" />)}
+      {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-[72px] rounded-sm bg-glass-fill" />)}
     </div>
   );
 }
@@ -359,7 +359,7 @@ function CuratedList({ gamesByKey, notes }: CuratedListProps) {
               rank={index + 1}
               cover={isSteam
                 ? <StoreCover appid={entry.externalId} title={entry.title} className="h-full w-full" />
-                : <span className="grid h-full w-full place-items-center bg-gray-850 p-1 text-center font-display text-[9px] font-bold leading-tight text-gray-500">{entry.title}</span>}
+                : <span className="grid h-full w-full place-items-center bg-glass-fill p-1 text-center font-display text-[9px] font-bold leading-tight text-gray-500">{entry.title}</span>}
               title={isSteam ? (
                 <a href={steamStoreUrl(entry.externalId)} target="_blank" rel="noopener noreferrer" className="rk-store-link">
                   {entry.title}<ExternalLink className="h-3 w-3 shrink-0" aria-label={t('curated.storeLink')} />
@@ -468,7 +468,7 @@ export default function Rankings() {
 
         <aside className="space-y-8 xl:sticky xl:top-0">
           {historyLoading ? (
-            <div className="h-80 animate-pulse rounded-sm bg-gray-900" />
+            <div className="h-80 animate-pulse rounded-sm bg-glass-fill" />
           ) : (
             <>
               <RecentSection number="02" title={t('recent.platinumsTitle')} subtitle={t('recent.platinumsSubtitle')} items={history.platinums} />

@@ -20,6 +20,10 @@
   --color-zk-complete: var(--zk-complete);
   --color-zk-danger: var(--zk-danger);
   --color-zk-accent-ink: var(--zk-accent-ink);
+  /* glass fills (theme-aware; see --glass-* in the theme blocks) */
+  --color-glass-fill: var(--glass-fill);
+  --color-glass-hover: var(--glass-hover);
+  --color-glass-panel: var(--glass-panel);
 }
 
 :root,
@@ -73,6 +77,9 @@
   --glass-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.7);
   --backdrop-img-filter: blur(48px) saturate(1.35) brightness(0.55);
   --backdrop-scrim: rgb(18 17 16 / 0.55);
+  --glass-fill: rgb(255 255 255 / 0.05);
+  --glass-panel: rgb(255 255 255 / 0.035);
+  --glass-field: rgb(0 0 0 / 0.22);
   --backdrop-ambient: radial-gradient(55% 45% at 12% 8%, rgb(229 83 58 / 0.20), transparent 70%), radial-gradient(45% 40% at 92% 88%, rgb(95 185 138 / 0.10), transparent 70%), #121110;
 }
 
@@ -137,6 +144,9 @@
   --glass-shadow: 0 24px 48px -28px rgb(60 40 20 / 0.35);
   --backdrop-img-filter: blur(48px) saturate(1.1) brightness(1.15);
   --backdrop-scrim: rgb(243 238 228 / 0.6);
+  --glass-fill: rgb(28 26 23 / 0.06);
+  --glass-panel: rgb(255 255 255 / 0.5);
+  --glass-field: rgb(255 255 255 / 0.75);
   --backdrop-ambient: radial-gradient(55% 45% at 12% 8%, rgb(185 58 35 / 0.12), transparent 70%), radial-gradient(45% 40% at 92% 88%, rgb(31 107 68 / 0.08), transparent 70%), #f3eee4;
 }
 

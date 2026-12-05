@@ -1,6 +1,6 @@
-# Zenkuri — Hanko + Strategy Guide
+# Zenkuri — Hanko + Strategy Guide, glass shell
 
-Direction approved on October 20, 2026 (A + C, "Hanko + Strategy Guide"). Fully replaces the "Launcher" direction of October 16, 2026 (launcher frame, Epic blue, status bar). Existing calculations, integrations, data, filters and actions are preserved. Source of truth: the code (`src/index.css`, `src/gallery.css`, `src/styles/`); the brief and brand files live in `.artefacts/designs/2026-10-20-brand/` (`brief.md`, `assets.md`, `wireframes.md`).
+Direction approved on October 20, 2026 (A + C, "Hanko + Strategy Guide"), with the glass shell and floating sidebar added on December 4, 2026 (identity, type, stamps and rules unchanged). Fully replaces the "Launcher" direction of October 16, 2026 (launcher frame, Epic blue, status bar). Existing calculations, integrations, data, filters and actions are preserved. Source of truth: the code (`src/index.css`, `src/gallery.css`, `src/styles/`); the brief and brand files live in `.artefacts/designs/2026-10-20-brand/` (`brief.md`, `assets.md`, `wireframes.md`).
 
 ## Overview
 
@@ -9,9 +9,9 @@ Direction approved on October 20, 2026 (A + C, "Hanko + Strategy Guide"). Fully 
 - **Hanko (A):** the vermilion (朱) ink seal. Each platinum or 100% is a dated stamp, as in a logbook.
 - **Strategy guide (C):** a printed magazine. Strong typographic hierarchy, numbered sections, rules instead of boxes, dense tables, tabular numerals.
 
-Principles: a single accent (vermilion); paper and ink (warm neutrals: sumi in dark, paper in light); flat, with no gradient, neon or glow — the game art is the only decoration; planning first, with dense, aligned information.
+Principles: a single accent (vermilion); paper and ink (warm neutrals: sumi in dark, paper in light); the game art is the main decoration, seen through a **glass shell** (December 2026, see below); no neon or glow; planning first, with dense, aligned information.
 
-**Structure.** No launcher frame: content sits directly on the canvas, separated by rules. Navigation has 4 groups (`src/components/nav.ts`), with a subnav per group; `/game/*` belongs to Library, `/sagas/*` and `/comunidade` to Community, and `/settings` lives in the profile menu. Labels are shown in English with the current pt-BR label in parentheses on first mention.
+**Structure.** A floating glass sidebar and a floating glass content stage over a blurred backdrop; inside the stage, content is separated by rules. Navigation has 4 groups (`src/components/nav.ts`), with a subnav per group; `/game/*` belongs to Library, `/sagas/*` and `/comunidade` to Community, and `/settings` lives in the profile menu. Labels are shown in English with the current pt-BR label in parentheses on first mention.
 
 | Group | Destinations |
 |---|---|
@@ -20,7 +20,18 @@ Principles: a single accent (vermilion); paper and ink (warm neutrals: sumi in d
 | Achievements (Conquistas) | Hall, Rankings, Almanac (Almanaque) |
 | Community (Comunidade) | Community, Sagas |
 
-56px top bar (brand, 4 uppercase groups with an accent underline on the active one, `SyncButton` (labelled "Update"), level chip, `ProfileMenu`) and a 40px subnav with an underline on the active item. The `ProfileMenu` gathers profile, platforms, Settings (Ajustes), Tutorials (Tutoriais) and appearance. Below 768px the navigation becomes a bottom `TabBar` and the profile opens as a sheet. While an update runs, `UpdateProgressToast` (popover style, fixed bottom-left, above the `TabBar` on phones) shows one row per source with a step label, a 3px accent bar and the percent; it closes itself 5s after a clean finish and stays open on error until closed.
+From 768px up, navigation lives in the floating `SideNav` (`src/components/SideNav.tsx`, `src/styles/sidenav.css`): brand, the 4 groups with icons (`Sun`, `Library`, `Trophy`, `Users`; active = accent-tinted pill + 3px accent bar), then `SyncButton` ("Update"), level chip, `ProfileMenu` (opens to the right) and the expand toggle. Collapsed 64px by default; expandable to 224px from 1100px (`localStorage` `zenkuri-sidebar`). The active group's subnav sits as pills at the top of the stage (`TopNav`). Below 768px there is no sidebar: a 48px topbar (brand, Update, level) plus the bottom `TabBar`, and the profile opens as a sheet. While an update runs, `UpdateProgressToast` (glass popover, fixed bottom-left of the stage, above the `TabBar` on phones) shows one row per source with a step label, a 3px accent bar and the percent; it closes itself 5s after a clean finish and stays open on error until closed.
+
+
+## Glass shell (December 2026)
+
+Spec: `.artefacts/designs/2026-12-04-glass/spec.md`. Three layers:
+
+1. **`AppBackdrop`** (fixed, behind everything): the art of the game in focus — Today's focus game, `/game/*`, the saga banner (pages call `useBackdropArt(url)` from `src/context/BackdropContext.tsx`) — blurred once (`--backdrop-img-filter`) under a theme scrim (`--backdrop-scrim`). The last art is kept and persisted (`localStorage` `zenkuri-backdrop`); with none, `--backdrop-ambient` (two faint radial halos, vermilion and jade). Login/Setup use the ambient background.
+2. **Chrome** (sidebar, content stage, auth card): `--glass-bg` (74%) **without** `backdrop-filter` — the backdrop is already blurred, and a filter would trap `position: fixed` descendants. Radius `--radius-shell` (16px), gap `--shell-gap` (12px).
+3. **Floating layers** (`.popover`, profile sheet, toast, `TabBar`, `.lib-menu`, dialogs, sticky editor bar, dragged queue row): `--glass-bg-strong` + `backdrop-filter: var(--glass-blur)` — the only place with real blur.
+
+Inside pages use the fill tokens, never `gray-850/900/950` as a background: `--glass-panel` (panels, forms, `.surface`), `--glass-fill` (placeholders, skeletons, covers loading; Tailwind `bg-glass-fill`), `--glass-hover` (row/button hover; `hover:bg-glass-hover`), `--glass-field` (inputs), `--glass-border` (panel hairlines). Alphas are sized so muted text (gray-500) keeps ≥4.5:1 even over a fully white (dark theme) or black (light theme) artwork: **text always sits on glass, never directly on the backdrop.** Fallbacks: `prefers-reduced-transparency` → solid tokens and no art; no `backdrop-filter` support → solid floating layers; print → no backdrop, no sidebar.
 
 ## Colors
 
@@ -73,7 +84,7 @@ Scale: display 48/900; H1 32/700; H2 22/700; H3 16/700 (tracking -0.02 to 0); bo
 
 - **Page:** `.page` (max 1480px, `.page-narrow` 1180px; pages may set their own max, e.g. Today 1280px), `--page-gutter: clamp(1rem, 2.6vw, 2.5rem)`, header `.page-head`. The app scrolls inside `.app-content`.
 - **Numbered sections** (`SectionHead`): "01 · Title" with the number in mono, a rule above; `.rule` (1px gray-800) separates; `.rule-strong` (2px gray-100) only as an opening rule at the top of the page.
-- **Radii:** 4px on controls and covers (`--radius-cover`), 8px on panels, 2px on stamps/badges. No nested cards; surface (`.surface`, gray-900) only for popovers, modals, inputs and the fixed detail panel.
+- **Radii:** 4px on controls and covers (`--radius-cover`), 8px on panels, 2px on stamps/badges. No nested cards; panel surface (`.surface`, `--glass-panel`) only for popovers, modals, inputs and the fixed detail panel.
 - **Breakpoints:** 1280, 1100 and 768px. Below 768px the `TabBar` replaces the top navigation; tables become vertical lists or accordions.
 - **Stats:** one editorial line (`.lede` with numbers) or a 2-column sheet separated by rules.
 - **Pages:** each has its CSS in `src/styles/<page>.css` (`hoje`, `biblioteca`, `jogo`, `hall`, `plano`, `rankings`, `sagas`, `almanaque`, `ajustes`, `login`); global primitives in `src/gallery.css`; tokens in `src/index.css`. Page styles do not redefine primitives.
@@ -103,7 +114,8 @@ Scale: display 48/900; H1 32/700; H2 22/700; H3 16/700 (tracking -0.02 to 0); bo
 
 - Keep current calculations and features.
 - **A single accent** (vermilion); extra color only for trophies and states.
-- **No gradients, neon or glow**, not even in login backgrounds, placeholders or bars.
+- **No neon or glow; no decorative gradients** in placeholders or bars. The only gradients are the ambient backdrop halos (`--backdrop-ambient`).
+- **No solid `gray-850/900/950` backgrounds inside the shell**: use the glass fill tokens. Text never sits directly on the backdrop.
 - **No rows of identical colored stat cards** (icon + number + "x% of total"): use an editorial line or a sheet. Do not show zeros without reason.
 - Mono only in numeric table columns, section numbers and stamp dates; inline numbers use Inter `tabular-nums`.
 - **Use existing primitives before creating styles:** `.btn` (+variants), `.accent-fill`, `.badge[data-tone]`, `.rule`/`.rule-strong`, `.micro`, `.num`, `.lede`, `.col-head`, `.row`, `.page`/`.page-head`, `.subtab`, `.segmented`, `.surface`, `SectionHead`, `Stamp`. New styles go in `src/styles/<page>.css`.

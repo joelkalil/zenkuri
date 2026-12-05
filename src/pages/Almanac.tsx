@@ -155,7 +155,7 @@ export default function Almanac() {
           sub={stats.topMonth !== null ? <>{t('heatmap.topMonth')} <span className="font-semibold text-gray-300">{monthName(stats.topMonth)}</span></> : undefined}
         />
         {unlocks === null ? (
-          <div className="h-32 animate-pulse rounded-sm bg-gray-850" />
+          <div className="h-32 animate-pulse rounded-sm bg-glass-fill" />
         ) : (
           <UnlockHeatmap year={year} counts={dayCounts} />
         )}

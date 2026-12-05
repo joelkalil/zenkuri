@@ -158,7 +158,7 @@ export function CollectionsView({ games, completionMap, collections, collectionO
                     </span>
                     <span className="collection-card-covers">
                       {Array.from({ length: 4 }).map((_, i) => members[i]
-                        ? <GameCover key={members[i].appid} game={members[i]} portrait className="h-full w-full bg-gray-850" imgClassName="object-cover" />
+                        ? <GameCover key={members[i].appid} game={members[i]} portrait className="h-full w-full bg-glass-fill" imgClassName="object-cover" />
                         : <span key={`empty-${i}`} className="grid place-items-center">{i === 0 && members.length === 0 ? <span className="font-display text-lg font-black text-gray-700" aria-hidden="true">全</span> : null}</span>)}
                     </span>
                   </button>

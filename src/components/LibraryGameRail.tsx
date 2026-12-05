@@ -62,7 +62,7 @@ export function LibraryGameRail({ games, collections, collectionOf, onAssign }: 
             const collection = collections.find((item) => item.id === collectionOf[String(game.appid)]);
             return (
               <button key={game.appid} className="lib-rail-item" onClick={() => navigate(`/game/${game.appid}`)} onContextMenu={(event) => openContextMenu(event, game)}>
-                <GameCover game={game} className="h-6 w-6 shrink-0 rounded-sm bg-gray-850" imgClassName="object-cover" />
+                <GameCover game={game} className="h-6 w-6 shrink-0 rounded-sm bg-glass-fill" imgClassName="object-cover" />
                 <span>{game.name}</span>
                 {collection && <i className="lib-dot" title={collection.name} aria-label={t('rail.collectionOf', { name: collection.name })} />}
               </button>

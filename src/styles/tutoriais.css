@@ -33,7 +33,7 @@
   .tut-link { display: inline-flex; align-items: center; gap: 0.375rem; margin-top: 0.25rem; overflow-wrap: anywhere; }
   .tut-link:hover, .tut-inline-link:hover { color: var(--color-gray-100); }
 
-  .tut-code { padding: 0.0625rem 0.375rem; border: 1px solid var(--color-gray-700); border-radius: 2px; background: var(--color-gray-850); color: var(--color-gray-100); font-family: var(--font-mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
+  .tut-code { padding: 0.0625rem 0.375rem; border: 1px solid var(--color-gray-700); border-radius: 2px; background: var(--glass-fill); color: var(--color-gray-100); font-family: var(--font-mono); font-size: 0.8125rem; overflow-wrap: anywhere; }
 
   .tut-where { margin-top: 0.5rem; font-size: 0.875rem; }
   .tut-where-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 0.25rem 1.5rem; padding-block: 0.75rem; border-top: 1px solid var(--color-gray-800); color: var(--color-gray-300); }

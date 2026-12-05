@@ -1,6 +1,6 @@
 /* Sagas: compact banner, phases as numbered sections and a per-game table. */
 @layer components {
-  .sg-banner { position: relative; display: flex; align-items: flex-end; min-height: 128px; padding: 1.25rem 1.5rem; overflow: hidden; border-radius: var(--radius-cover); background: var(--color-gray-900); color: #fff; isolation: isolate; }
+  .sg-banner { position: relative; display: flex; align-items: flex-end; min-height: 128px; padding: 1.25rem 1.5rem; overflow: hidden; border-radius: var(--radius-cover); background: var(--glass-fill); color: #fff; isolation: isolate; }
   .sg-banner > img, .sg-banner > .sg-banner-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
   .sg-banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(14 12 11 / 74%); }
   .sg-banner h1 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; color: #fff; }
@@ -14,7 +14,7 @@
 
   .sg-row { position: relative; display: grid; grid-template-columns: 2.25rem 3.5rem minmax(0, 1fr) 11rem; align-items: start; gap: 1rem; padding: 0.875rem 0.25rem; border-top: 1px solid var(--color-gray-800); transition: background var(--motion-fast); }
   .sg-row:last-child { border-bottom: 1px solid var(--color-gray-800); }
-  .sg-row:hover { background: var(--color-gray-850); }
+  .sg-row:hover { background: var(--glass-hover); }
   .sg-row[data-next="true"] { box-shadow: inset 2px 0 0 var(--color-violet-500); }
   .sg-order { padding-top: 0.125rem; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; color: var(--color-gray-500); font-variant-numeric: tabular-nums; }
   .sg-order[data-next="true"] { color: var(--color-violet-400); }
