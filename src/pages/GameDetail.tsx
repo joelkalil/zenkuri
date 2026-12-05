@@ -18,6 +18,7 @@ import { Stamp } from '../components/Stamp';
 import { PLATFORM_META, hasPsnPlatinum, psnTrophyBreakdown } from '../lib/platforms';
 import { formatMinutes } from '../lib/planDates';
 import type { AchievementWithStatus, EffortLevel, Game, Platform } from '../types/steam';
+import { useBackdropArt } from '../context/BackdropContext';
 import '../styles/jogo.css';
 
 type TrophyFilter = 'all' | 'earned' | 'locked';
@@ -218,6 +219,7 @@ export default function GameDetail() {
   function saveGuide() { setGuide(appStr, guideText); }
 
   const heroArt = game?.heroUrl && game.heroUrl !== lowResHero ? game.heroUrl : null;
+  useBackdropArt(heroArt);
   const title = game?.name ?? t('fallbackTitle', { id: appid ?? '' });
   const trophyCountLabel = trophyFilter === 'all' ? displayTotal : trophyFilter === 'earned' ? earnedCount : displayTotal - earnedCount;
 

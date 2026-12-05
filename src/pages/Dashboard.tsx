@@ -17,6 +17,7 @@ import { GameCover } from '../components/GameCover';
 import { LibraryCard } from '../components/LibraryCard';
 import { PLATFORM_META, type PlatformFilter, platformStats } from '../lib/platforms';
 import type { Game } from '../types/steam';
+import { useBackdropArt } from '../context/BackdropContext';
 import '../styles/hoje.css';
 
 /** Router state that makes the game page link back to Today. */
@@ -186,6 +187,7 @@ function NowCard({ focus, position, total, others, completionOf, onPrev, onNext,
   const meta = game.platform ? PLATFORM_META[game.platform] : null;
   const noun = game.platform === 'psn' ? t('noun.trophies') : t('noun.achievements');
   const art = game.heroUrl && !badArt.includes(game.heroUrl) ? game.heroUrl : null;
+  useBackdropArt(art);
   const markBad = (url: string) => setBadArt((list) => (list.includes(url) ? list : [...list, url]));
   const remaining = completion ? completion.total - completion.unlocked : 0;
 

@@ -63,6 +63,17 @@
   --accent-ink: #160b08;
   --sun-halo-1: transparent;
   --sun-halo-2: transparent;
+  /* Glass (spec: .artefacts/designs/2026-12-04-glass/spec.md). Alphas are
+     sized so gray-500 keeps >=4.5:1 even over a fully white artwork. */
+  --glass-bg: rgb(18 17 16 / 0.74);
+  --glass-bg-strong: rgb(26 24 23 / 0.88);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-highlight: rgb(255 255 255 / 0.06);
+  --glass-hover: rgb(255 255 255 / 0.06);
+  --glass-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.7);
+  --backdrop-img-filter: blur(48px) saturate(1.35) brightness(0.55);
+  --backdrop-scrim: rgb(18 17 16 / 0.55);
+  --backdrop-ambient: radial-gradient(55% 45% at 12% 8%, rgb(229 83 58 / 0.20), transparent 70%), radial-gradient(45% 40% at 92% 88%, rgb(95 185 138 / 0.10), transparent 70%), #121110;
 }
 
 [data-theme="zenkuri-claro"] {
@@ -118,6 +129,15 @@
   --accent-ink: #ffffff;
   --sun-halo-1: transparent;
   --sun-halo-2: transparent;
+  --glass-bg: rgb(251 248 242 / 0.74);
+  --glass-bg-strong: rgb(251 248 242 / 0.9);
+  --glass-border: rgb(28 26 23 / 0.1);
+  --glass-highlight: rgb(255 255 255 / 0.7);
+  --glass-hover: rgb(28 26 23 / 0.05);
+  --glass-shadow: 0 24px 48px -28px rgb(60 40 20 / 0.35);
+  --backdrop-img-filter: blur(48px) saturate(1.1) brightness(1.15);
+  --backdrop-scrim: rgb(243 238 228 / 0.6);
+  --backdrop-ambient: radial-gradient(55% 45% at 12% 8%, rgb(185 58 35 / 0.12), transparent 70%), radial-gradient(45% 40% at 92% 88%, rgb(31 107 68 / 0.08), transparent 70%), #f3eee4;
 }
 
 * { box-sizing: border-box; }
@@ -138,7 +158,8 @@ h2 { letter-spacing: -0.01em; }
 input[type="month"]::-webkit-calendar-picker-indicator { cursor: pointer; }
 @media print {
   aside, nav, .no-print { display: none !important; }
-  .app-shell, .app-content { display: block; height: auto; overflow: visible !important; }
+  .app-shell, .app-stage, .app-content { display: block; height: auto; padding: 0; overflow: visible !important; background: none !important; box-shadow: none !important; }
+  .app-backdrop { display: none !important; }
   body { background: white; }
 }
 @media (prefers-reduced-motion: reduce) {

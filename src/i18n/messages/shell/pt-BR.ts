@@ -11,6 +11,10 @@ export const shellPtBR = {
     syncedAgo: 'Updated {when}',
     syncNow: 'Update now',
   },
+  sidebar: {
+    expand: 'Expandir menu',
+    collapse: 'Recolher menu',
+  },
   profile: {
     openMenu: 'Abrir menu do perfil',
     title: 'Perfil',
