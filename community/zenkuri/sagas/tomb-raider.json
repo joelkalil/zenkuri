@@ -1,0 +1,204 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "tomb-raider",
+  "title": "Tomb Raider",
+  "summary": "Das pirâmides de 1996 à trilogia Survivor: todos os Tomb Raider com conquistas da Steam.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Tomb Raider",
+    "shortName": "TR",
+    "tagline": "Das pirâmides de 1996 à trilogia Survivor: todos os Tomb Raider com conquistas da Steam.",
+    "method": "Abre com as listas curtas dos spin-offs para ganhar ritmo, depois a trilogia Survivor na ordem da história. Os clássicos remasterizados ficam para o fim: são as listas mais longas, com segredos perdíveis e desafios de tanque. Os jogos anteriores a 2013 na Steam não têm conquistas e ficam fora.",
+    "phases": [
+      {
+        "id": "warmup",
+        "title": "Aquecimento",
+        "summary": "Quebra-cabeças e ação isométrica: listas curtas e sem pressão.",
+        "entries": [
+          {
+            "appid": "540840",
+            "title": "Lara Croft GO",
+            "year": 2016,
+            "achievements": 17,
+            "hours": [
+              5,
+              7
+            ],
+            "difficulty": 1,
+            "priceBRL": 41.49,
+            "note": "Puzzle por turnos; colecionáveis visíveis em cada fase."
+          },
+          {
+            "appid": "35130",
+            "title": "Lara Croft and the Guardian of Light",
+            "year": 2010,
+            "achievements": 12,
+            "hours": [
+              8,
+              10
+            ],
+            "difficulty": 2,
+            "priceBRL": 41.49,
+            "note": "Desafios por fase; dá para fechar tudo solo."
+          },
+          {
+            "appid": "289690",
+            "title": "Lara Croft and the Temple of Osiris",
+            "year": 2014,
+            "achievements": 40,
+            "hours": [
+              15,
+              20
+            ],
+            "difficulty": 2,
+            "priceBRL": 83.49,
+            "note": "Algumas conquistas pedem co-op; local resolve sem depender de servidor."
+          }
+        ]
+      },
+      {
+        "id": "survivor",
+        "title": "Trilogia Survivor",
+        "summary": "Ordem da história. Os três têm hubs revisitáveis, então quase nada se perde para sempre.",
+        "entries": [
+          {
+            "appid": "203160",
+            "title": "Tomb Raider (2013)",
+            "year": 2013,
+            "achievements": 50,
+            "hours": [
+              25,
+              30
+            ],
+            "difficulty": 2,
+            "priceBRL": 83.49,
+            "note": "Campanha e colecionáveis rendem quase tudo; as conquistas de multiplayer são o ponto lento.",
+            "flags": [
+              "online"
+            ]
+          },
+          {
+            "appid": "391220",
+            "title": "Rise of the Tomb Raider",
+            "year": 2016,
+            "achievements": 143,
+            "hours": [
+              50,
+              70
+            ],
+            "difficulty": 3,
+            "priceBRL": 124.99,
+            "note": "Lista grande por causa dos DLCs (Baba Yaga, Cold Darkness, Blood Ties). Expedições com cartas cobrem o resto."
+          },
+          {
+            "appid": "750920",
+            "title": "Shadow of the Tomb Raider: Definitive Edition",
+            "year": 2018,
+            "achievements": 99,
+            "hours": [
+              50,
+              60
+            ],
+            "difficulty": 3,
+            "priceBRL": 166.49,
+            "note": "Tumbas de desafio dos DLCs incluídas na Definitive. Deadly Obsession é a única dificuldade exigente."
+          }
+        ]
+      },
+      {
+        "id": "classics",
+        "title": "Clássicos remasterizados",
+        "summary": "Controle de tanque, segredos por fase e desafios de run. As maiores listas da franquia.",
+        "entries": [
+          {
+            "appid": "2478970",
+            "title": "Tomb Raider I-III Remastered",
+            "year": 2024,
+            "achievements": 284,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 3,
+            "priceBRL": 88.99,
+            "note": "Três jogos e as expansões; segredos e desafios específicos por fase. Siga um guia por nível para não refazer fases.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "2525380",
+            "title": "Tomb Raider IV-VI Remastered",
+            "year": 2025,
+            "achievements": 168,
+            "hours": [
+              50,
+              70
+            ],
+            "difficulty": 3,
+            "priceBRL": 88.99,
+            "note": "Last Revelation, Chronicles e Angel of Darkness. Chronicles é por episódio: segredos não voltam depois de sair.",
+            "flags": [
+              "missable"
+            ]
+          }
+        ]
+      }
+    ],
+    "outOfScope": [
+      {
+        "appid": "7000",
+        "title": "Tomb Raider: Legend",
+        "reason": "Sem conquistas na Steam."
+      },
+      {
+        "appid": "8000",
+        "title": "Tomb Raider: Anniversary",
+        "reason": "Sem conquistas na Steam."
+      },
+      {
+        "appid": "8140",
+        "title": "Tomb Raider: Underworld",
+        "reason": "Sem conquistas na Steam."
+      },
+      {
+        "appid": "224960",
+        "title": "Tomb Raider I (1996)",
+        "reason": "Versão original sem conquistas; coberta pelo I-III Remastered."
+      },
+      {
+        "appid": "225300",
+        "title": "Tomb Raider II (1997)",
+        "reason": "Versão original sem conquistas; coberta pelo I-III Remastered."
+      },
+      {
+        "appid": "225320",
+        "title": "Tomb Raider III (1998)",
+        "reason": "Versão original sem conquistas; coberta pelo I-III Remastered."
+      },
+      {
+        "appid": "224980",
+        "title": "Tomb Raider IV: The Last Revelation (1999)",
+        "reason": "Versão original sem conquistas; coberta pelo IV-VI Remastered."
+      },
+      {
+        "appid": "225000",
+        "title": "Tomb Raider V: Chronicles (2000)",
+        "reason": "Versão original sem conquistas; coberta pelo IV-VI Remastered."
+      },
+      {
+        "appid": "225020",
+        "title": "Tomb Raider VI: The Angel of Darkness (2003)",
+        "reason": "Versão original sem conquistas; coberta pelo IV-VI Remastered."
+      }
+    ]
+  }
+}

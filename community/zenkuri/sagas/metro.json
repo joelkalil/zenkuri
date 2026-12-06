@@ -1,0 +1,92 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "metro",
+  "title": "Metro",
+  "summary": "Dos túneis de Moscou ao Volga: a trilogia de Artyom na Steam.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Metro",
+    "shortName": "Metro",
+    "tagline": "Dos túneis de Moscou ao Volga: a trilogia de Artyom na Steam.",
+    "method": "Ordem da história. Os dois Redux compartilham engine e o sistema de moralidade escondido, que decide o final bom: siga um guia de momentos morais na primeira run. Exodus abre o mapa e fecha a saga.",
+    "phases": [
+      {
+        "id": "redux",
+        "title": "Redux",
+        "summary": "Metro 2033 e Last Light remasterizados. Ranger Hardcore é o teto de dificuldade.",
+        "entries": [
+          {
+            "appid": "286690",
+            "title": "Metro 2033 Redux",
+            "year": 2014,
+            "achievements": 49,
+            "hours": [
+              25,
+              30
+            ],
+            "difficulty": 3,
+            "priceBRL": 99,
+            "note": "Final Enlightened depende dos pontos de moral; diários e conquistas de fase são perdíveis.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "287390",
+            "title": "Metro: Last Light Redux",
+            "year": 2014,
+            "achievements": 49,
+            "hours": [
+              25,
+              30
+            ],
+            "difficulty": 3,
+            "priceBRL": 99,
+            "note": "Mesma lógica de moralidade e os DLCs de história já incluídos.",
+            "flags": [
+              "missable"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exodus",
+        "title": "Exodus",
+        "summary": "Mapas abertos ao longo de um ano de viagem.",
+        "entries": [
+          {
+            "appid": "412020",
+            "title": "Metro Exodus",
+            "year": 2020,
+            "achievements": 68,
+            "hours": [
+              50,
+              60
+            ],
+            "difficulty": 3,
+            "priceBRL": 149,
+            "note": "Final bom, Ranger Hardcore e os DLCs Two Colonels e Sam's Story.",
+            "flags": [
+              "missable"
+            ]
+          }
+        ]
+      }
+    ],
+    "outOfScope": [
+      {
+        "appid": "43110",
+        "title": "Metro 2033 (2010)",
+        "reason": "Versão original fora de venda; substituída pelo Redux."
+      }
+    ]
+  }
+}

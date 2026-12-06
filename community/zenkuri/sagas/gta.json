@@ -1,0 +1,142 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "gta",
+  "title": "Grand Theft Auto",
+  "summary": "Liberty City, Vice City, San Andreas e Los Santos: os GTA com conquistas da Steam, na ordem de lançamento.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Grand Theft Auto",
+    "shortName": "GTA",
+    "tagline": "Liberty City, Vice City, San Andreas e Los Santos: os GTA com conquistas da Steam, na ordem de lançamento.",
+    "method": "Ordem de lançamento: cada geração adiciona sistemas em cima da anterior. A trilogia Definitive vem primeiro (listas curtas, sem online), GTA IV no meio e GTA V por último, porque parte da lista depende do GTA Online.",
+    "phases": [
+      {
+        "id": "trilogy",
+        "title": "Trilogia Definitive",
+        "summary": "Os três jogos da era PS2 remasterizados. Listas curtas e todas offline.",
+        "entries": [
+          {
+            "appid": "1546970",
+            "title": "GTA III – The Definitive Edition",
+            "year": 2023,
+            "achievements": 29,
+            "hours": [
+              25,
+              30
+            ],
+            "difficulty": 2,
+            "priceBRL": 299.9,
+            "note": "Pacotes escondidos e saltos únicos com mapa do lado. A trilogia é vendida junta."
+          },
+          {
+            "appid": "1546990",
+            "title": "GTA: Vice City – The Definitive Edition",
+            "year": 2023,
+            "achievements": 34,
+            "hours": [
+              30,
+              35
+            ],
+            "difficulty": 2,
+            "priceBRL": 299.9,
+            "note": "Ativos imobiliários e missões de veículo. Tudo offline."
+          },
+          {
+            "appid": "1547000",
+            "title": "GTA: San Andreas – The Definitive Edition",
+            "year": 2023,
+            "achievements": 35,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 3,
+            "priceBRL": 299.9,
+            "note": "O mapa mais longo da trilogia: escolas de direção, colecionáveis de gangue e 100% da história."
+          }
+        ]
+      },
+      {
+        "id": "liberty",
+        "title": "Liberty City HD",
+        "summary": "GTA IV e os dois episódios na Complete Edition.",
+        "entries": [
+          {
+            "appid": "12210",
+            "title": "GTA IV: The Complete Edition",
+            "year": 2020,
+            "achievements": 55,
+            "hours": [
+              70,
+              90
+            ],
+            "difficulty": 3,
+            "priceBRL": 79,
+            "note": "Inclui The Lost and Damned e Ballad of Gay Tony. Parte da lista é do multiplayer, removido nesta edição: confira o estado atual antes de mirar 100%.",
+            "flags": [
+              "online"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "los-santos",
+        "title": "Los Santos",
+        "summary": "GTA V: modo história e GTA Online.",
+        "entries": [
+          {
+            "appid": "3240220",
+            "title": "GTA V Enhanced",
+            "year": 2025,
+            "achievements": 77,
+            "hours": [
+              100,
+              150
+            ],
+            "difficulty": 3,
+            "priceBRL": 224.9,
+            "note": "História, ouro em todas as missões e o pacote de conquistas do GTA Online. Deixe o online para o fim.",
+            "flags": [
+              "online"
+            ]
+          }
+        ]
+      }
+    ],
+    "outOfScope": [
+      {
+        "appid": "271590",
+        "title": "GTA V Legacy",
+        "reason": "Mesma lista; a Enhanced é a versão à venda."
+      },
+      {
+        "appid": "12220",
+        "title": "GTA: Episodes from Liberty City",
+        "reason": "Sem conquistas próprias; incluído na Complete Edition do GTA IV."
+      },
+      {
+        "appid": "12100",
+        "title": "Grand Theft Auto III",
+        "reason": "Versão original sem conquistas e fora de venda."
+      },
+      {
+        "appid": "12110",
+        "title": "Grand Theft Auto: Vice City",
+        "reason": "Versão original sem conquistas e fora de venda."
+      },
+      {
+        "appid": "12120",
+        "title": "Grand Theft Auto: San Andreas",
+        "reason": "Versão original sem conquistas e fora de venda."
+      }
+    ]
+  }
+}

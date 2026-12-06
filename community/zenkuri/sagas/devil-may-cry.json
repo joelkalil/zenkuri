@@ -1,0 +1,97 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "devil-may-cry",
+  "title": "Devil May Cry",
+  "summary": "Dante, Nero e Vergil: a série de ação estilosa da Capcom na Steam.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Devil May Cry",
+    "shortName": "DMC",
+    "tagline": "Dante, Nero e Vergil: a série de ação estilosa da Capcom na Steam.",
+    "method": "O reboot DmC entra primeiro como aquecimento: lista generosa e dificuldade mais baixa. Depois a ordem de lançamento (HD Collection, 4 e 5), porque cada jogo pede as dificuldades máximas e o Bloody Palace, e a mecânica de cada um prepara o seguinte.",
+    "phases": [
+      {
+        "id": "dmc-reboot",
+        "title": "Aquecimento",
+        "summary": "O reboot da Ninja Theory: o mais acessível da série.",
+        "entries": [
+          {
+            "appid": "220440",
+            "title": "DmC: Devil May Cry",
+            "year": 2013,
+            "achievements": 58,
+            "hours": [
+              40,
+              60
+            ],
+            "difficulty": 4,
+            "priceBRL": 129,
+            "note": "Hell and Hell e Heaven or Hell são os filtros; Vergil's Downfall soma à lista."
+          }
+        ]
+      },
+      {
+        "id": "classic",
+        "title": "Clássicos",
+        "summary": "DMC 1, 2 e 3 na HD Collection e o 4 com Vergil, Lady e Trish.",
+        "entries": [
+          {
+            "appid": "631510",
+            "title": "Devil May Cry HD Collection",
+            "year": 2018,
+            "achievements": 99,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 4,
+            "priceBRL": 129,
+            "note": "Três jogos numa lista: Dante Must Die em DMC1 e DMC3 são as conquistas mais pesadas."
+          },
+          {
+            "appid": "329050",
+            "title": "Devil May Cry 4 Special Edition",
+            "year": 2015,
+            "achievements": 42,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 4,
+            "priceBRL": 107,
+            "note": "Heaven or Hell, Hell and Hell e Bloody Palace com todos os personagens."
+          }
+        ]
+      },
+      {
+        "id": "dmc5",
+        "title": "Devil May Cry 5",
+        "summary": "O ápice da série e a lista mais exigente.",
+        "entries": [
+          {
+            "appid": "601150",
+            "title": "Devil May Cry 5",
+            "year": 2019,
+            "achievements": 55,
+            "hours": [
+              80,
+              100
+            ],
+            "difficulty": 5,
+            "priceBRL": 129,
+            "note": "Rank S em todas as missões em Dante Must Die e Heaven or Hell. O Bloody Palace de Vergil vem incluído."
+          }
+        ]
+      }
+    ],
+    "outOfScope": []
+  }
+}

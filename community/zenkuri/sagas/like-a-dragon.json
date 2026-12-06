@@ -1,0 +1,255 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "like-a-dragon",
+  "title": "Like a Dragon",
+  "summary": "De Kamurocho a Honolulu: os Yakuza e Like a Dragon da Steam, na ordem da história.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Like a Dragon",
+    "shortName": "RGG",
+    "tagline": "De Kamurocho a Honolulu: os Yakuza e Like a Dragon da Steam, na ordem da história.",
+    "method": "Ordem da história de Kiryu, depois a de Ichiban, e os spin-offs no fim. As listas são longas, mas quase nada é perdível: a maior parte dos completistas fica com os minigames (karaokê, mahjong, shogi). Planeje um minigame por sessão em vez de deixar tudo para o final.",
+    "phases": [
+      {
+        "id": "kiryu-origins",
+        "title": "Kiryu: as origens",
+        "summary": "O prelúdio e os remakes de 1 a 3.",
+        "entries": [
+          {
+            "appid": "2988580",
+            "title": "Yakuza 0 Director's Cut",
+            "year": 2025,
+            "achievements": 55,
+            "hours": [
+              100,
+              130
+            ],
+            "difficulty": 3,
+            "priceBRL": 199.9,
+            "note": "Completion list e os dois negócios (cabaré e imobiliária) são o grosso. Mahjong e shogi são os gargalos."
+          },
+          {
+            "appid": "3717330",
+            "title": "Yakuza Kiwami",
+            "year": 2025,
+            "achievements": 55,
+            "hours": [
+              70,
+              90
+            ],
+            "difficulty": 3,
+            "priceBRL": 11.5,
+            "note": "Majima Everywhere e o Legend difficulty. Lista próxima à do 0."
+          },
+          {
+            "appid": "3717340",
+            "title": "Yakuza Kiwami 2",
+            "year": 2025,
+            "achievements": 59,
+            "hours": [
+              80,
+              100
+            ],
+            "difficulty": 3,
+            "priceBRL": 90.9,
+            "note": "Clan Creator e o Cabaret Club voltam; Majima Saga completa."
+          },
+          {
+            "appid": "3937550",
+            "title": "Yakuza Kiwami 3 & Dark Ties",
+            "year": 2026,
+            "achievements": 62,
+            "hours": [
+              80,
+              100
+            ],
+            "difficulty": 3,
+            "priceBRL": 296.5,
+            "note": "Remake do 3 com o episódio Dark Ties de Mine."
+          }
+        ]
+      },
+      {
+        "id": "kiryu-classic",
+        "title": "Kiryu: a saga clássica",
+        "summary": "Os remasters de 4 e 5 e o fim da história de Kiryu.",
+        "entries": [
+          {
+            "appid": "1105500",
+            "title": "Yakuza 4 Remastered",
+            "year": 2021,
+            "achievements": 47,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 3,
+            "priceBRL": 89.5,
+            "note": "Quatro protagonistas; completion list dividida entre eles."
+          },
+          {
+            "appid": "1105510",
+            "title": "Yakuza 5 Remastered",
+            "year": 2021,
+            "achievements": 56,
+            "hours": [
+              120,
+              150
+            ],
+            "difficulty": 4,
+            "priceBRL": 89.5,
+            "note": "A maior lista da série: cinco cidades e minigames longos (idol, táxi, caça)."
+          },
+          {
+            "appid": "1388590",
+            "title": "Yakuza 6: The Song of Life",
+            "year": 2021,
+            "achievements": 59,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 3,
+            "priceBRL": 89.5,
+            "note": "Clan Creator e o gerenciamento de bar. Legend libera depois da campanha."
+          }
+        ]
+      },
+      {
+        "id": "ichiban",
+        "title": "Ichiban",
+        "summary": "A virada para RPG por turnos e a trama de Kiryu e Ichiban juntos.",
+        "entries": [
+          {
+            "appid": "1235140",
+            "title": "Yakuza: Like a Dragon",
+            "year": 2020,
+            "achievements": 63,
+            "hours": [
+              100,
+              120
+            ],
+            "difficulty": 3,
+            "priceBRL": 99.9,
+            "note": "Empresa de Ichiban, Dragon Kart e Sujimon. Grind pesado no Millennium Tower para o Legend."
+          },
+          {
+            "appid": "2375550",
+            "title": "Like a Dragon Gaiden",
+            "year": 2023,
+            "achievements": 62,
+            "hours": [
+              40,
+              50
+            ],
+            "difficulty": 2,
+            "priceBRL": 249,
+            "note": "Coliseu e Akame network. A lista mais curta da saga."
+          },
+          {
+            "appid": "2072450",
+            "title": "Like a Dragon: Infinite Wealth",
+            "year": 2024,
+            "achievements": 74,
+            "hours": [
+              120,
+              150
+            ],
+            "difficulty": 3,
+            "priceBRL": 299.9,
+            "note": "Dondoko Island e Sujimon são enormes. A ilha rende dinheiro e acelera o resto."
+          }
+        ]
+      },
+      {
+        "id": "spin-offs",
+        "title": "Spin-offs",
+        "summary": "Pirataria, Bakumatsu e os detetives de Kamurocho.",
+        "entries": [
+          {
+            "appid": "3061810",
+            "title": "Like a Dragon: Pirate Yakuza in Hawaii",
+            "year": 2025,
+            "achievements": 62,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 3,
+            "priceBRL": 249.9,
+            "note": "Combate naval e Madlantis. Majima pirata fecha a saga Ichiban."
+          },
+          {
+            "appid": "1805480",
+            "title": "Like a Dragon: Ishin!",
+            "year": 2023,
+            "achievements": 56,
+            "hours": [
+              80,
+              100
+            ],
+            "difficulty": 3,
+            "priceBRL": 164.9,
+            "note": "Another Life (a fazenda) e as cartas de Trooper. Independente da história principal."
+          },
+          {
+            "appid": "2058180",
+            "title": "Judgment",
+            "year": 2022,
+            "achievements": 47,
+            "hours": [
+              80,
+              100
+            ],
+            "difficulty": 3,
+            "priceBRL": 199.95,
+            "note": "Casos paralelos, amigos e os drones. Yagami tem seu próprio ritmo de exploração."
+          },
+          {
+            "appid": "2058190",
+            "title": "Lost Judgment",
+            "year": 2022,
+            "achievements": 56,
+            "hours": [
+              100,
+              120
+            ],
+            "difficulty": 3,
+            "priceBRL": 164.9,
+            "note": "Histórias do colégio (dança, skate, boxe). Kaito Files é DLC à parte."
+          }
+        ]
+      }
+    ],
+    "outOfScope": [
+      {
+        "appid": "638970",
+        "title": "Yakuza 0",
+        "reason": "Versão Legacy; o Director's Cut tem a mesma lista."
+      },
+      {
+        "appid": "834530",
+        "title": "Yakuza Kiwami (Legacy)",
+        "reason": "Versão Legacy; substituída pela atual."
+      },
+      {
+        "appid": "927380",
+        "title": "Yakuza Kiwami 2 (Legacy)",
+        "reason": "Versão Legacy; substituída pela atual."
+      },
+      {
+        "appid": "1088710",
+        "title": "Yakuza 3 Remastered",
+        "reason": "Sem venda avulsa na Steam; a história do 3 está em Kiwami 3 & Dark Ties."
+      }
+    ]
+  }
+}

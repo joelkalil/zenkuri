@@ -23,6 +23,10 @@ function check(name: string, cond: boolean, detail = '') {
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const realCommunity = join(repoRoot, 'community');
+// Counts follow the real packs, so adding a saga or ranking does not break the suite.
+const REAL_LOAD = loadPacks(realCommunity);
+const REAL_SAGAS = REAL_LOAD.publications.filter((p) => p.kind === 'saga').length;
+const REAL_TOTAL = REAL_LOAD.publications.length;
 const testDir = process.env.ZENKURI_TEST_DB_DIR ?? mkdtempSync(join(tmpdir(), 'zenkuri-community-test-'));
 mkdirSync(testDir, { recursive: true });
 const dbFile = join(testDir, `community-${process.pid}.sqlite`);
@@ -54,7 +58,7 @@ console.log('\n— Validators: real packs —');
 {
   const load = loadPacks(realCommunity);
   check('the repository packs load without errors', load.errors.length === 0, load.errors.join('; '));
-  check('1 space, 2 sagas and 1 ranking', load.spaces.length === 1 && load.publications.filter((p) => p.kind === 'saga').length === 2 && load.publications.filter((p) => p.kind === 'ranking').length === 1);
+  check('1 space, at least 2 sagas and 1 ranking', load.spaces.length === 1 && REAL_SAGAS >= 2 && load.publications.filter((p) => p.kind === 'saga').length === REAL_SAGAS && load.publications.filter((p) => p.kind === 'ranking').length === 1);
   const ranking = load.publications.find((p) => p.kind === 'ranking');
   check('essenciais ranking: 20 entries, all with a title', ranking?.kind === 'ranking' && ranking.payload.entries.length === 20 && ranking.payload.entries.every((e) => e.title !== ''));
   const saga = load.publications.find((p) => p.slug === 'final-fantasy');
@@ -158,13 +162,13 @@ const importRoot = join(work, 'community');
 cpSync(realCommunity, importRoot, { recursive: true });
 {
   const first = importCommunityPacks(importRoot);
-  check('the first import adds 3 publications', first.summary.added === 3 && first.summary.unchanged === 0 && first.load.errors.length === 0, JSON.stringify(first.summary));
-  check('database has 1 space and 3 publications', count('select count(*) n from spaces') === 1 && count('select count(*) n from publications') === 3);
+  check('the first import adds every publication', first.summary.added === REAL_TOTAL && first.summary.unchanged === 0 && first.load.errors.length === 0, JSON.stringify(first.summary));
+  check('database has 1 space and every publication', count('select count(*) n from spaces') === 1 && count('select count(*) n from publications') === REAL_TOTAL);
 
   const stamp = (db.prepare("select imported_at from publications where slug = 'essenciais'").get() as { imported_at: string }).imported_at;
   const second = importCommunityPacks(importRoot);
   const stampAfter = (db.prepare("select imported_at from publications where slug = 'essenciais'").get() as { imported_at: string }).imported_at;
-  check('the second import changes nothing', second.summary.added === 0 && second.summary.updated === 0 && second.summary.unchanged === 3 && second.summary.removed === 0, JSON.stringify(second.summary));
+  check('the second import changes nothing', second.summary.added === 0 && second.summary.updated === 0 && second.summary.unchanged === REAL_TOTAL && second.summary.removed === 0, JSON.stringify(second.summary));
   check('imported_at preserved when the hash did not change', stamp === stampAfter);
   check('origin is the pack path in the repository', (db.prepare("select origin from publications where slug = 'essenciais'").get() as { origin: string }).origin === 'community/zenkuri/rankings/essenciais.json');
 
@@ -173,7 +177,7 @@ cpSync(realCommunity, importRoot, { recursive: true });
   edited.version = 3;
   writeJson(rankingPath, edited);
   const third = importCommunityPacks(importRoot);
-  check('changing the file updates only that publication', third.summary.updated === 1 && third.summary.unchanged === 2, JSON.stringify(third.summary));
+  check('changing the file updates only that publication', third.summary.updated === 1 && third.summary.unchanged === REAL_TOTAL - 1, JSON.stringify(third.summary));
   check('new version in the database', count("select count(*) n from publications where slug = 'essenciais' and version = 3") === 1);
 
   const brokenPath = join(importRoot, 'zenkuri', 'sagas', 'resident-evil.json');
@@ -189,15 +193,15 @@ cpSync(realCommunity, importRoot, { recursive: true });
   unlinkSync(join(importRoot, 'zenkuri', 'sagas', 'final-fantasy.json'));
   const fifth = importCommunityPacks(importRoot);
   check('a removed file disappears from the database', fifth.summary.removed === 1 && count("select count(*) n from publications where slug = 'final-fantasy'") === 0, JSON.stringify(fifth.summary));
-  check('the others remain', count('select count(*) n from publications') === 2);
+  check('the others remain', count('select count(*) n from publications') === REAL_TOTAL - 1);
 
   const missing = importCommunityPacks(join(work, 'does-not-exist'));
-  check('a missing root deletes nothing', !missing.load.rootExists && missing.summary.removed === 0 && count('select count(*) n from publications') === 2);
+  check('a missing root deletes nothing', !missing.load.rootExists && missing.summary.removed === 0 && count('select count(*) n from publications') === REAL_TOTAL - 1);
 
   // Restores the full content for the route tests.
   cpSync(realCommunity, importRoot, { recursive: true });
   importCommunityPacks(importRoot);
-  check('restored: 3 publications', count('select count(*) n from publications') === 3);
+  check('restored: every publication', count('select count(*) n from publications') === REAL_TOTAL);
 
   // A deleted space.json must not cascade the publications away while their files remain.
   const spaceJson = join(importRoot, 'zenkuri', 'space.json');
@@ -205,15 +209,15 @@ cpSync(realCommunity, importRoot, { recursive: true });
   unlinkSync(spaceJson);
   const noSpaceFile = importCommunityPacks(importRoot);
   check('a missing space.json keeps the space and its publications', noSpaceFile.load.errors.length > 0 && noSpaceFile.summary.removed === 0
-    && count("select count(*) n from spaces where slug = 'zenkuri'") === 1 && count('select count(*) n from publications') === 3, JSON.stringify(noSpaceFile.summary));
+    && count("select count(*) n from spaces where slug = 'zenkuri'") === 1 && count('select count(*) n from publications') === REAL_TOTAL, JSON.stringify(noSpaceFile.summary));
   writeFileSync(spaceJson, '{ nope');
   importCommunityPacks(importRoot);
-  check('an invalid space.json keeps the space and its publications too', count("select count(*) n from spaces where slug = 'zenkuri'") === 1 && count('select count(*) n from publications') === 3);
+  check('an invalid space.json keeps the space and its publications too', count("select count(*) n from spaces where slug = 'zenkuri'") === 1 && count('select count(*) n from publications') === REAL_TOTAL);
   writeFileSync(spaceJson, spaceText);
   importCommunityPacks(importRoot);
 
   const noRemoval = syncPacksToDb({ spaces: [], publications: [], seenSpaces: new Set(), seenPublications: new Set(), allowRemoval: false });
-  check('allowRemoval=false preserves everything', noRemoval.removed === 0 && count('select count(*) n from publications') === 3);
+  check('allowRemoval=false preserves everything', noRemoval.removed === 0 && count('select count(*) n from publications') === REAL_TOTAL);
   check('publication key', publicationKey('zenkuri', 'saga', 'x') === 'zenkuri/saga/x');
 }
 
@@ -239,7 +243,7 @@ console.log('\n— Path safety —');
   check('a space directory symlink is ignored', load.warnings.some((w) => w.includes('ghost-space') && w.includes('symlink')) && !load.spaces.some((s) => s.slug === 'ghost-space'));
   check('a folder symlink inside the space is ignored', load.warnings.some((w) => w.includes('linkdir')));
   check('a non-.json file is ignored with a warning', load.warnings.some((w) => w.includes('notes.txt')));
-  check('the legitimate content keeps loading', load.publications.length === 3 && load.errors.length === 0, load.errors.join('|'));
+  check('the legitimate content keeps loading', load.publications.length === REAL_TOTAL && load.errors.length === 0, load.errors.join('|'));
 
   const rejects = (rel: string) => { try { readPackFile(root, rel); return null; } catch (error) { return error instanceof Error ? error.message : String(error); } };
   check('readPackFile reads a legitimate pack', rejects('zenkuri/space.json') === null);
@@ -410,10 +414,10 @@ try {
 
   // Community (read-only).
   const spaces = (await call(alice.id, 'GET', '/api/community/spaces')).json!;
-  check('GET spaces lists the space with its count', spaces.spaces.length === 1 && spaces.spaces[0].slug === 'zenkuri' && spaces.spaces[0].publicationCount === 3);
-  check('GET publications filters by kind', (await call(alice.id, 'GET', '/api/community/publications?kind=saga')).json?.publications.length === 2
+  check('GET spaces lists the space with its count', spaces.spaces.length === 1 && spaces.spaces[0].slug === 'zenkuri' && spaces.spaces[0].publicationCount === REAL_TOTAL);
+  check('GET publications filters by kind', (await call(alice.id, 'GET', '/api/community/publications?kind=saga')).json?.publications.length === REAL_SAGAS
     && (await call(alice.id, 'GET', '/api/community/publications?kind=ranking')).json?.publications.length === 1
-    && (await call(alice.id, 'GET', '/api/community/publications')).json?.publications.length === 3);
+    && (await call(alice.id, 'GET', '/api/community/publications')).json?.publications.length === REAL_TOTAL);
   const invalidKind = await call(alice.id, 'GET', '/api/community/publications?kind=poem');
   check('an invalid kind is 400 with a code and details', invalidKind.status === 400 && invalidKind.json?.code === 'validation.invalid' && invalidKind.json?.details?.[0]?.field === 'kind', JSON.stringify(invalidKind.json));
   check('spaces and publications expose the language', spaces.spaces[0].language === 'pt-BR'
