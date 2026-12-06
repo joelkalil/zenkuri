@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Library, PanelLeftClose, PanelLeftOpen, Sun, Trophy, Users } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { BookMarked, CalendarDays, CalendarRange, ChartColumn, Gamepad2, GraduationCap, Layers, ListOrdered, NotebookPen, PanelLeftClose, PanelLeftOpen, Settings, Sun, Trophy, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useUserLevel } from '../hooks/useUserLevel';
@@ -10,32 +10,53 @@ import { Logo } from './Logo';
 import { LevelChip } from './LevelBadge';
 import { SyncButton } from './SyncButton';
 import { ProfileMenu } from './ProfileMenu';
-import { GROUP_ID, NAV_GROUPS, groupOf } from './nav';
-import type { GroupId } from './nav';
+import { GROUP_ID, NAV_FOOTER, NAV_GROUPS } from './nav';
+import type { GroupId, NavItem } from './nav';
+import type { StringKey } from '../i18n/types';
 import '../styles/sidenav.css';
 
 const STORAGE_KEY = 'zenkuri-sidebar';
 
-const GROUP_ICONS: Record<GroupId, LucideIcon> = {
-  [GROUP_ID.TODAY]: Sun,
-  [GROUP_ID.LIBRARY]: Library,
-  [GROUP_ID.ACHIEVEMENTS]: Trophy,
-  [GROUP_ID.COMMUNITY]: Users,
+const SECTION_LABELS: Record<GroupId, StringKey> = {
+  [GROUP_ID.TODAY]: 'nav.sections.play',
+  [GROUP_ID.LIBRARY]: 'nav.sections.library',
+  [GROUP_ID.ACHIEVEMENTS]: 'nav.sections.achievements',
+  [GROUP_ID.COMMUNITY]: 'nav.sections.social',
 };
 
-function readExpanded(): boolean {
+/** One icon per page, keyed by route. */
+const ITEM_ICONS: Record<string, LucideIcon> = {
+  '/': Sun,
+  '/plano': CalendarRange,
+  '/diario': NotebookPen,
+  '/library': Gamepad2,
+  '/library?view=collections': Layers,
+  '/sagas': BookMarked,
+  '/hall': Trophy,
+  '/estatisticas': ChartColumn,
+  '/rankings': ListOrdered,
+  '/almanaque': CalendarDays,
+  '/comunidade': Users,
+  '/tutoriais': GraduationCap,
+  '/settings': Settings,
+};
+
+/** Saved choice, or null when the user never toggled (then width decides). */
+function readExpanded(): boolean | null {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'expanded';
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === 'expanded' ? true : saved === 'collapsed' ? false : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
 /**
- * Floating glass sidebar (>=768px): brand, the 4 navigation groups, then
- * update, level and profile at the bottom. Collapsed (64px) by default; it can
- * be expanded to 224px from 1100px up, and the choice is remembered. The
- * group's subnav stays at the top of the content stage (TopNav).
+ * Floating glass sidebar (>=768px): brand, every page as one flat list split
+ * into four labelled sections, then tutorials, settings, update, level and
+ * profile at the bottom. It can expand (224px) from 1100px up and starts
+ * expanded from 1440px; a manual toggle is remembered. Collapsed (64px), the
+ * section labels become dividers and each icon carries a tooltip.
  */
 export function SideNav() {
   const { user } = useAuth();
@@ -43,12 +64,12 @@ export function SideNav() {
   const { level } = useUserLevel();
   const location = useLocation();
   const wide = useMediaQuery('(min-width: 1100px)');
+  const roomy = useMediaQuery('(min-width: 1440px)');
   const [preferExpanded, setPreferExpanded] = useState(readExpanded);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const activeGroup = groupOf(location.pathname);
-  const expanded = wide && preferExpanded;
+  const expanded = wide && (preferExpanded ?? roomy);
 
   useEffect(() => {
     setProfileOpen(false);
@@ -74,7 +95,7 @@ export function SideNav() {
   }, [profileOpen]);
 
   function toggle() {
-    const next = !preferExpanded;
+    const next = !expanded;
     setPreferExpanded(next);
     try {
       localStorage.setItem(STORAGE_KEY, next ? 'expanded' : 'collapsed');
@@ -85,6 +106,24 @@ export function SideNav() {
 
   const displayName = user?.displayName ?? t('shell.profile.fallbackName');
 
+  function renderItem(item: NavItem) {
+    const Icon = ITEM_ICONS[item.to] ?? Sun;
+    const label = t(item.labelKey);
+    const active = item.isActive(location.pathname, location.search);
+    return (
+      <Link
+        key={item.to}
+        to={item.to}
+        className="sidenav-item"
+        aria-current={active ? 'page' : undefined}
+        title={expanded ? undefined : label}
+      >
+        <Icon size={19} strokeWidth={1.75} aria-hidden="true" />
+        <span className="sidenav-label">{label}</span>
+      </Link>
+    );
+  }
+
   return (
     <aside id="sidenav" className="sidenav glass no-print" data-expanded={expanded}>
       <Link to="/" aria-label={t('nav.aria.home')} className="sidenav-brand">
@@ -92,25 +131,16 @@ export function SideNav() {
       </Link>
 
       <nav className="sidenav-nav" aria-label={t('nav.aria.main')}>
-        {NAV_GROUPS.map((group) => {
-          const Icon = GROUP_ICONS[group.id];
-          const label = t(group.labelKey);
-          return (
-            <NavLink
-              key={group.id}
-              to={group.to}
-              className="sidenav-item"
-              aria-current={group.id === activeGroup ? 'page' : undefined}
-              title={expanded ? undefined : label}
-            >
-              <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-              <span className="sidenav-label">{label}</span>
-            </NavLink>
-          );
-        })}
+        {NAV_GROUPS.map((group) => (
+          <div key={group.id} className="sidenav-section" role="group" aria-labelledby={`sidenav-sec-${group.id}`}>
+            <span id={`sidenav-sec-${group.id}`} className="sidenav-section-label">{t(SECTION_LABELS[group.id])}</span>
+            {group.items.map((item) => renderItem(item))}
+          </div>
+        ))}
       </nav>
 
       <div className="sidenav-foot">
+        {NAV_FOOTER.map((item) => renderItem(item))}
         <SyncButton />
         {level && <LevelChip level={level} compact={!expanded} />}
         <div

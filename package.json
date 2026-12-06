@@ -22,7 +22,8 @@
     "test:collections": "tsx server/collections/collections.test.ts",
     "test:community": "tsx server/community/community.test.ts",
     "test:rankings": "tsx server/rankings/derive.test.ts && tsx server/rankings/auto.test.ts",
-    "test": "npm run test:level && npm run test:collections && npm run test:community && npm run test:rankings && npm run test:server && npm run test:i18n && npm run community:validate",
+    "test:stats": "tsx server/stats/compute.test.ts",
+    "test": "npm run test:level && npm run test:collections && npm run test:community && npm run test:rankings && npm run test:stats && npm run test:server && npm run test:i18n && npm run community:validate",
     "preview": "vite preview"
   },
   "dependencies": {

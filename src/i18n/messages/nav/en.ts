@@ -18,13 +18,24 @@ export const navEn = {
   items: {
     today: 'Today',
     plan: 'Plan',
+    journal: 'Journal',
     games: 'Games',
     collections: 'Collections',
     hall: 'Hall',
+    stats: 'Statistics',
     rankings: 'Rankings',
     almanac: 'Almanac',
     community: 'Community',
     sagas: 'Sagas',
+    tutorials: 'Tutorials',
+    settings: 'Settings',
+  },
+  /** Sidebar section labels (expanded sidebar only). */
+  sections: {
+    play: 'Play',
+    library: 'Library',
+    achievements: 'Achievements',
+    social: 'Social',
   },
   aria: {
     main: 'Main navigation',

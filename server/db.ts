@@ -411,6 +411,15 @@ db.exec(`
   );
   create index if not exists idx_plan_milestones_plan on plan_milestones(plan_id, position);
 
+  -- Journal: one free-text note per user per local day ('YYYY-MM-DD').
+  create table if not exists journal_notes (
+    user_id integer not null references users(id) on delete cascade,
+    day text not null,
+    body text not null,
+    updated_at text not null,
+    primary key (user_id, day)
+  );
+
   create table if not exists plan_vacations (
     id integer primary key autoincrement,
     plan_id integer not null references plans(id) on delete cascade,

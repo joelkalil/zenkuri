@@ -52,6 +52,7 @@ import { scheduleStoreMetaFill } from './storeMeta';
 import { importCommunityPacksOnStart } from './community/importPacks';
 import { communityRouter } from './routes/community';
 import { gameNotesRouter, planRouter } from './routes/plan';
+import { journalRouter, statsRouter } from './routes/stats';
 import { syncProgress, type SyncReporter } from './syncProgress';
 
 const app = express();
@@ -447,6 +448,11 @@ app.post('/api/planning/backlog/reorder', (req, res) => {
 
 app.use('/api/plan', planRouter);
 app.use('/api/game-notes', gameNotesRouter);
+
+// ─── Statistics and journal (derived on read; journal notes per user) ─────
+
+app.use('/api/stats', statsRouter);
+app.use('/api/journal', journalRouter);
 
 // ─── Community (global, read-only content; comes from the packs) ───────────
 

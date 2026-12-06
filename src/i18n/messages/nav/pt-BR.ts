@@ -16,13 +16,24 @@ export const navPtBR = {
   items: {
     today: 'Hoje',
     plan: 'Plano',
+    journal: 'Diário',
     games: 'Jogos',
     collections: 'Coleções',
     hall: 'Hall',
+    stats: 'Estatísticas',
     rankings: 'Rankings',
     almanac: 'Almanaque',
     community: 'Comunidade',
     sagas: 'Sagas',
+    tutorials: 'Tutoriais',
+    settings: 'Ajustes',
+  },
+  /** Sidebar section labels (expanded sidebar only). */
+  sections: {
+    play: 'Jogar',
+    library: 'Biblioteca',
+    achievements: 'Conquistas',
+    social: 'Social',
   },
   aria: {
     main: 'Navegação principal',

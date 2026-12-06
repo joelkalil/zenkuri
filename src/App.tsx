@@ -17,6 +17,8 @@ import Login from './pages/Login';
 import Rankings from './pages/Rankings';
 import Hall from './pages/Hall';
 import Almanac from './pages/Almanac';
+import Stats from './pages/Stats';
+import Journal from './pages/Journal';
 import Saga from './pages/Saga';
 import Plan from './pages/Plan';
 import Community from './pages/Community';
@@ -76,6 +78,8 @@ function AuthedApp() {
                 <Route path="/rankings" element={<Rankings />} />
                 <Route path="/hall" element={<Hall />} />
                 <Route path="/almanaque" element={<Almanac />} />
+                <Route path="/estatisticas" element={<Stats />} />
+                <Route path="/diario" element={<Journal />} />
                 <Route path="/sagas" element={<Navigate to="/sagas/final-fantasy" replace />} />
                 <Route path="/sagas/:slug" element={<Saga />} />
                 <Route path="/plano" element={<Plan />} />

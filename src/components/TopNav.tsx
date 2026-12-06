@@ -8,10 +8,10 @@ import { TabBar } from './TabBar';
 import { NAV_GROUPS, groupOf } from './nav';
 
 /*
- * Top of the content stage: the active group's subnav as pills. On mobile
- * (<768px) a 48px topbar (brand, update, level) sits above it and the groups
- * move to the bottom TabBar; from 768px up the groups, update, level and
- * profile live in the floating SideNav.
+ * Mobile only (<768px): a 48px topbar (brand, update, level), the active
+ * group's pages as pills and the bottom TabBar. From 768px up every page,
+ * update, level and profile live in the floating SideNav, and this header
+ * is hidden by CSS.
  */
 export function TopNav() {
   const { t } = useI18n();

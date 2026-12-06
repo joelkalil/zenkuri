@@ -38,6 +38,10 @@ import { sagaEn } from './saga/en';
 import { sagaPtBR } from './saga/pt-BR';
 import { updateEn } from './update/en';
 import { updatePtBR } from './update/pt-BR';
+import { statsEn } from './stats/en';
+import { statsPtBR } from './stats/pt-BR';
+import { journalEn } from './journal/en';
+import { journalPtBR } from './journal/pt-BR';
 import { errorsEn } from './errors/en';
 import { errorsPtBR } from './errors/pt-BR';
 
@@ -65,6 +69,8 @@ const PT_BR = {
   almanac: almanacPtBR,
   community: communityPtBR,
   saga: sagaPtBR,
+  stats: statsPtBR,
+  journal: journalPtBR,
   errors: errorsPtBR,
   update: updatePtBR,
 };
@@ -90,6 +96,8 @@ const EN: Shape<Messages> = {
   almanac: almanacEn,
   community: communityEn,
   saga: sagaEn,
+  stats: statsEn,
+  journal: journalEn,
   errors: errorsEn,
   update: updateEn,
 };
