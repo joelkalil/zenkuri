@@ -1,6 +1,6 @@
 /* Game: compact header with background art, table checklist and fixed sheet. */
 @layer components {
-  .jogo { max-width: 1280px; gap: 1rem; --backdrop-opacity: 0.2; }
+  .jogo { gap: 1rem; --backdrop-opacity: 0.2; }
   [data-theme="zenkuri-claro"] .jogo { --backdrop-opacity: 0.13; }
   .jogo .section-head, .hoje .section-head, .hall .section-head { flex-wrap: wrap; }
   .section-head .section-num { white-space: nowrap; }

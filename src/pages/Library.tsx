@@ -81,7 +81,7 @@ export default function Library() {
   const filter = parseFilter(searchParams.get('status'));
   const platform = parsePlatform(searchParams.get('platform'));
   const isCollections = searchParams.get('view') === 'collections';
-  const layout: LibraryLayout = searchParams.get('layout') === 'grid' ? 'grid' : 'list';
+  const layout: LibraryLayout = searchParams.get('layout') === 'list' ? 'list' : 'grid';
 
   /* any change to search, filter, platform, sort or layout goes back to the first batch (skipped on mount) */
   const resetKey = `${search}|${filter}|${platform}|${sort}|${layout}`;
@@ -129,7 +129,7 @@ export default function Library() {
   }
 
   function setLayoutAndUrl(nextLayout: LibraryLayout) {
-    updateParams((next) => (nextLayout === 'grid' ? next.set('layout', 'grid') : next.delete('layout')));
+    updateParams((next) => (nextLayout === 'list' ? next.set('layout', 'list') : next.delete('layout')));
   }
 
   function setPlatformAndUrl(nextPlatform: PlatformTab) {
@@ -229,7 +229,7 @@ export default function Library() {
           </label>
           {!isCollections && (
             <div className="segmented" role="group" aria-label={t('layout.label')}>
-              {([{ key: 'list', label: t('layout.list'), icon: List }, { key: 'grid', label: t('layout.grid'), icon: LayoutGrid }] as const).map(({ key, label, icon: Icon }) => (
+              {([{ key: 'grid', label: t('layout.grid'), icon: LayoutGrid }, { key: 'list', label: t('layout.list'), icon: List }] as const).map(({ key, label, icon: Icon }) => (
                 <button key={key} onClick={() => setLayoutAndUrl(key)} aria-pressed={layout === key} aria-label={label} title={label}>
                   <Icon size={16} aria-hidden="true" />
                 </button>

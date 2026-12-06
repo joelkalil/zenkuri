@@ -479,7 +479,7 @@ export default function Dashboard() {
   const extraNumber = (offset: number) => String(4 + offset).padStart(2, '0');
 
   return (
-    <div className="page hoje">
+    <div className="page page-panels hoje">
       <h1 className="sr-only">{t('title')}</h1>
 
       <div className="hoje-top">
@@ -534,7 +534,7 @@ export default function Dashboard() {
         )}
       </section>
 
-      <section aria-label={t('sections.plan')}>
+      <section className="hoje-half" aria-label={t('sections.plan')}>
         <SectionHead number="02" title={t('sections.plan')} action={<Link to="/plano" className="btn btn-ghost btn-sm">{t('sections.viewPlan')}</Link>} />
         <PlanSummary queue={queueGames} completionOf={completionOf} />
       </section>
@@ -561,7 +561,7 @@ export default function Dashboard() {
       )}
 
       {recentlyPlayed.length > 0 && (
-        <section>
+        <section className="hoje-half">
           <SectionHead number="04" title={t('sections.recent')} action={<Link to="/library?status=inprogress" className="btn btn-ghost btn-sm">{t('sections.seeAll')}</Link>} />
           <div className="ledger" role="table" aria-label={t('ledger.aria')}>
             <div className="ledger-head col-head" role="row">
