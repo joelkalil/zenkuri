@@ -1,0 +1,94 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "bioshock",
+  "title": "BioShock",
+  "summary": "Rapture e Columbia: os três BioShock na Steam, com as versões Remastered como base.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "BioShock",
+    "shortName": "BS",
+    "tagline": "Rapture e Columbia: os três BioShock na Steam, com as versões Remastered como base.",
+    "method": "Ordem de lançamento. Nos três, a conquista de dificuldade máxima sem Vita-Chamber (ou o modo 1999 em Infinite) é a mais pesada: faça a primeira run explorando e a segunda direta, no modo difícil.",
+    "phases": [
+      {
+        "id": "rapture",
+        "title": "Rapture",
+        "summary": "Os dois primeiros remasterizados, com Minerva's Den incluído no segundo.",
+        "entries": [
+          {
+            "appid": "409710",
+            "title": "BioShock Remastered",
+            "year": 2016,
+            "achievements": 65,
+            "hours": [
+              25,
+              30
+            ],
+            "difficulty": 3,
+            "priceBRL": 29.99,
+            "note": "Survivor (difícil sem Vita-Chambers) e todos os diários e plasmids. O Museum of Orphaned Concepts tem conquistas próprias.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "409720",
+            "title": "BioShock 2 Remastered",
+            "year": 2016,
+            "achievements": 53,
+            "hours": [
+              25,
+              30
+            ],
+            "difficulty": 3,
+            "priceBRL": 29.99,
+            "note": "Campanha principal e Minerva's Den. Diários e Little Sisters perdíveis por fase.",
+            "flags": [
+              "missable"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "columbia",
+        "title": "Columbia",
+        "summary": "Infinite e os dois episódios de Burial at Sea.",
+        "entries": [
+          {
+            "appid": "8870",
+            "title": "BioShock Infinite",
+            "year": 2013,
+            "achievements": 80,
+            "hours": [
+              40,
+              50
+            ],
+            "difficulty": 4,
+            "priceBRL": 89.99,
+            "note": "Modo 1999, Burial at Sea e Clash in the Clouds. O 1999 é o filtro: guarde dinheiro para os upgrades certos."
+          }
+        ]
+      }
+    ],
+    "outOfScope": [
+      {
+        "appid": "7670",
+        "title": "BioShock (2007)",
+        "reason": "Versão original sem conquistas; substituída pelo Remastered."
+      },
+      {
+        "appid": "8850",
+        "title": "BioShock 2 (2010)",
+        "reason": "Versão original com multiplayer; o Remastered tem a lista de campanha."
+      }
+    ]
+  }
+}

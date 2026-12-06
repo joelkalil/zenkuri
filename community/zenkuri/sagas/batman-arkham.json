@@ -1,0 +1,116 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "batman-arkham",
+  "title": "Batman: Arkham",
+  "summary": "Do asilo a Gotham inteira: a série Arkham da Rocksteady e da WB Montréal, na ordem que mais rende platina.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Batman: Arkham",
+    "shortName": "Arkham",
+    "tagline": "Do asilo a Gotham inteira: a série Arkham da Rocksteady e da WB Montréal, na ordem que mais rende platina.",
+    "method": "Ordem de lançamento: o combate freeflow evolui a cada jogo e voltar dele fica estranho. Origins e Blackgate são o intervalo antes de Arkham Knight, que é a lista mais longa. Os desafios de combate pedem prática no modo de desafios desde o começo.",
+    "phases": [
+      {
+        "id": "rocksteady",
+        "title": "Asilo e cidade",
+        "summary": "Os dois primeiros da Rocksteady. Charadas, desafios e o NG+ de City.",
+        "entries": [
+          {
+            "appid": "35140",
+            "title": "Batman: Arkham Asylum GOTY",
+            "year": 2010,
+            "achievements": 47,
+            "hours": [
+              25,
+              30
+            ],
+            "difficulty": 3,
+            "priceBRL": 89.99,
+            "note": "Todas as charadas e três medalhas em cada desafio. Fácil depois de dominar o combo."
+          },
+          {
+            "appid": "200260",
+            "title": "Batman: Arkham City GOTY",
+            "year": 2012,
+            "achievements": 64,
+            "hours": [
+              50,
+              60
+            ],
+            "difficulty": 4,
+            "priceBRL": 89.99,
+            "note": "440 charadas, NG+ e os desafios com medalha. Harley Quinn's Revenge vem incluído."
+          }
+        ]
+      },
+      {
+        "id": "origins",
+        "title": "O primeiro ano",
+        "summary": "O prelúdio da WB Montréal e o spin-off em 2.5D.",
+        "entries": [
+          {
+            "appid": "209000",
+            "title": "Batman: Arkham Origins",
+            "year": 2013,
+            "achievements": 60,
+            "hours": [
+              40,
+              50
+            ],
+            "difficulty": 3,
+            "priceBRL": 89.99,
+            "note": "I Am the Night (sem morrer) é a conquista de atenção. O resto é colecionável e desafio."
+          },
+          {
+            "appid": "267490",
+            "title": "Batman: Arkham Origins Blackgate",
+            "year": 2014,
+            "achievements": 30,
+            "hours": [
+              10,
+              15
+            ],
+            "difficulty": 2,
+            "priceBRL": 89.99,
+            "note": "Metroidvania curto; mapa completo e os Batarangs ocultos."
+          }
+        ]
+      },
+      {
+        "id": "knight",
+        "title": "Cavaleiro",
+        "summary": "O final da série e a maior lista, com DLCs incluídos.",
+        "entries": [
+          {
+            "appid": "208650",
+            "title": "Batman: Arkham Knight",
+            "year": 2015,
+            "achievements": 113,
+            "hours": [
+              70,
+              90
+            ],
+            "difficulty": 4,
+            "priceBRL": 89.99,
+            "note": "Knightmare, 243 troféus do Charada e os desafios AR. Os DLCs de história somam boa parte da lista."
+          }
+        ]
+      }
+    ],
+    "outOfScope": [
+      {
+        "appid": "502820",
+        "title": "Batman: Arkham VR",
+        "reason": "Exige headset de realidade virtual."
+      }
+    ]
+  }
+}

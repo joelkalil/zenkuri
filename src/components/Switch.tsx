@@ -16,7 +16,7 @@ export function Switch({ checked, onChange, label, description, disabled }: Swit
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-150 disabled:opacity-40 ${
-        checked ? 'border-transparent bg-violet-500' : 'border-gray-600 bg-gray-850'
+        checked ? 'border-transparent bg-violet-500' : 'border-gray-600 bg-glass-fill'
       }`}
     >
       <span className={`inline-block h-4 w-4 transform rounded-full transition-transform duration-150 ${checked ? 'translate-x-6 bg-zk-accent-ink' : 'translate-x-1 bg-gray-400'}`} />

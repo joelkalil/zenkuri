@@ -1,0 +1,172 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "fromsoftware",
+  "title": "FromSoftware",
+  "summary": "Souls, Sekiro, Elden Ring e Armored Core: a era moderna da FromSoftware na Steam, na ordem que mais rende platina.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "FromSoftware",
+    "shortName": "From",
+    "tagline": "Souls, Sekiro, Elden Ring e Armored Core: a era moderna da FromSoftware na Steam, na ordem que mais rende platina.",
+    "method": "A trilogia Dark Souls vem primeiro e em ordem: cada uma pede três ciclos (NG, NG+ e NG++) para fechar armas, magias e finais, e o ritmo de um treina o seguinte. Sekiro troca o vocabulário de combate e fica no meio, Elden Ring junta tudo e Nightreign, com matchmaking, vai para o fim. Armored Core VI é o descanso: lista curta e sem dependência de online.",
+    "phases": [
+      {
+        "id": "dark-souls",
+        "title": "Trilogia Dark Souls",
+        "summary": "Ordem da história. Os três pedem rota de NG+ planejada para itens exclusivos de cada ciclo.",
+        "entries": [
+          {
+            "appid": "570940",
+            "title": "Dark Souls: Remastered",
+            "year": 2018,
+            "achievements": 41,
+            "hours": [
+              100,
+              120
+            ],
+            "difficulty": 4,
+            "priceBRL": 154.9,
+            "note": "Todas as magias, milagres e armas lendárias pedem três ciclos. Pactos com itens de farm (Sunlight Medal, Dragon Scale) se resolvem no NG.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "335300",
+            "title": "Dark Souls II: Scholar of the First Sin",
+            "year": 2015,
+            "achievements": 38,
+            "hours": [
+              100,
+              120
+            ],
+            "difficulty": 4,
+            "priceBRL": 154.9,
+            "note": "A conquista de todas as magias e o farm de pactos dominam o tempo. Bonfire Ascetic resolve os itens de NG+ sem rejogar tudo.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "374320",
+            "title": "Dark Souls III",
+            "year": 2016,
+            "achievements": 43,
+            "hours": [
+              80,
+              100
+            ],
+            "difficulty": 4,
+            "priceBRL": 229.9,
+            "note": "Três finais e todos os anéis espalhados por NG, NG+ e NG++. Siga uma lista de anéis por ciclo.",
+            "flags": [
+              "missable"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sekiro",
+        "title": "Sekiro",
+        "summary": "Um vocabulário novo: deflexão no lugar de rolagem. Lista curta, mas pede quatro finais.",
+        "entries": [
+          {
+            "appid": "814380",
+            "title": "Sekiro: Shadows Die Twice",
+            "year": 2019,
+            "achievements": 34,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 5,
+            "priceBRL": 274,
+            "note": "Quatro finais e todas as habilidades e próteses. Salve a run antes dos pontos de decisão para cortar os ciclos pela metade.",
+            "flags": [
+              "missable"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lands-between",
+        "title": "Terras Intermédias",
+        "summary": "O mundo aberto junta tudo o que veio antes; Nightreign é o roguelike cooperativo derivado.",
+        "entries": [
+          {
+            "appid": "1245620",
+            "title": "Elden Ring",
+            "year": 2022,
+            "achievements": 42,
+            "hours": [
+              100,
+              130
+            ],
+            "difficulty": 4,
+            "priceBRL": 274.5,
+            "note": "Três ciclos para os seis finais e todos os armamentos lendários. Backup de save antes do final cobre a maior parte.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "2622380",
+            "title": "Elden Ring Nightreign",
+            "year": 2025,
+            "achievements": 37,
+            "hours": [
+              60,
+              90
+            ],
+            "difficulty": 4,
+            "priceBRL": 197.9,
+            "note": "Expedições de três jogadores: dá para jogar solo, mas o grind de chefes e de personagens rende muito mais com grupo.",
+            "flags": [
+              "online"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rubicon",
+        "title": "Rubicon",
+        "summary": "Ação mecânica, fases curtas e reutilizáveis. Bom para fechar a saga sem cansar.",
+        "entries": [
+          {
+            "appid": "1888160",
+            "title": "Armored Core VI: Fires of Rubicon",
+            "year": 2023,
+            "achievements": 30,
+            "hours": [
+              50,
+              60
+            ],
+            "difficulty": 3,
+            "priceBRL": 257.9,
+            "note": "Três ciclos para os três finais, rank S em todas as missões e todas as peças. Missões repetíveis pelo menu tornam tudo menos penoso."
+          }
+        ]
+      }
+    ],
+    "outOfScope": [
+      {
+        "appid": "211420",
+        "title": "Dark Souls: Prepare to Die Edition",
+        "reason": "Fora de venda; substituído pelo Remastered."
+      },
+      {
+        "appid": "236430",
+        "title": "Dark Souls II",
+        "reason": "Versão original; Scholar of the First Sin é a definitiva."
+      }
+    ]
+  }
+}

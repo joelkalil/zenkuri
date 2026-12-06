@@ -4,7 +4,7 @@
   .rk-list { margin: 0; padding: 0; list-style: none; }
   .rk-item { border-top: 1px solid var(--color-gray-800); transition: background var(--motion-fast); }
   .rk-item:last-child { border-bottom: 1px solid var(--color-gray-800); }
-  .rk-item:hover { background: var(--color-gray-850); }
+  .rk-item:hover { background: var(--glass-hover); }
   .rk-row { display: grid; grid-template-columns: 3.25rem 3rem minmax(0, 1fr) 7.5rem 8rem 5rem; align-items: center; gap: 1rem; width: 100%; min-height: 72px; padding: 0.625rem 0.25rem; text-align: left; text-decoration: none; }
   a.rk-row:hover .rk-name { color: var(--color-violet-400); }
   .rk-item[data-muted="true"] .rk-name, .rk-item[data-muted="true"] .rk-pos { color: var(--color-gray-500); }

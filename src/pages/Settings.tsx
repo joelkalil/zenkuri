@@ -541,7 +541,7 @@ function ExportTab({ db, refresh, exportDb, flash }: {
   const payload = useMemo(() => {
     const out: Record<string, unknown> = {
       backlog: db.backlog, pinned: db.pinned, dropped: db.dropped, effort: db.effort, schedule: db.schedule,
-      collections: db.collections, collectionOf: db.collectionOf,
+      collections: db.collections, collectionsOf: db.collectionsOf,
     };
     if (includeNotes) out.notes = db.notes;
     if (includeGuides) out.guides = db.guides;
@@ -577,7 +577,7 @@ function ExportTab({ db, refresh, exportDb, flash }: {
         <Row label={t('settings.export.notes')}><Switch checked={includeNotes} onChange={setIncludeNotes} /><span className="text-sm text-gray-400">{includeNotes ? t('settings.export.included') : t('settings.export.excluded')}</span></Row>
         <Row label={t('settings.export.guides')}><Switch checked={includeGuides} onChange={setIncludeGuides} /><span className="text-sm text-gray-400">{includeGuides ? t('settings.export.includedPlural') : t('settings.export.excluded')}</span></Row>
         <Row label={t('settings.export.preview')}>
-          <pre className="max-h-64 w-full overflow-auto rounded border border-gray-800 bg-gray-900 p-3 font-mono text-xs leading-relaxed text-gray-400">{json}</pre>
+          <pre className="max-h-64 w-full overflow-auto rounded border border-gray-800 bg-glass-fill p-3 font-mono text-xs leading-relaxed text-gray-400">{json}</pre>
         </Row>
         <Row label={t('settings.export.download')}>
           <button onClick={handleExport} className="btn btn-primary btn-sm">{t('settings.export.exportJson')}</button>

@@ -17,6 +17,7 @@ import { GameCover } from '../components/GameCover';
 import { LibraryCard } from '../components/LibraryCard';
 import { PLATFORM_META, type PlatformFilter, platformStats } from '../lib/platforms';
 import type { Game } from '../types/steam';
+import { useBackdropArt } from '../context/BackdropContext';
 import '../styles/hoje.css';
 
 /** Router state that makes the game page link back to Today. */
@@ -137,7 +138,7 @@ function NextThree({ game }: { game: Game }) {
       <p className="col-head">{t('next3.heading')}</p>
       {loading || (!loaded && !error) ? (
         <div aria-hidden="true" className="space-y-2 pt-3 motion-safe:animate-pulse">
-          {[0, 1, 2].map((i) => <div key={i} className="h-8 bg-gray-850" />)}
+          {[0, 1, 2].map((i) => <div key={i} className="h-8 bg-glass-fill" />)}
         </div>
       ) : next.length > 0 ? (
         <ol>
@@ -186,6 +187,7 @@ function NowCard({ focus, position, total, others, completionOf, onPrev, onNext,
   const meta = game.platform ? PLATFORM_META[game.platform] : null;
   const noun = game.platform === 'psn' ? t('noun.trophies') : t('noun.achievements');
   const art = game.heroUrl && !badArt.includes(game.heroUrl) ? game.heroUrl : null;
+  useBackdropArt(art);
   const markBad = (url: string) => setBadArt((list) => (list.includes(url) ? list : [...list, url]));
   const remaining = completion ? completion.total - completion.unlocked : 0;
 
@@ -366,7 +368,7 @@ function RarityRow({ relic }: { relic: UnlockItem }) {
   return (
     <li>
       <Link to={`/game/${relic.gameId}`} state={fromToday} className="rarity-row">
-        {relic.icon ? <img src={relic.icon} alt="" /> : <span aria-hidden="true" className="h-10 w-10 bg-gray-850" />}
+        {relic.icon ? <img src={relic.icon} alt="" /> : <span aria-hidden="true" className="h-10 w-10 bg-glass-fill" />}
         <span className="min-w-0">
           <span className="t block">{relic.achievementTitle}</span>
           <span className="g"><img src={meta.logo} alt="" />{relic.gameName}</span>
@@ -477,12 +479,12 @@ export default function Dashboard() {
   const extraNumber = (offset: number) => String(4 + offset).padStart(2, '0');
 
   return (
-    <div className="page hoje">
+    <div className="page page-panels hoje">
       <h1 className="sr-only">{t('title')}</h1>
 
       <div className="hoje-top">
         {loading && games.length === 0 ? (
-          <p className="hoje-lede" aria-hidden="true"><span className="inline-block h-5 w-72 max-w-full bg-gray-850" /></p>
+          <p className="hoje-lede" aria-hidden="true"><span className="inline-block h-5 w-72 max-w-full bg-glass-fill" /></p>
         ) : (
           <p className="hoje-lede">
             {lede.map(({ label, to, value }, index) => (
@@ -532,7 +534,7 @@ export default function Dashboard() {
         )}
       </section>
 
-      <section aria-label={t('sections.plan')}>
+      <section className="hoje-half" aria-label={t('sections.plan')}>
         <SectionHead number="02" title={t('sections.plan')} action={<Link to="/plano" className="btn btn-ghost btn-sm">{t('sections.viewPlan')}</Link>} />
         <PlanSummary queue={queueGames} completionOf={completionOf} />
       </section>
@@ -559,7 +561,7 @@ export default function Dashboard() {
       )}
 
       {recentlyPlayed.length > 0 && (
-        <section>
+        <section className="hoje-half">
           <SectionHead number="04" title={t('sections.recent')} action={<Link to="/library?status=inprogress" className="btn btn-ghost btn-sm">{t('sections.seeAll')}</Link>} />
           <div className="ledger" role="table" aria-label={t('ledger.aria')}>
             <div className="ledger-head col-head" role="row">

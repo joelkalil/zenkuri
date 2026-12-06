@@ -1,11 +1,11 @@
 import type { StringKey } from '../i18n/types';
 
 /*
- * Navigation map: 4 top-level groups (Today, Library, Achievements, Community)
- * and the subnav of each one. The active group is derived from the pathname:
- * /game/* belongs to Library, /sagas/* and /comunidade to Community, and
- * /settings and /tutoriais belong to no group (profile menu).
- * Route paths stay in Portuguese; only the labels are translated.
+ * Navigation map. NAV_GROUPS (4 groups + their pages) drives the mobile tab
+ * bar and the mobile subnav pills. NAV_SECTIONS is the same set of pages,
+ * flattened for the desktop sidebar: one link per page, with section labels.
+ * /game/* belongs to Library (Games); /settings and /tutoriais sit in the
+ * sidebar footer. Route paths stay in Portuguese; only labels are translated.
  */
 export const GROUP_ID = {
   TODAY: 'hoje',
@@ -50,6 +50,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/', labelKey: 'nav.items.today', isActive: (pathname) => pathname === '/' },
       { to: '/plano', labelKey: 'nav.items.plan', isActive: (pathname) => pathname === '/plano' || pathname === '/backlog' },
+      { to: '/diario', labelKey: 'nav.items.journal', isActive: (pathname) => pathname === '/diario' },
     ],
   },
   {
@@ -58,8 +59,9 @@ export const NAV_GROUPS: NavGroup[] = [
     shortKey: 'nav.short.library',
     to: '/library',
     items: [
-      { to: '/library', labelKey: 'nav.items.games', isActive: (pathname, search) => pathname === '/library' && !isCollectionsView(search) },
+      { to: '/library', labelKey: 'nav.items.games', isActive: (pathname, search) => (pathname === '/library' && !isCollectionsView(search)) || pathname.startsWith('/game/') },
       { to: '/library?view=collections', labelKey: 'nav.items.collections', isActive: (pathname, search) => pathname === '/library' && isCollectionsView(search) },
+      { to: '/sagas', labelKey: 'nav.items.sagas', isActive: (pathname) => isSagasPath(pathname) },
     ],
   },
   {
@@ -69,6 +71,7 @@ export const NAV_GROUPS: NavGroup[] = [
     to: '/hall',
     items: [
       { to: '/hall', labelKey: 'nav.items.hall', isActive: (pathname) => pathname === '/hall' },
+      { to: '/estatisticas', labelKey: 'nav.items.stats', isActive: (pathname) => pathname === '/estatisticas' },
       { to: '/rankings', labelKey: 'nav.items.rankings', isActive: (pathname) => pathname === '/rankings' },
       { to: '/almanaque', labelKey: 'nav.items.almanac', isActive: (pathname) => pathname === '/almanaque' },
     ],
@@ -80,15 +83,20 @@ export const NAV_GROUPS: NavGroup[] = [
     to: '/comunidade',
     items: [
       { to: '/comunidade', labelKey: 'nav.items.community', isActive: (pathname) => pathname === '/comunidade' },
-      { to: '/sagas', labelKey: 'nav.items.sagas', isActive: (pathname) => isSagasPath(pathname) },
     ],
   },
 ];
 
 export function groupOf(pathname: string): GroupId | null {
-  if (pathname === '/' || pathname === '/plano' || pathname === '/backlog') return GROUP_ID.TODAY;
-  if (pathname === '/library' || pathname.startsWith('/game/')) return GROUP_ID.LIBRARY;
-  if (pathname === '/hall' || pathname === '/rankings' || pathname === '/almanaque') return GROUP_ID.ACHIEVEMENTS;
-  if (pathname === '/comunidade' || isSagasPath(pathname)) return GROUP_ID.COMMUNITY;
+  if (pathname === '/' || pathname === '/plano' || pathname === '/backlog' || pathname === '/diario') return GROUP_ID.TODAY;
+  if (pathname === '/library' || pathname.startsWith('/game/') || isSagasPath(pathname)) return GROUP_ID.LIBRARY;
+  if (pathname === '/hall' || pathname === '/rankings' || pathname === '/almanaque' || pathname === '/estatisticas') return GROUP_ID.ACHIEVEMENTS;
+  if (pathname === '/comunidade') return GROUP_ID.COMMUNITY;
   return null;
 }
+
+/** Sidebar footer pages (outside the four groups). */
+export const NAV_FOOTER: NavItem[] = [
+  { to: '/tutoriais', labelKey: 'nav.items.tutorials', isActive: (pathname) => pathname === '/tutoriais' },
+  { to: '/settings', labelKey: 'nav.items.settings', isActive: (pathname) => pathname === '/settings' },
+];

@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
-import { ArrowLeft, Check, ChevronRight, FolderInput, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Check, ChevronRight, Download, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { GameCover } from './GameCover';
 import { LibraryCard } from './LibraryCard';
 import { LibraryGameRail } from './LibraryGameRail';
 import { AutoCollectionsSection } from './AutoCollectionsSection';
+import { CollectionMenu, menuPosition, type CollectionMenuState } from './CollectionMenu';
+import { SteamCollectionsImport } from './SteamCollectionsImport';
 import { useAutoCollections } from '../hooks/useAutoCollections';
+import { COLLECTION_GROUPS, collectionDisplayName, collectionGroupOf, type CollectionGroup } from '../lib/collectionGroups';
 import { useI18n } from '../i18n';
 import type { Game, GameCollection } from '../types/steam';
 
@@ -16,53 +19,49 @@ interface CollectionsViewProps {
   games: Game[];
   completionMap: Map<number, Completion>;
   collections: GameCollection[];
-  collectionOf: Record<string, number>;
+  collectionsOf: Record<string, number[]>;
   onCreate: (name: string, gameIds?: string[]) => void;
   onRename: (id: number, name: string) => void;
   onDelete: (id: number) => void;
-  onAssign: (appid: string, collectionId: number | null) => void;
+  onToggle: (appid: string, collectionId: number, member: boolean) => void;
+  onImportSteam: (mode: 'merge' | 'replace') => Promise<{ created: number; added: number }>;
   showGameRail?: boolean;
 }
 
-interface ContextMenuState {
-  game: Game;
-  x: number;
-  y: number;
-}
-
-export function CollectionsView({ games, completionMap, collections, collectionOf, onCreate, onRename, onDelete, onAssign, showGameRail = true }: CollectionsViewProps) {
+export function CollectionsView({ games, completionMap, collections, collectionsOf, onCreate, onRename, onDelete, onToggle, onImportSteam, showGameRail = true }: CollectionsViewProps) {
   const { t, plural } = useI18n();
   const [newName, setNewName] = useState('');
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editName, setEditName] = useState('');
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
+  const [contextMenu, setContextMenu] = useState<CollectionMenuState | null>(null);
   const [section, setSection] = useState<CollectionsSection>('mine');
+  const [importing, setImporting] = useState(false);
   const auto = useAutoCollections();
-
-  useEffect(() => {
-    if (!contextMenu) return undefined;
-    const close = () => setContextMenu(null);
-    const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && close();
-    window.addEventListener('click', close);
-    window.addEventListener('keydown', closeOnEscape);
-    return () => {
-      window.removeEventListener('click', close);
-      window.removeEventListener('keydown', closeOnEscape);
-    };
-  }, [contextMenu]);
+  const closeMenu = useCallback(() => setContextMenu(null), []);
 
   const byCollection = useMemo(() => {
     const map = new Map<number, Game[]>();
     for (const game of games) {
-      const collectionId = collectionOf[String(game.appid)];
-      if (!collectionId) continue;
-      const members = map.get(collectionId) ?? [];
-      members.push(game);
-      map.set(collectionId, members);
+      for (const collectionId of collectionsOf[String(game.appid)] ?? []) {
+        const members = map.get(collectionId) ?? [];
+        members.push(game);
+        map.set(collectionId, members);
+      }
     }
     return map;
-  }, [games, collectionOf]);
+  }, [games, collectionsOf]);
+
+  /* Grouped by name prefix (Steam convention); inside a group, the bigger collections come first. */
+  const grouped = useMemo(() => {
+    const groups = new Map<CollectionGroup, GameCollection[]>(COLLECTION_GROUPS.map((group) => [group, []]));
+    for (const collection of collections) groups.get(collectionGroupOf(collection.name))!.push(collection);
+    for (const list of groups.values()) {
+      list.sort((a, b) => (byCollection.get(b.id)?.length ?? 0) - (byCollection.get(a.id)?.length ?? 0)
+        || collectionDisplayName(a.name).localeCompare(collectionDisplayName(b.name), undefined, { sensitivity: 'base' }));
+    }
+    return COLLECTION_GROUPS.map((group) => ({ group, list: groups.get(group)! })).filter((entry) => entry.list.length > 0);
+  }, [collections, byCollection]);
 
   function averagePercent(list: Game[]): number {
     const percents = list.map((game) => completionMap.get(game.appid)?.percent).filter((percent): percent is number => percent !== undefined);
@@ -84,21 +83,35 @@ export function CollectionsView({ games, completionMap, collections, collectionO
 
   function openContextMenu(event: MouseEvent, game: Game) {
     event.preventDefault();
-    const menuWidth = 240;
-    const menuHeight = Math.min(420, 80 + collections.length * 34);
-    setContextMenu({
-      game,
-      x: Math.min(event.clientX, window.innerWidth - menuWidth - 12),
-      y: Math.min(event.clientY, window.innerHeight - menuHeight - 12),
-    });
+    setContextMenu({ game, ...menuPosition(event.clientX, event.clientY) });
   }
 
   const selectedCollection = collections.find((collection) => collection.id === selectedId);
   const selectedGames = selectedCollection ? byCollection.get(selectedCollection.id) ?? [] : [];
 
+  function renderCard(collection: GameCollection) {
+    const members = byCollection.get(collection.id) ?? [];
+    return (
+      <button key={collection.id} onClick={() => setSelectedId(collection.id)} className="collection-card">
+        <span className="flex w-full items-start gap-2">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[0.9375rem] font-semibold text-gray-100">{collectionDisplayName(collection.name)}</span>
+            <span className="mt-1 block text-xs text-gray-500">{members.length > 0 ? t('collections.mine.summary', { games: plural('collections.gameCount', members.length), percent: averagePercent(members) }) : plural('collections.gameCount', members.length)}</span>
+          </span>
+          <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
+        </span>
+        <span className="collection-card-covers">
+          {Array.from({ length: 4 }).map((_, i) => members[i]
+            ? <GameCover key={members[i].appid} game={members[i]} portrait className="h-full w-full bg-glass-fill" imgClassName="object-cover" />
+            : <span key={`empty-${i}`} className="grid place-items-center">{i === 0 && members.length === 0 ? <span className="font-display text-lg font-black text-gray-700" aria-hidden="true">全</span> : null}</span>)}
+        </span>
+      </button>
+    );
+  }
+
   const manualView = (
     <div className="lib-collections">
-      {showGameRail && <LibraryGameRail games={games} collections={collections} collectionOf={collectionOf} onAssign={onAssign} />}
+      {showGameRail && <LibraryGameRail games={games} collections={collections} collectionsOf={collectionsOf} onToggle={onToggle} />}
 
       <div className="min-w-0 flex-1">
         {selectedCollection ? (
@@ -116,7 +129,12 @@ export function CollectionsView({ games, completionMap, collections, collectionO
                     <button onClick={() => submitRename(selectedCollection.id)} aria-label={t('collections.mine.saveName')} className="icon-btn text-zk-complete"><Check className="h-4 w-4" /></button>
                     <button onClick={() => setEditingId(null)} aria-label={t('collections.mine.cancelEdit')} className="icon-btn"><X className="h-4 w-4" /></button>
                   </div>
-                ) : <h2 className="font-display text-2xl font-bold text-gray-100">{selectedCollection.name}</h2>}
+                ) : (
+                  <div>
+                    <span className="micro">{t(`collections.groups.${collectionGroupOf(selectedCollection.name)}`)}</span>
+                    <h2 className="font-display text-2xl font-bold text-gray-100">{collectionDisplayName(selectedCollection.name)}</h2>
+                  </div>
+                )}
                 <span className="text-sm text-gray-500">{plural('collections.gameCount', selectedGames.length)}</span>
                 <span className="flex-1" />
                 {editingId !== selectedCollection.id && <div className="flex items-center gap-1">
@@ -134,55 +152,46 @@ export function CollectionsView({ games, completionMap, collections, collectionO
             )}
           </section>
         ) : (
-          <div className="space-y-4">
-            {collections.length === 0 && <p className="text-sm text-gray-500">{t('collections.mine.emptyList')}</p>}
-            <div className="collections-grid">
-              <form className="collection-new" onSubmit={(event) => { event.preventDefault(); submitCreate(); }}>
-                <span className="collection-new-mark mx-auto"><Plus className="h-5 w-5" aria-hidden="true" /></span>
-                <label className="text-center text-sm font-semibold" htmlFor="new-collection-name">{t('collections.mine.newTitle')}</label>
-                <div className="flex gap-2">
-                  <input id="new-collection-name" value={newName} onChange={(event) => setNewName(event.target.value)} placeholder={t('collections.mine.namePlaceholder')} className="field min-w-0 flex-1" />
-                  <button type="submit" disabled={!newName.trim()} className="btn btn-primary h-9 px-3 disabled:opacity-40">{t('collections.mine.create')}</button>
-                </div>
+          <div className="col-groups">
+            <div className="col-toolbar">
+              <form className="col-new" onSubmit={(event) => { event.preventDefault(); submitCreate(); }}>
+                <label className="sr-only" htmlFor="new-collection-name">{t('collections.mine.newTitle')}</label>
+                <Plus className="h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
+                <input id="new-collection-name" value={newName} onChange={(event) => setNewName(event.target.value)} placeholder={t('collections.mine.namePlaceholder')} className="field min-w-0 flex-1" />
+                <button type="submit" disabled={!newName.trim()} className="btn btn-primary h-9 px-3 disabled:opacity-40">{t('collections.mine.create')}</button>
               </form>
-              {collections.map((collection) => {
-                const members = byCollection.get(collection.id) ?? [];
-                return (
-                  <button key={collection.id} onClick={() => setSelectedId(collection.id)} className="collection-card">
-                    <span className="flex w-full items-start gap-2">
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[0.9375rem] font-semibold text-gray-100">{collection.name}</span>
-                        <span className="mt-1 block text-xs text-gray-500">{members.length > 0 ? t('collections.mine.summary', { games: plural('collections.gameCount', members.length), percent: averagePercent(members) }) : plural('collections.gameCount', members.length)}</span>
-                      </span>
-                      <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
-                    </span>
-                    <span className="collection-card-covers">
-                      {Array.from({ length: 4 }).map((_, i) => members[i]
-                        ? <GameCover key={members[i].appid} game={members[i]} portrait className="h-full w-full bg-gray-850" imgClassName="object-cover" />
-                        : <span key={`empty-${i}`} className="grid place-items-center">{i === 0 && members.length === 0 ? <span className="font-display text-lg font-black text-gray-700" aria-hidden="true">全</span> : null}</span>)}
-                    </span>
-                  </button>
-                );
-              })}
+              <button type="button" className="btn btn-secondary" aria-expanded={importing} onClick={() => setImporting((open) => !open)}>
+                <Download size={15} aria-hidden="true" />{t('collections.mine.importSteam')}
+              </button>
             </div>
+
+            {importing && <SteamCollectionsImport onImport={onImportSteam} onClose={() => setImporting(false)} />}
+
+            {collections.length === 0 && <p className="text-sm text-gray-500">{t('collections.mine.emptyList')}</p>}
+
+            {grouped.length > 1 && (
+              <nav className="col-jump" aria-label={t('collections.mine.groupsLabel')}>
+                {grouped.map(({ group, list }) => (
+                  <a key={group} href={`#col-${group}`}>{t(`collections.groups.${group}`)}<span className="count">{list.length}</span></a>
+                ))}
+              </nav>
+            )}
+
+            {grouped.map(({ group, list }) => (
+              <section key={group} id={`col-${group}`} className="col-group" aria-labelledby={`col-${group}-title`}>
+                <h3 id={`col-${group}-title`} className="col-group-title">
+                  {t(`collections.groups.${group}`)}<span>{plural('collections.collectionCount', list.length)}</span>
+                </h3>
+                <div className="collections-grid">{list.map(renderCard)}</div>
+              </section>
+            ))}
           </div>
         )}
       </div>
 
       {contextMenu && (
-        <div role="menu" aria-label={t('collections.menu.label', { name: contextMenu.game.name })} onClick={(event) => event.stopPropagation()}
-          className="lib-menu" style={{ left: contextMenu.x, top: contextMenu.y }}>
-          <div className="lib-menu-head"><p className="truncate text-xs font-semibold text-gray-100">{contextMenu.game.name}</p><p className="micro mt-0.5">{t('collections.menu.add')}</p></div>
-          <div className="max-h-72 overflow-y-auto py-1">
-            {collections.map((collection) => {
-              const current = collectionOf[String(contextMenu.game.appid)] === collection.id;
-              return <button key={collection.id} role="menuitem" aria-current={current} onClick={() => { onAssign(String(contextMenu.game.appid), collection.id); setContextMenu(null); }}>
-                <FolderInput className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{collection.name}</span>{current && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-              </button>;
-            })}
-          </div>
-          {collectionOf[String(contextMenu.game.appid)] && <button role="menuitem" className="danger" onClick={() => { onAssign(String(contextMenu.game.appid), null); setContextMenu(null); }}><X className="h-3.5 w-3.5" aria-hidden="true" /> {t('collections.menu.remove')}</button>}
-        </div>
+        <CollectionMenu menu={contextMenu} collections={collections} memberIds={collectionsOf[String(contextMenu.game.appid)] ?? []}
+          onToggle={onToggle} onClose={closeMenu} />
       )}
     </div>
   );

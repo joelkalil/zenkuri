@@ -58,7 +58,7 @@ function QueueRow({ game, index, completion, month, months, thisMonth, onRemove,
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`group relative grid grid-cols-[1.25rem_3.5rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-gray-800 px-1 py-3 ${isDragging ? 'z-10 rounded bg-gray-850 shadow-[var(--popover-shadow)]' : ''}`}
+      className={`group relative grid grid-cols-[1.25rem_3.5rem_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-gray-800 px-1 py-3 ${isDragging ? 'z-10 rounded bg-[var(--glass-bg-strong)] backdrop-blur-xl shadow-[var(--popover-shadow)]' : ''}`}
     >
       <span className="num text-right text-sm text-gray-500">{index + 1}</span>
       <Link to={`/game/${game.appid}`} tabIndex={-1} aria-hidden="true">
@@ -91,7 +91,7 @@ function QueueRow({ game, index, completion, month, months, thisMonth, onRemove,
           {...attributes}
           {...listeners}
           aria-label={t('plan.queue.moveAria', { name: game.name })}
-          className="grid h-9 w-8 cursor-grab touch-none place-items-center rounded text-gray-500 hover:bg-gray-850 hover:text-gray-200 active:cursor-grabbing"
+          className="grid h-9 w-8 cursor-grab touch-none place-items-center rounded text-gray-500 hover:bg-glass-hover hover:text-gray-200 active:cursor-grabbing"
         >
           <GripVertical className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -100,7 +100,7 @@ function QueueRow({ game, index, completion, month, months, thisMonth, onRemove,
           onClick={onRemove}
           aria-label={t('plan.queue.removeAria', { name: game.name })}
           title={t('plan.queue.removeTitle')}
-          className="grid h-9 w-8 place-items-center rounded text-gray-500 transition-colors hover:bg-gray-850 hover:text-zk-danger [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
+          className="grid h-9 w-8 place-items-center rounded text-gray-500 transition-colors hover:bg-glass-hover hover:text-zk-danger [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

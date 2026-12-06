@@ -1,11 +1,11 @@
-/* Update progress popup: fixed bottom-left, one row per source. Flat, single accent. */
+/* Update progress popup: fixed bottom-left of the content stage (clear of the sidebar), one row per source. */
 @layer components {
-  .popover.update-toast { position: fixed; z-index: 58; left: 1rem; bottom: 1rem; width: min(320px, calc(100vw - 2rem)); padding: 0; }
-  .update-toast-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.625rem 0.5rem 0.625rem 1rem; border-bottom: 1px solid var(--color-gray-800); }
+  .popover.update-toast { position: fixed; z-index: 58; left: calc(var(--shell-gap) * 2 + var(--sidenav-current, var(--sidenav-w)) + 0.75rem); bottom: calc(var(--shell-gap) + 0.75rem); width: min(320px, calc(100vw - 2rem)); padding: 0; }
+  .update-toast-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.625rem 0.5rem 0.625rem 1rem; border-bottom: 1px solid var(--glass-border); }
   .update-toast-title { color: var(--color-gray-100); font-size: 0.875rem; font-weight: 600; }
   .update-toast[data-state="error"] .update-toast-title { color: var(--zk-danger); }
   .update-toast-close { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; color: var(--color-gray-500); transition: background var(--motion-fast), color var(--motion-fast); }
-  .update-toast-close:hover { background: var(--color-gray-850); color: var(--color-gray-100); }
+  .update-toast-close:hover { background: var(--glass-hover); color: var(--color-gray-100); }
   .update-toast-list { display: grid; gap: 0.875rem; margin: 0; padding: 0.875rem 1rem 1rem; list-style: none; }
   .update-row-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.8125rem; }
   .update-row-name { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-gray-100); font-weight: 600; }

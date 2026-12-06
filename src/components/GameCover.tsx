@@ -53,7 +53,7 @@ export function GameCover({ game, className = '', imgClassName = '', portrait = 
     <div
       role="img"
       aria-label={game.name}
-      className={`${className} relative flex flex-col items-center justify-center gap-1 overflow-hidden bg-gray-850 text-gray-300`}
+      className={`${className} relative flex flex-col items-center justify-center gap-1 overflow-hidden bg-glass-fill text-gray-300`}
     >
       <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-display text-5xl font-black leading-none text-gray-800">全</span>
       <span className="relative max-w-full px-2 text-center font-display text-xs font-bold leading-tight line-clamp-3">{game.name}</span>

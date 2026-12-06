@@ -1,0 +1,64 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "hollow-knight",
+  "title": "Hollow Knight",
+  "summary": "De Hallownest a Pharloom: os dois metroidvanias da Team Cherry, com Steel Soul e Panteões no caminho.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Hollow Knight",
+    "shortName": "HK",
+    "tagline": "De Hallownest a Pharloom: os dois metroidvanias da Team Cherry, com Steel Soul e Panteões no caminho.",
+    "method": "Ordem de lançamento: Silksong pressupõe o vocabulário de movimento e de leitura de padrões do primeiro. Em cada jogo, feche o 112% numa save normal antes de encarar Steel Soul e speedrun numa save separada.",
+    "phases": [
+      {
+        "id": "hallownest",
+        "title": "Hallownest",
+        "summary": "O jogo base e os quatro DLCs gratuitos. Os Panteões do Godmaster são o teto de dificuldade da lista.",
+        "entries": [
+          {
+            "appid": "367520",
+            "title": "Hollow Knight",
+            "year": 2017,
+            "achievements": 63,
+            "hours": [
+              60,
+              80
+            ],
+            "difficulty": 5,
+            "priceBRL": 46.99,
+            "note": "Pantheon of Hallownest, Steel Soul e speedrun abaixo de 5h. Faça a run de 5h já sabendo a rota; Steel Soul pode ser combinado com ela."
+          }
+        ]
+      },
+      {
+        "id": "pharloom",
+        "title": "Pharloom",
+        "summary": "A continuação com Hornet. Ritmo mais agressivo e a mesma estrutura de 100% + Steel Soul.",
+        "entries": [
+          {
+            "appid": "1030300",
+            "title": "Hollow Knight: Silksong",
+            "year": 2025,
+            "achievements": 52,
+            "hours": [
+              50,
+              70
+            ],
+            "difficulty": 5,
+            "priceBRL": 59.99,
+            "note": "Steel Soul e speedrun numa save separada; feche o mapa e as ferramentas antes, na save principal."
+          }
+        ]
+      }
+    ],
+    "outOfScope": []
+  }
+}

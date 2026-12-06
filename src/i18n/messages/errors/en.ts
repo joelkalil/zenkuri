@@ -39,6 +39,8 @@ export const errorsEn = {
     },
     collections: {
       name_required: 'Enter a name for the collection.',
+      not_found: 'Collection not found.',
+      steam_not_found: 'Steam collections were not found on this computer. Open Steam at least once or set ZENKURI_STEAM_PATH in .env.',
     },
     plan: {
       not_found: 'You do not have a plan yet.',

@@ -68,7 +68,7 @@ export default function Library() {
   const { formatNumber, plural } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const { gamesWithStats, loading, error, completionMap } = useSteam();
-  const { db, toggleBacklog, togglePinned, createCollection, renameCollection, deleteCollection, setCollection } = useLocalDb();
+  const { db, toggleBacklog, togglePinned, createCollection, renameCollection, deleteCollection, setCollectionMember, importSteamCollections } = useLocalDb();
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<SortMode>('name');
   const storageKey = STORAGE_PREFIX + searchParams.toString();
@@ -81,7 +81,7 @@ export default function Library() {
   const filter = parseFilter(searchParams.get('status'));
   const platform = parsePlatform(searchParams.get('platform'));
   const isCollections = searchParams.get('view') === 'collections';
-  const layout: LibraryLayout = searchParams.get('layout') === 'grid' ? 'grid' : 'list';
+  const layout: LibraryLayout = searchParams.get('layout') === 'list' ? 'list' : 'grid';
 
   /* any change to search, filter, platform, sort or layout goes back to the first batch (skipped on mount) */
   const resetKey = `${search}|${filter}|${platform}|${sort}|${layout}`;
@@ -129,7 +129,7 @@ export default function Library() {
   }
 
   function setLayoutAndUrl(nextLayout: LibraryLayout) {
-    updateParams((next) => (nextLayout === 'grid' ? next.set('layout', 'grid') : next.delete('layout')));
+    updateParams((next) => (nextLayout === 'list' ? next.set('layout', 'list') : next.delete('layout')));
   }
 
   function setPlatformAndUrl(nextPlatform: PlatformTab) {
@@ -217,7 +217,8 @@ export default function Library() {
   }
 
   return (
-    <div className="page biblioteca">
+    <div className="page page-panels biblioteca">
+      <div className="lib-top">
       <header className="lib-head">
         <h1 className="lib-title">
           {isCollections ? t('title.collections') : t('title.library')}
@@ -229,7 +230,7 @@ export default function Library() {
           </label>
           {!isCollections && (
             <div className="segmented" role="group" aria-label={t('layout.label')}>
-              {([{ key: 'list', label: t('layout.list'), icon: List }, { key: 'grid', label: t('layout.grid'), icon: LayoutGrid }] as const).map(({ key, label, icon: Icon }) => (
+              {([{ key: 'grid', label: t('layout.grid'), icon: LayoutGrid }, { key: 'list', label: t('layout.list'), icon: List }] as const).map(({ key, label, icon: Icon }) => (
                 <button key={key} onClick={() => setLayoutAndUrl(key)} aria-pressed={layout === key} aria-label={label} title={label}>
                   <Icon size={16} aria-hidden="true" />
                 </button>
@@ -269,6 +270,8 @@ export default function Library() {
         </div>
       )}
 
+      </div>
+
       {error && <p role="alert" className="text-sm text-zk-danger">{error}</p>}
 
       <div className="min-w-0" ref={listTopRef}>
@@ -281,9 +284,9 @@ export default function Library() {
         ) : isCollections ? (
           <CollectionsView
             games={filtered} completionMap={completionMap}
-            collections={db.collections} collectionOf={db.collectionOf}
+            collections={db.collections} collectionsOf={db.collectionsOf}
             onCreate={createCollection} onRename={renameCollection}
-            onDelete={deleteCollection} onAssign={setCollection}
+            onDelete={deleteCollection} onToggle={setCollectionMember} onImportSteam={importSteamCollections}
           />
         ) : layout === 'list' ? (
           <div className="lib-table" role="table" aria-label={t('table.label')}>

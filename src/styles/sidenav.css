@@ -1,0 +1,57 @@
+/* Floating glass sidebar (>=768px). Spec: .artefacts/designs/2026-12-04-glass/spec.md */
+@layer components {
+  .sidenav { position: relative; z-index: 45; display: flex; flex-direction: column; gap: 0.25rem; width: var(--sidenav-w); min-height: 0; padding: 0.75rem 0.625rem; border-radius: var(--radius-shell); transition: width 200ms var(--motion-ease); }
+  .sidenav[data-expanded="true"] { width: var(--sidenav-w-open); }
+
+  .sidenav-brand { display: flex; align-items: center; justify-content: center; height: 44px; margin-bottom: 0.75rem; border-radius: 10px; text-decoration: none; }
+  .sidenav[data-expanded="true"] .sidenav-brand { justify-content: flex-start; padding-inline: 0.5rem; }
+
+  .sidenav-nav { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; margin-inline: -0.625rem; padding-inline: 0.625rem; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+  .sidenav-nav::-webkit-scrollbar { display: none; }
+  .sidenav-section { display: flex; flex-direction: column; gap: 0.125rem; }
+  .sidenav-section-label { padding: 0.25rem 0.75rem 0.25rem; color: var(--color-gray-500); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  /* Collapsed: the section label becomes a divider (still read by screen readers). */
+  .sidenav[data-expanded="false"] .sidenav-section-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sidenav[data-expanded="false"] .sidenav-section + .sidenav-section { padding-top: 0.5rem; border-top: 1px solid var(--glass-border); }
+  .sidenav-item { position: relative; display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 40px; padding-inline: 0.6875rem; border-radius: 10px; color: var(--color-gray-400); font-size: 0.875rem; font-weight: 500; text-align: left; text-decoration: none; white-space: nowrap; transition: background var(--motion-fast), color var(--motion-fast); }
+  .sidenav-item > svg { flex-shrink: 0; }
+  .sidenav-item:hover, .sidenav-item[aria-expanded="true"] { background: var(--glass-hover); color: var(--color-gray-100); }
+  /* Active: tinted pill + 3px accent bar (state never by color alone). */
+  .sidenav-item[aria-current="page"] { color: var(--color-gray-50); font-weight: 600; background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .sidenav-item[aria-current="page"]::before { content: ''; position: absolute; left: -0.625rem; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-violet-500); }
+  .sidenav-item[aria-current="page"] > svg { color: var(--color-violet-400); }
+
+  .sidenav-label { overflow: hidden; text-overflow: ellipsis; }
+  /* Collapsed: labels hidden visually, still read by screen readers. */
+  .sidenav[data-expanded="false"] .sidenav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .sidenav-foot { flex-shrink: 0; display: flex; flex-direction: column; gap: 0.125rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--glass-border); }
+  .sidenav-foot .sync-btn { justify-content: flex-start; width: 100%; height: 44px; padding-inline: 0.9375rem; border-radius: 10px; }
+  .sidenav-foot .sync-btn:hover:not(:disabled) { background: var(--glass-hover); }
+  .sidenav[data-expanded="false"] .sync-btn { justify-content: center; padding-inline: 0; }
+  .sidenav[data-expanded="false"] .sync-label { display: none; }
+  .sidenav[data-expanded="true"] .sync-label { display: inline; overflow: hidden; text-overflow: ellipsis; }
+  .sidenav-foot .level-chip { min-height: 44px; border-radius: 10px; padding-inline: 0.75rem; }
+  .sidenav-foot .level-chip:hover { background: var(--glass-hover); }
+  .sidenav[data-expanded="false"] .level-chip { align-items: center; padding-inline: 0.5rem; }
+  .sidenav[data-expanded="false"] .level-chip-text { justify-content: center; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 700; }
+  .sidenav[data-expanded="false"] .level-chip-track { width: 28px; margin-inline: auto; }
+
+  .sidenav-profile { padding-inline: 0.5rem; }
+  .sidenav[data-expanded="false"] .sidenav-profile { justify-content: center; padding-inline: 0; }
+  .sidenav-profile .profile-avatar { flex-shrink: 0; border-radius: 8px; }
+  .sidenav .profile-panel { top: auto; right: auto; bottom: 0; left: calc(100% + 1.25rem); max-height: calc(100dvh - 2rem); }
+
+  .sidenav-toggle { justify-content: center; padding-inline: 0; color: var(--color-gray-500); }
+  .sidenav[data-expanded="true"] .sidenav-toggle { justify-content: flex-end; padding-inline: 0.8125rem; }
+
+  /* Short windows: tighten rows so the whole list fits before scrolling. */
+  @media (max-height: 820px) {
+    .sidenav-item { min-height: 36px; }
+    .sidenav-foot .sync-btn, .sidenav-foot .level-chip { height: 36px; min-height: 36px; }
+    .sidenav-brand { margin-bottom: 0.25rem; }
+  }
+  @media (max-width: 767px) {
+    .sidenav { display: none; }
+  }
+}

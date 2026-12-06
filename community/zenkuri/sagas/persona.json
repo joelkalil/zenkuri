@@ -1,0 +1,148 @@
+{
+  "schema": "zenkuri.publication/v1",
+  "language": "pt-BR",
+  "kind": "saga",
+  "slug": "persona",
+  "title": "Persona",
+  "summary": "De Iwatodai a Tóquio: os Persona da Steam por geração, do 3 Reload ao 5 Tactica.",
+  "author": {
+    "handle": "joel",
+    "name": "Joel"
+  },
+  "version": 1,
+  "publishedAt": "2026-12-05",
+  "payload": {
+    "priceCheckedAt": "2026-12-05",
+    "name": "Persona",
+    "shortName": "P",
+    "tagline": "De Iwatodai a Tóquio: os Persona da Steam por geração, do 3 Reload ao 5 Tactica.",
+    "method": "Por geração, na ordem da história. Dentro de cada uma, o RPG principal vem antes do spin-off para a história não ser estragada. As listas de Social Link e Confidant têm prazos no calendário do jogo: um guia de agenda na primeira run evita o NG+.",
+    "phases": [
+      {
+        "id": "p3",
+        "title": "Persona 3",
+        "summary": "Reload é a releitura moderna; Portable tem a rota da protagonista feminina e lista própria.",
+        "entries": [
+          {
+            "appid": "2161700",
+            "title": "Persona 3 Reload",
+            "year": 2024,
+            "achievements": 56,
+            "hours": [
+              100,
+              120
+            ],
+            "difficulty": 2,
+            "priceBRL": 249.9,
+            "note": "Social Links no máximo, todas as Personas do compêndio e Elizabeth. Sem guia de calendário, só no NG+.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "1809700",
+            "title": "Persona 3 Portable",
+            "year": 2023,
+            "achievements": 36,
+            "hours": [
+              70,
+              90
+            ],
+            "difficulty": 2,
+            "priceBRL": 99.99,
+            "note": "Faça a rota da protagonista feminina: Social Links diferentes renovam a história que você acabou de jogar.",
+            "flags": [
+              "missable"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "title": "Persona 4",
+        "summary": "Inaba: o RPG e a continuação em jogo de luta.",
+        "entries": [
+          {
+            "appid": "1113000",
+            "title": "Persona 4 Golden",
+            "year": 2020,
+            "achievements": 50,
+            "hours": [
+              80,
+              100
+            ],
+            "difficulty": 2,
+            "priceBRL": 99.9,
+            "note": "Final verdadeiro, Social Links e Marie. Os prazos de outubro e dezembro são os perdíveis.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "1602010",
+            "title": "Persona 4 Arena Ultimax",
+            "year": 2022,
+            "achievements": 51,
+            "hours": [
+              40,
+              60
+            ],
+            "difficulty": 3,
+            "priceBRL": 139.9,
+            "note": "Jogo de luta com Story, Arcade e Score Attack. O modo Golden Arena concentra o grind."
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "title": "Persona 5",
+        "summary": "Os Phantom Thieves: o RPG e dois spin-offs que seguem a história.",
+        "entries": [
+          {
+            "appid": "1687950",
+            "title": "Persona 5 Royal",
+            "year": 2022,
+            "achievements": 53,
+            "hours": [
+              120,
+              140
+            ],
+            "difficulty": 2,
+            "priceBRL": 249.9,
+            "note": "Terceiro semestre, todos os Confidants e compêndio completo. A agenda de Mementos e dos Confidants é o que decide a run.",
+            "flags": [
+              "missable"
+            ]
+          },
+          {
+            "appid": "1382330",
+            "title": "Persona 5 Strikers",
+            "year": 2021,
+            "achievements": 47,
+            "hours": [
+              60,
+              70
+            ],
+            "difficulty": 2,
+            "priceBRL": 249,
+            "note": "Musou com Jails e Requests. Merciless e as missões opcionais fecham a lista."
+          },
+          {
+            "appid": "2254740",
+            "title": "Persona 5 Tactica",
+            "year": 2023,
+            "achievements": 40,
+            "hours": [
+              40,
+              50
+            ],
+            "difficulty": 2,
+            "priceBRL": 249.9,
+            "note": "Tático curto; os quests de três estrelas são o único ponto de atenção."
+          }
+        ]
+      }
+    ],
+    "outOfScope": []
+  }
+}

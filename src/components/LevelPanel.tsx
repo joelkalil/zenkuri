@@ -289,7 +289,7 @@ export function PlatformLevels({ onOpenConnections }: { onOpenConnections: () =>
         <button
           onClick={() => load(true)}
           disabled={loading}
-          className="flex min-h-10 items-center gap-2 rounded px-3 text-sm font-medium text-gray-400 transition-colors hover:bg-gray-850 hover:text-gray-100 disabled:cursor-progress disabled:opacity-60"
+          className="flex min-h-10 items-center gap-2 rounded px-3 text-sm font-medium text-gray-400 transition-colors hover:bg-glass-hover hover:text-gray-100 disabled:cursor-progress disabled:opacity-60"
         >
           <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           {loading ? t('levelPanel.platforms.refreshing') : t('levelPanel.platforms.refresh')}

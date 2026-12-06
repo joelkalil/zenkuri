@@ -1,0 +1,48 @@
+/* Journal: one glass card per day, newest first. */
+@layer components {
+  .jr { max-width: 64rem; }
+  .jr-head { border-top: 0; padding-top: 0; }
+  .jr-day { display: grid; gap: 1rem; }
+  .jr-day-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding-bottom: 0.625rem; border-bottom: 1px solid var(--color-gray-800); }
+  .jr-day-head h2 { font-size: 1.125rem; font-weight: 700; color: var(--color-gray-50); text-transform: capitalize; }
+  .jr-day-sub { font-size: 0.8125rem; color: var(--color-gray-400); font-variant-numeric: tabular-nums; }
+
+  .jr-events { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .jr-event { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 32px; font-size: 0.875rem; color: var(--color-gray-200); }
+  .jr-event a { color: var(--color-gray-100); font-weight: 600; text-decoration: none; }
+  .jr-event a:hover { color: var(--color-violet-400); }
+  .jr-event > svg { color: var(--color-gray-400); }
+  .jr-tag { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray-500); }
+  .jr-event[data-kind="platinum"] .jr-tag { color: var(--color-violet-400); }
+  .jr-event[data-kind="perfect"] .jr-tag { color: var(--zk-complete); }
+
+  .jr-games { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; }
+  .jr-game { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0.875rem; align-items: start; }
+  .jr-game-cover { display: block; width: 44px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius-cover); background: var(--glass-fill); }
+  .jr-game-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .jr-game-name { font-size: 0.9375rem; font-weight: 600; color: var(--color-gray-100); text-decoration: none; }
+  .jr-game-name:hover { color: var(--color-violet-400); }
+  .jr-game-meta { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--color-gray-400); }
+  .jr-game-meta img { width: 12px; height: 12px; object-fit: contain; }
+  .jr-items { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .jr-items > li { display: inline-flex; align-items: center; gap: 0.375rem; max-width: 16rem; height: 28px; padding: 0 0.5rem 0 2px; border-radius: 6px; background: var(--glass-fill); font-size: 0.75rem; color: var(--color-gray-300); }
+  .jr-items img, .jr-item-ph { width: 24px; height: 24px; flex-shrink: 0; border-radius: 4px; object-fit: cover; background: var(--glass-fill); }
+  .jr-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .jr-items > li.jr-more { padding-inline: 0.5rem; font-family: var(--font-mono); color: var(--color-gray-400); }
+
+  .jr-note { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 0 0 1rem; border-left: 2px solid var(--color-violet-500); }
+  .jr-note p { flex: 1; min-width: 0; white-space: pre-wrap; font-size: 0.875rem; line-height: 1.6; color: var(--color-gray-200); }
+  .jr-add { justify-self: start; margin-left: -0.75rem; }
+  .jr-note-form { display: grid; gap: 0.5rem; }
+  .jr-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .jr-error { font-size: 0.8125rem; color: var(--zk-danger); }
+
+  .jr-foot { display: flex; justify-content: center; padding-block: 0.5rem 2rem; }
+  .jr-end { font-size: 0.8125rem; color: var(--color-gray-300); }
+
+  @media (max-width: 767px) {
+    .jr-game { grid-template-columns: 36px minmax(0, 1fr); }
+    .jr-game-cover { width: 36px; }
+    .jr-items > li { max-width: 100%; }
+  }
+}

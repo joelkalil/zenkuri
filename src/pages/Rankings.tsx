@@ -199,7 +199,7 @@ function ListHead() {
 function SkeletonList() {
   return (
     <div className="space-y-3" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-[72px] rounded-sm bg-gray-850" />)}
+      {Array.from({ length: 5 }, (_, index) => <div key={index} className="h-[72px] rounded-sm bg-glass-fill" />)}
     </div>
   );
 }
@@ -359,7 +359,7 @@ function CuratedList({ gamesByKey, notes }: CuratedListProps) {
               rank={index + 1}
               cover={isSteam
                 ? <StoreCover appid={entry.externalId} title={entry.title} className="h-full w-full" />
-                : <span className="grid h-full w-full place-items-center bg-gray-850 p-1 text-center font-display text-[9px] font-bold leading-tight text-gray-500">{entry.title}</span>}
+                : <span className="grid h-full w-full place-items-center bg-glass-fill p-1 text-center font-display text-[9px] font-bold leading-tight text-gray-500">{entry.title}</span>}
               title={isSteam ? (
                 <a href={steamStoreUrl(entry.externalId)} target="_blank" rel="noopener noreferrer" className="rk-store-link">
                   {entry.title}<ExternalLink className="h-3 w-3 shrink-0" aria-label={t('curated.storeLink')} />
@@ -420,7 +420,8 @@ export default function Rankings() {
   const noGames = !gamesLoading && games.length === 0;
 
   return (
-    <div className="page">
+    <div className="page page-panels">
+      <div className="page-top">
       <header className="page-head">
         <div>
           <span className="page-eyebrow">{t('page.eyebrow')}</span>
@@ -450,9 +451,10 @@ export default function Rankings() {
           <button type="button" aria-pressed={active === CURATED_TAB} onClick={() => selectTab(CURATED_TAB)} className="subtab">{t('lists.essentials.label')}</button>
         </div>
       </div>
+      </div>
 
-      <div className="grid items-start gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0">
+      <div className="on-stage grid items-start gap-[var(--stage-pad)] xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="panel min-w-0">
           {active === CURATED_TAB ? (
             <CuratedList gamesByKey={gamesByKey} notes={notes} />
           ) : noGames ? (
@@ -466,9 +468,9 @@ export default function Rankings() {
           )}
         </div>
 
-        <aside className="space-y-8 xl:sticky xl:top-0">
+        <aside className="panel space-y-8 xl:sticky xl:top-0">
           {historyLoading ? (
-            <div className="h-80 animate-pulse rounded-sm bg-gray-900" />
+            <div className="h-80 animate-pulse rounded-sm bg-glass-fill" />
           ) : (
             <>
               <RecentSection number="02" title={t('recent.platinumsTitle')} subtitle={t('recent.platinumsSubtitle')} items={history.platinums} />

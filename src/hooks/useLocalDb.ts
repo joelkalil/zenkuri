@@ -4,8 +4,10 @@ import {
   deleteCollectionApi,
   fetchPlanning,
   patchPlanning,
+  importSteamCollectionsApi,
   renameCollectionApi,
   reorderBacklogApi,
+  setCollectionMemberApi,
 } from '../lib/api';
 import type { PatinaDb, EffortLevel } from '../types/steam';
 
@@ -18,7 +20,7 @@ const DEFAULT_DB: PatinaDb = {
   schedule: {},
   guides: {},
   collections: [],
-  collectionOf: {},
+  collectionsOf: {},
 };
 
 export function readDb(): PatinaDb {
@@ -129,24 +131,34 @@ export function useLocalDb() {
       setDb((prev) => ({
         ...prev,
         collections: prev.collections.filter((c) => c.id !== id),
-        collectionOf: Object.fromEntries(Object.entries(prev.collectionOf).filter(([, cid]) => cid !== id)),
+        collectionsOf: Object.fromEntries(
+          Object.entries(prev.collectionsOf).map(([appid, ids]) => [appid, ids.filter((cid) => cid !== id)]),
+        ),
       }));
       deleteCollectionApi(id).then(setDb).catch(refresh);
     },
     [refresh],
   );
 
-  const setCollection = useCallback(
-    (appid: string, collectionId: number | null) => {
+  /** Adds the game to (member = true) or removes it from one collection; the others are untouched. */
+  const setCollectionMember = useCallback(
+    (appid: string, collectionId: number, member: boolean) => {
       setDb((prev) => {
-        const collectionOf = { ...prev.collectionOf };
-        if (collectionId) collectionOf[appid] = collectionId;
-        else delete collectionOf[appid];
-        return { ...prev, collectionOf };
+        const current = prev.collectionsOf[appid] ?? [];
+        const next = member ? [...new Set([...current, collectionId])] : current.filter((id) => id !== collectionId);
+        return { ...prev, collectionsOf: { ...prev.collectionsOf, [appid]: next } };
       });
-      patchPlanning(appid, { collectionId }).then(setDb).catch(refresh);
+      setCollectionMemberApi(collectionId, appid, member).then(setDb).catch(refresh);
     },
     [refresh],
+  );
+
+  const importSteamCollections = useCallback(
+    (mode: 'merge' | 'replace') => importSteamCollectionsApi(mode).then((result) => {
+      setDb({ ...DEFAULT_DB, ...result.planning });
+      return result;
+    }),
+    [],
   );
 
   const reorderBacklog = useCallback(
@@ -170,6 +182,7 @@ export function useLocalDb() {
 
   return {
     db, refresh, toggleBacklog, togglePinned, toggleDropped, setNote, setGuide, setEffort, setSchedule,
-    reorderBacklog, exportDb, createCollection, renameCollection, deleteCollection, setCollection,
+    reorderBacklog, exportDb, createCollection, renameCollection, deleteCollection, setCollectionMember,
+    importSteamCollections,
   };
 }

@@ -14,6 +14,10 @@ export const shellEn = {
     syncedAgo: 'Updated {when}',
     syncNow: 'Update now',
   },
+  sidebar: {
+    expand: 'Expand menu',
+    collapse: 'Collapse menu',
+  },
   profile: {
     openMenu: 'Open profile menu',
     title: 'Profile',

@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useMemo, useState } from 'react';
-import { ChevronLeft, Pin } from 'lucide-react';
+import { ChevronLeft, Pin, X } from 'lucide-react';
 import { useSteam } from '../context/SteamContext';
 import { useI18n, useT } from '../i18n';
 import { useGameDetails } from '../hooks/useSteamApi';
@@ -17,7 +17,9 @@ import { PersonalNoteEditor } from '../components/PersonalNoteEditor';
 import { Stamp } from '../components/Stamp';
 import { PLATFORM_META, hasPsnPlatinum, psnTrophyBreakdown } from '../lib/platforms';
 import { formatMinutes } from '../lib/planDates';
+import { collectionDisplayName } from '../lib/collectionGroups';
 import type { AchievementWithStatus, EffortLevel, Game, Platform } from '../types/steam';
+import { useBackdropArt } from '../context/BackdropContext';
 import '../styles/jogo.css';
 
 type TrophyFilter = 'all' | 'earned' | 'locked';
@@ -134,7 +136,7 @@ export default function GameDetail() {
 
   const { data, loading, error } = useGameDetails(numId);
   const gameNotes = useGameNotes();
-  const { db, toggleBacklog, togglePinned, toggleDropped, setNote, setGuide, setEffort, setSchedule, setCollection, createCollection } = useLocalDb();
+  const { db, toggleBacklog, togglePinned, toggleDropped, setNote, setGuide, setEffort, setSchedule, setCollectionMember, createCollection } = useLocalDb();
 
   const appStr = String(numId);
   const inBacklog = db.backlog.includes(appStr);
@@ -143,7 +145,8 @@ export default function GameDetail() {
   const effort = db.effort[appStr];
   const schedule = (db.schedule[appStr] ?? '').slice(0, 7); // always a month (YYYY-MM); old daily values are truncated
   const guide = db.guides[appStr] ?? '';
-  const collectionId = db.collectionOf[appStr] ?? null;
+  const memberIds = db.collectionsOf[appStr] ?? [];
+  const memberCollections = db.collections.filter((c) => memberIds.includes(c.id));
 
   const contextCompletion = completionMap.get(numId ?? 0);
   const psnProgress = game?.platform === 'psn' && typeof game.metadata?.progress === 'number'
@@ -218,12 +221,13 @@ export default function GameDetail() {
   function saveGuide() { setGuide(appStr, guideText); }
 
   const heroArt = game?.heroUrl && game.heroUrl !== lowResHero ? game.heroUrl : null;
+  useBackdropArt(heroArt);
   const title = game?.name ?? t('fallbackTitle', { id: appid ?? '' });
   const trophyCountLabel = trophyFilter === 'all' ? displayTotal : trophyFilter === 'earned' ? earnedCount : displayTotal - earnedCount;
 
   return (
-    <div className="page jogo">
-      <Link to={back.to} className="crumb"><ChevronLeft size={14} aria-hidden="true" />{back.label}</Link>
+    <div className="page page-panels jogo">
+      <Link to={back.to} className="crumb on-stage"><ChevronLeft size={14} aria-hidden="true" />{back.label}</Link>
 
       <header className="jogo-head" data-stamp={Boolean(stamp)} aria-label={t('summaryLabel')}>
         {/* art that is too small looks blurry when stretched; a plain background is better */}
@@ -314,8 +318,8 @@ export default function GameDetail() {
         )}
       </div>
 
-      <div className="jogo-layout">
-        <div className="jogo-body">
+      <div className="jogo-layout on-stage">
+        <div className="jogo-body panel">
           {error && <p role="alert" className="py-2 text-sm text-zk-danger">{error}</p>}
 
           {tab === DETAIL_TAB.TROPHIES && (
@@ -385,7 +389,7 @@ export default function GameDetail() {
           )}
         </div>
 
-        <aside className="ficha" aria-label={t('sheet.label')}>
+        <aside className="ficha panel" aria-label={t('sheet.label')}>
           <details open={isWide}>
             <summary className="ficha-summary"><span className="num text-gray-600">03 ·</span><span className="font-display text-xl font-bold">{t('sheet.summary')}</span></summary>
             <div className="ficha-body">
@@ -441,22 +445,34 @@ export default function GameDetail() {
                   )}
                   <div className="ficha-row">
                     <dt><label htmlFor="detail-collection">{t('sheet.collection')}</label></dt>
-                    <dd>
+                    <dd className="ficha-collections">
+                      {memberCollections.length > 0 && (
+                        <ul className="ficha-chips">
+                          {memberCollections.map((c) => (
+                            <li key={c.id}>
+                              <span>{collectionDisplayName(c.name)}</span>
+                              <button type="button" onClick={() => setCollectionMember(appStr, c.id, false)} aria-label={t('sheet.collectionRemove', { name: c.name })}>
+                                <X size={12} aria-hidden="true" />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       <select
                         id="detail-collection"
-                        value={collectionId ?? ''}
+                        value=""
                         onChange={(e) => {
                           if (e.target.value === '__new__') {
                             const name = window.prompt(t('sheet.collectionPrompt'))?.trim();
                             if (name) createCollection(name, [appStr]);
-                          } else {
-                            setCollection(appStr, e.target.value ? Number(e.target.value) : null);
+                          } else if (e.target.value) {
+                            setCollectionMember(appStr, Number(e.target.value), true);
                           }
                         }}
                         className="field cursor-pointer"
                       >
-                        <option value="">{t('sheet.collectionNone')}</option>
-                        {db.collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                        <option value="">{t('sheet.collectionAdd')}</option>
+                        {db.collections.filter((c) => !memberIds.includes(c.id)).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                         <option value="__new__">{t('sheet.collectionNew')}</option>
                       </select>
                     </dd>

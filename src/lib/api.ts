@@ -19,6 +19,7 @@ import type {
 import type { ApiErrorBody, ApiErrorCode } from '../../server/errorCodes';
 import type { RankingList } from '../../server/rankings/types';
 import { ApiError } from './apiError';
+import type { JournalPage, StatsPayload } from '../types/stats';
 import type { AchievementWithStatus, AutoCollections, Game, PatinaDb, Platform, UnlockItem } from '../types/steam';
 
 export { ApiError } from './apiError';
@@ -291,6 +292,28 @@ export function deleteCollectionApi(id: number) {
   return apiFetch<PatinaDb>(`/api/collections/${id}`, { method: 'DELETE' });
 }
 
+export function setCollectionMemberApi(id: number, gameId: string, member: boolean) {
+  return apiFetch<PatinaDb>(`/api/collections/${id}/games/${gameId}`, { method: member ? 'PUT' : 'DELETE' });
+}
+
+export interface SteamLocalCollections {
+  found: boolean;
+  modifiedAt?: string;
+  dynamic: string[];
+  collections: { name: string; total: number; matched: number }[];
+}
+
+export function fetchSteamLocalCollections() {
+  return apiFetch<SteamLocalCollections>('/api/collections/steam-local');
+}
+
+export function importSteamCollectionsApi(mode: 'merge' | 'replace') {
+  return apiFetch<{ created: number; added: number; planning: PatinaDb }>('/api/collections/steam-local/import', {
+    method: 'POST',
+    body: JSON.stringify({ mode }),
+  });
+}
+
 export function reorderBacklogApi(order: string[]) {
   return apiFetch<PatinaDb>('/api/planning/backlog/reorder', {
     method: 'POST',
@@ -433,4 +456,28 @@ export function fetchPublication<K extends PublicationKind>(space: string, kind:
 /** Lists derived on the server from the user's library; the client joins them with `games` by `gameId`. */
 export function fetchAutoRankings() {
   return apiFetch<{ lists: RankingList[] }>('/api/rankings');
+}
+
+// ─── Statistics and journal ─────────────────────────────────────────────────
+
+function browserTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}
+
+export function fetchStats() {
+  return apiFetch<StatsPayload>(`/api/stats?tz=${encodeURIComponent(browserTimeZone())}`);
+}
+
+export function fetchJournal(before: string | null, limit = 14) {
+  const params = new URLSearchParams({ tz: browserTimeZone(), limit: String(limit) });
+  if (before) params.set('before', before);
+  return apiFetch<JournalPage>(`/api/journal?${params}`);
+}
+
+export function putJournalNoteApi(day: string, body: string) {
+  return apiFetch<{ day: string; note: string | null }>(`/api/journal/${day}/note`, { method: 'PUT', body: jsonBody({ body }) });
 }

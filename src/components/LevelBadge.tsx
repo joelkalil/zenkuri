@@ -66,7 +66,7 @@ export function LevelBadge({ level, compact = false }: { level: UserLevel; compa
     return (
       <div
         title={caption}
-        className={`mx-auto grid h-10 w-10 place-items-center rounded bg-gray-900 text-[13px] font-bold tabular-nums ring-1 ${style.ring} ${style.text}`}
+        className={`mx-auto grid h-10 w-10 place-items-center rounded bg-glass-fill text-[13px] font-bold tabular-nums ring-1 ${style.ring} ${style.text}`}
       >
         {level.level}
       </div>
@@ -99,8 +99,10 @@ export function LevelBadge({ level, compact = false }: { level: UserLevel; compa
  * Level in the header, between Sync and the avatar. Number and tier share one
  * link; the 2px bar underneath is the progress to the next level. The detail
  * (XP, breakdown and platform levels) lives in Settings > Level.
+ * `compact` shows only the number (collapsed sidebar); the full label stays
+ * in aria-label and title.
  */
-export function LevelChip({ level }: { level: UserLevel }) {
+export function LevelChip({ level, compact = false }: { level: UserLevel; compact?: boolean }) {
   const { t, locale } = useI18n();
   const style = tierStyle(level.tier.key);
   const tier = tierLabel(t, level.tier);
@@ -109,9 +111,9 @@ export function LevelChip({ level }: { level: UserLevel }) {
   return (
     <Link to="/settings?tab=level" className="level-chip" aria-label={label} title={t('level.chipTitle', { percent: level.progressPercent, next: level.level + 1, xp: formatXp(level.xp, locale) })}>
       <span className="level-chip-text">
-        <span className="level-chip-number">{t('level.level', { level: level.level })}</span>
-        <span className="level-chip-sep" aria-hidden="true">·</span>
-        <span className={`level-chip-tier ${style.text}`}>{tier}</span>
+        <span className="level-chip-number">{compact ? level.level : t('level.level', { level: level.level })}</span>
+        {!compact && <span className="level-chip-sep" aria-hidden="true">·</span>}
+        {!compact && <span className={`level-chip-tier ${style.text}`}>{tier}</span>}
       </span>
       <span className="level-chip-track" aria-hidden="true">
         <span className={`level-chip-fill ${style.bar}`} style={{ width: `${level.progressPercent}%` }} />

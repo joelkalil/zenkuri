@@ -12,7 +12,7 @@
   .aj-status-dot[data-tone="ok"] { background: var(--zk-complete); }
   .aj-status-dot[data-tone="error"] { background: var(--zk-danger); }
   .aj-status-dot[data-tone="run"] { background: var(--zk-gold); }
-  .aj-toast { margin-bottom: 1.25rem; padding: 0.5rem 0.75rem; border-left: 2px solid var(--color-violet-500); background: var(--color-gray-850); font-size: 0.8125rem; color: var(--color-gray-200); }
+  .aj-toast { margin-bottom: 1.25rem; padding: 0.5rem 0.75rem; border-left: 2px solid var(--color-violet-500); background: var(--glass-fill); font-size: 0.8125rem; color: var(--color-gray-200); }
   .aj-toast[data-kind="err"] { border-left-color: var(--zk-danger); color: var(--zk-danger); }
   .aj-toast[data-kind="ok"] { border-left-color: var(--zk-complete); }
   .aj-danger { border-top: 1px solid var(--zk-danger); padding-top: 1rem; }

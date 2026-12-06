@@ -1,6 +1,6 @@
 /* Library: header, status tabs with counts, dense table and grid. */
 @layer components {
-  .biblioteca { max-width: 1280px; gap: 1rem; }
+  .biblioteca { gap: 1rem; }
   .lib-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; padding-top: 0.75rem; border-top: 2px solid var(--color-gray-100); }
   .lib-title { font-family: var(--font-display); font-size: clamp(1.75rem, 2.4vw, 2rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; color: var(--color-gray-100); }
   .lib-title small { margin-left: 0.75rem; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--color-gray-500); }
@@ -15,9 +15,9 @@
   .lib-head-row, .lib-row { display: grid; grid-template-columns: 2.25rem 32px minmax(0, 1fr) 4.5rem 5rem 11rem 6.5rem 4.5rem; align-items: center; gap: 0 1rem; }
   .lib-head-row { padding-block: 0.375rem; border-bottom: 1px solid var(--color-gray-800); }
   .lib-row { position: relative; min-height: 52px; padding-block: 0.375rem; border-bottom: 1px solid var(--color-gray-800); transition: background var(--motion-fast); }
-  .lib-row:hover, .lib-row:focus-within { background: var(--color-gray-850); }
+  .lib-row:hover, .lib-row:focus-within { background: var(--glass-hover); }
   .lib-row .rank { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-gray-500); text-align: right; }
-  .lib-cover { width: 32px; height: 48px; overflow: hidden; border-radius: 2px; background: var(--color-gray-850); }
+  .lib-cover { width: 32px; height: 48px; overflow: hidden; border-radius: 2px; background: var(--glass-fill); }
   .lib-name { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
   .lib-name a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9375rem; font-weight: 600; color: var(--color-gray-100); text-decoration: none; }
   .lib-name a::after { content: ''; position: absolute; inset: 0; }
@@ -41,16 +41,43 @@
   .lib-rail-head { padding-block: 0.75rem; }
   .lib-rail-list { max-height: 12rem; overflow-y: auto; }
   .lib-rail-item { display: flex; width: 100%; align-items: center; gap: 0.5rem; min-height: 32px; padding: 0.125rem 0.375rem; border-radius: 4px; text-align: left; transition: background var(--motion-fast); }
-  .lib-rail-item:hover, .lib-rail-item:focus-visible { background: var(--color-gray-850); }
+  .lib-rail-item:hover, .lib-rail-item:focus-visible { background: var(--glass-hover); }
   .lib-rail-item span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; color: var(--color-gray-300); }
   .lib-rail-item:hover span { color: var(--color-gray-100); }
   .lib-dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--color-violet-500); }
-  .lib-menu { position: fixed; z-index: 50; width: 15rem; overflow: hidden; padding: 0.375rem; border-radius: var(--radius-panel); background: var(--color-gray-900); box-shadow: var(--popover-shadow); }
+  .lib-menu { position: fixed; z-index: 50; width: 15rem; overflow: hidden; padding: 0.375rem; border-radius: 12px; background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--popover-shadow); }
   .lib-menu button { display: flex; width: 100%; align-items: center; gap: 0.5rem; min-height: 32px; padding: 0.25rem 0.625rem; border-radius: 4px; text-align: left; font-size: 0.75rem; color: var(--color-gray-300); transition: background var(--motion-fast); }
-  .lib-menu button:hover { background: var(--color-gray-850); }
-  .lib-menu button[aria-current="true"] { color: var(--color-violet-400); }
+  .lib-menu button:hover { background: var(--glass-hover); }
+  .lib-menu button[aria-current="true"], .lib-menu button[aria-checked="true"] { color: var(--color-violet-400); }
   .lib-menu button.danger { color: var(--zk-danger); }
   .lib-menu-head { padding: 0.5rem 0.625rem; border-bottom: 1px solid var(--color-gray-800); }
+  .lib-menu .search-pill input { height: 30px; font-size: 0.75rem; }
+
+  /* Manual collections: toolbar, jump links and groups by name prefix */
+  .col-groups { display: flex; flex-direction: column; gap: 1.75rem; }
+  .col-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .col-new { display: flex; flex: 1 1 22rem; align-items: center; gap: 0.5rem; max-width: 32rem; }
+  .col-jump { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.8125rem; }
+  .col-jump a { color: var(--color-gray-400); text-decoration: none; transition: color var(--motion-fast); }
+  .col-jump a:hover { color: var(--color-gray-100); }
+  .col-group { scroll-margin-top: 1rem; }
+  .col-group-title { display: flex; align-items: baseline; gap: 0.625rem; margin-bottom: 0.25rem; font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; color: var(--color-gray-100); }
+  .col-group-title span { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 400; color: var(--color-gray-500); }
+
+  /* Steam import panel */
+  .steam-import { display: flex; flex-direction: column; gap: 0.875rem; padding: 1rem 1.125rem; border-radius: var(--radius-panel); background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--color-gray-800); }
+  .steam-import-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .steam-import-head h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--color-gray-100); }
+  .steam-import-groups { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.8125rem; color: var(--color-gray-400); }
+  .steam-import-groups b { margin-left: 0.375rem; font-weight: 600; color: var(--color-gray-100); font-variant-numeric: tabular-nums; }
+  .steam-import-modes { display: grid; gap: 0.5rem; border: 0; padding: 0; margin: 0; }
+  @media (min-width: 640px) { .steam-import-modes { grid-template-columns: 1fr 1fr; } }
+  .steam-import-modes legend { margin-bottom: 0.5rem; }
+  .steam-import-mode { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.625rem 0.75rem; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--color-gray-800); cursor: pointer; transition: box-shadow var(--motion-fast); }
+  .steam-import-mode[data-checked="true"] { box-shadow: inset 0 0 0 1px var(--color-violet-500); }
+  .steam-import-mode input { margin-top: 0.2rem; accent-color: var(--color-violet-500); }
+  .steam-import-mode strong { display: block; font-size: 0.8125rem; color: var(--color-gray-100); }
+  .steam-import-mode small { display: block; font-size: 0.75rem; color: var(--color-gray-500); }
 
   @media (min-width: 1100px) {
     .lib-collections { flex-direction: row; }

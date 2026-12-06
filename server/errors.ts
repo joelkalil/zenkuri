@@ -33,6 +33,8 @@ const DEFAULT_MESSAGES: Record<ApiErrorCode, string> = {
   'sync.in_progress': 'An update is already running.',
   'game.not_found': 'Game not found.',
   'collections.name_required': 'The collection name is required.',
+  'collections.not_found': 'Collection not found.',
+  'collections.steam_not_found': 'No Steam collections file was found on this computer.',
   'plan.not_found': 'Plan not found.',
   'plan.item_not_found': 'Item not found.',
   'plan.already_exists': 'You already have a plan.',

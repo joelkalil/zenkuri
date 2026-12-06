@@ -39,6 +39,8 @@ export const errorsPtBR = {
     },
     collections: {
       name_required: 'Informe um nome para a coleção.',
+      not_found: 'Coleção não encontrada.',
+      steam_not_found: 'Não achei as coleções da Steam neste computador. Abra a Steam pelo menos uma vez ou defina ZENKURI_STEAM_PATH no .env.',
     },
     plan: {
       not_found: 'Você ainda não tem um plano.',
