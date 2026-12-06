@@ -34,7 +34,7 @@
   .jogo-filters { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.25rem; }
   .jogo-filters .field { width: auto; height: 32px; padding-right: 0.5rem; cursor: pointer; }
 
-  .jogo-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--stage-pad); align-items: start; }
+  .jogo-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 22vw, 460px); gap: var(--stage-pad); align-items: start; }
   .jogo-body { min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
   .jogo-body .section-head { margin-bottom: 0.25rem; }
 
@@ -80,6 +80,8 @@
   .ficha-row .hint { display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--color-gray-500); }
   .ficha-row .plat { display: inline-flex; align-items: center; gap: 0.5rem; }
   .ficha-row .plat img { width: 14px; height: 14px; object-fit: contain; }
+  /* Label above, control across the full width (four options never fit beside a label). */
+  .ficha-row-stack { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding-block: 0.625rem; }
   .ficha .segmented { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
   .ficha .segmented > button { min-width: 0; padding-inline: 0.25rem; font-size: 0.75rem; }
   .ficha-notes label { display: block; margin-bottom: 0.5rem; }

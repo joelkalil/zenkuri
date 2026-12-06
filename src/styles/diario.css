@@ -1,10 +1,11 @@
 /* Journal: one glass card per day, newest first. */
 @layer components {
-  .jr { max-width: 64rem; }
+  .jr { max-width: 1600px; }
   .jr-head { border-top: 0; padding-top: 0; }
   .jr-day { display: grid; gap: 1rem; }
   .jr-day-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding-bottom: 0.625rem; border-bottom: 1px solid var(--color-gray-800); }
-  .jr-day-head h2 { font-size: 1.125rem; font-weight: 700; color: var(--color-gray-50); text-transform: capitalize; }
+  .jr-day-head h2 { font-size: 1.125rem; font-weight: 700; color: var(--color-gray-50); }
+  .jr-day-head h2::first-letter { text-transform: uppercase; }
   .jr-day-sub { font-size: 0.8125rem; color: var(--color-gray-400); font-variant-numeric: tabular-nums; }
 
   .jr-events { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
@@ -39,6 +40,14 @@
 
   .jr-foot { display: flex; justify-content: center; padding-block: 0.5rem 2rem; }
   .jr-end { font-size: 0.8125rem; color: var(--color-gray-300); }
+
+  /* Wide screens: the date sits in its own column, the day's content beside it. */
+  @media (min-width: 1280px) {
+    .jr-day { grid-template-columns: 19rem minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
+    .jr-day > * { grid-column: 2; }
+    .jr-day > .jr-day-head { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; padding-bottom: 0; border-bottom: 0; }
+    .jr-games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); gap: 1rem 2rem; }
+  }
 
   @media (max-width: 767px) {
     .jr-game { grid-template-columns: 36px minmax(0, 1fr); }

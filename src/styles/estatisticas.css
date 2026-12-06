@@ -8,16 +8,23 @@
   .st-head .page-head { border-top: 0; padding-top: 0; }
   .st-head .tabs-bar { margin-top: 1rem; }
 
-  .st-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0; margin: 0; }
+  /* 8 KPIs: 2 columns on phones, 4 on laptops (two even rows), 8 on wide screens. */
+  .st-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0; margin: 0; }
   .st-kpi { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.25rem 1.25rem; border-left: 1px solid var(--glass-border); min-width: 0; }
-  .st-kpi:first-child { border-left: 0; padding-left: 0; }
+  .st-kpi:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  @media (min-width: 768px) {
+    .st-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .st-kpi:nth-child(2n+1) { border-left: 1px solid var(--glass-border); padding-left: 1.25rem; }
+    .st-kpi:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+  }
+  @media (min-width: 1800px) {
+    .st-kpis { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .st-kpi:nth-child(4n+1) { border-left: 1px solid var(--glass-border); padding-left: 1.25rem; }
+    .st-kpi:first-child { border-left: 0; padding-left: 0; }
+  }
   .st-kpi dt { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray-500); }
   .st-kpi dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2vw, 2rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-gray-50); font-variant-numeric: tabular-nums; }
   .st-kpi-hint { font-size: 0.75rem; line-height: 1.35; color: var(--color-gray-400); }
-  @media (max-width: 1099px) {
-    .st-kpis { row-gap: 1rem; }
-    .st-kpi { border-left: 0; padding-left: 0; }
-  }
 
   .st-foot { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--color-gray-400); }
   .st-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 2rem; }
@@ -40,6 +47,7 @@
   .barlist { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.125rem; }
   .barlist-row { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 5.5rem; align-items: center; gap: 0.875rem; min-height: 32px; font-size: 0.8125rem; }
   .barlist-label { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-gray-200); }
+  .barlist-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .barlist-hint { flex-shrink: 0; font-size: 0.6875rem; color: var(--color-gray-500); }
   .barlist-track { height: 8px; border-radius: 999px; background: var(--glass-fill); overflow: hidden; }
   .barlist-fill { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
@@ -66,6 +74,14 @@
   .st-plat img { width: 16px; height: 16px; object-fit: contain; }
 
   .st-rarest { list-style: none; margin: 0; padding: 0; columns: 2 20rem; column-gap: 2rem; }
+  /* Rarity tab: the six bands need little room, the 25 rarest need a lot. */
+  @media (min-width: 1280px) {
+    .st-rarity { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .st-rarity > .st-half:first-of-type { align-self: start; }
+  }
+  @media (min-width: 1800px) {
+    .st-rarity .st-rarest { columns: 3 18rem; }
+  }
   .st-rarest li { break-inside: avoid; }
   .st-rare-row { display: grid; grid-template-columns: 1.5rem 36px minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; min-height: 52px; padding-block: 0.25rem; border-bottom: 1px solid var(--color-gray-800); color: inherit; text-decoration: none; transition: background var(--motion-fast); }
   .st-rare-row:hover { background: var(--glass-hover); }

@@ -2,8 +2,8 @@ import { useI18n } from '../i18n';
 import { monthShortName } from '../i18n/format';
 import '../styles/almanaque.css';
 
-const CELL = 15; // px
-const GAP = 3; // px
+const MIN_CELL = 11; // px, below this the calendar scrolls sideways
+const MAX_CELL = 40; // px, keeps very wide cards from growing a giant grid
 
 /** Intensity scale (0-4) with the accent: from a hairline to full vermilion. */
 function levelOf(count: number): 0 | 1 | 2 | 3 | 4 {
@@ -52,13 +52,14 @@ export function UnlockHeatmap({ year, counts }: UnlockHeatmapProps) {
 
   return (
     <div className="hm-heat overflow-x-auto pb-1">
-      <div style={{ width: totalCols * (CELL + GAP) }}>
-        <div className="relative h-5">
+      {/* Fluid: the week columns share the card width, between MIN_CELL and MAX_CELL each. */}
+      <div className="hm-body" style={{ ['--hm-cols' as string]: totalCols, ['--hm-min' as string]: `${MIN_CELL}px`, ['--hm-max' as string]: `${MAX_CELL}px` }}>
+        <div className="hm-months">
           {monthOffsets.map(({ label, col: monthCol }) => (
-            <span key={label} className="hm-month" style={{ left: monthCol * (CELL + GAP) }}>{label}</span>
+            <span key={label} className="hm-month" style={{ gridColumnStart: monthCol + 1 }}>{label}</span>
           ))}
         </div>
-        <div className="relative" style={{ height: 7 * (CELL + GAP) }} role="img" aria-label={t('game.heatmap.label', { year })}>
+        <div className="hm-grid" role="img" aria-label={t('game.heatmap.label', { year })}>
           {days.map((day) => {
             const count = counts.get(day.key) ?? 0;
             return (
@@ -67,7 +68,7 @@ export function UnlockHeatmap({ year, counts }: UnlockHeatmapProps) {
                 title={plural('game.heatmap.cell', count, { date: day.label })}
                 className="hm-cell"
                 data-level={levelOf(count)}
-                style={{ width: CELL, height: CELL, left: day.col * (CELL + GAP), top: day.row * (CELL + GAP) }}
+                style={{ gridColumnStart: day.col + 1, gridRowStart: day.row + 1 }}
               />
             );
           })}

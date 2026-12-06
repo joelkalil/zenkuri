@@ -427,7 +427,7 @@ export default function GameDetail() {
                       </dd>
                     </div>
                   )}
-                  <div className="ficha-row">
+                  <div className="ficha-row ficha-row-stack">
                     <dt>{t('sheet.effort')}</dt>
                     <dd>
                       <div className="segmented" role="group" aria-label={t('sheet.effort')}>
@@ -443,7 +443,7 @@ export default function GameDetail() {
                       <dd><input id="detail-schedule" type="month" value={schedule} onChange={(e) => setSchedule(appStr, e.target.value)} className="field" /></dd>
                     </div>
                   )}
-                  <div className="ficha-row">
+                  <div className="ficha-row ficha-row-stack">
                     <dt><label htmlFor="detail-collection">{t('sheet.collection')}</label></dt>
                     <dd className="ficha-collections">
                       {memberCollections.length > 0 && (

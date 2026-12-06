@@ -11,6 +11,12 @@ interface BarDatum {
   value: number;
   /** shown on hover */
   title?: string;
+  /** x-axis text; when set it replaces the label and ignores labelEvery */
+  tick?: string;
+}
+
+function tickOf(d: BarDatum, i: number, labelEvery: number) {
+  return d.tick ?? (i % labelEvery === 0 ? d.label : '');
 }
 
 interface ColumnChartProps {
@@ -47,7 +53,7 @@ export function ColumnChart({ data, ariaLabel, labelEvery = 1, marks }: ColumnCh
       )}
       <div className="chart-x" aria-hidden="true">
         {data.map((d, i) => (
-          <span key={d.label + i} style={{ width: `${w}%` }}>{i % labelEvery === 0 ? d.label : ''}</span>
+          <span key={d.label + i} style={{ width: `${w}%` }}>{tickOf(d, i, labelEvery)}</span>
         ))}
       </div>
       <span className="chart-max" aria-hidden="true">{max}</span>
@@ -89,7 +95,7 @@ export function LineChart({ data, ariaLabel, labelEvery = 1, domain, format = St
       </svg>
       <div className="chart-x" aria-hidden="true">
         {data.map((d, i) => (
-          <span key={d.label + i} style={{ width: `${100 / data.length}%` }}>{i % labelEvery === 0 ? d.label : ''}</span>
+          <span key={d.label + i} style={{ width: `${100 / data.length}%` }}>{tickOf(d, i, labelEvery)}</span>
         ))}
       </div>
       <span className="chart-max" aria-hidden="true">{format(hi)}</span>
@@ -110,7 +116,7 @@ export function BarList({ data, ariaLabel, format = String }: BarListProps) {
     <ol className="barlist" aria-label={ariaLabel}>
       {data.map((d, i) => (
         <li key={d.label + i} className="barlist-row">
-          <span className="barlist-label" title={d.label}>{d.label}{d.hint && <span className="barlist-hint">{d.hint}</span>}</span>
+          <span className="barlist-label" title={d.label}><span className="barlist-name">{d.label}</span>{d.hint && <span className="barlist-hint">{d.hint}</span>}</span>
           <span className="barlist-track" aria-hidden="true"><span className="barlist-fill" style={{ width: `${(d.value / max) * 100}%` }} /></span>
           <span className="barlist-value num">{format(d.value)}</span>
         </li>

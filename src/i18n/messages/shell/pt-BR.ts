@@ -9,7 +9,7 @@ export const shellPtBR = {
     failed: 'Update failed',
     failedWithReason: 'Update failed: {error}',
     syncedAgo: 'Updated {when}',
-    syncNow: 'Update now',
+    syncNow: 'Update agora',
   },
   sidebar: {
     expand: 'Expandir menu',

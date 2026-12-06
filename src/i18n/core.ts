@@ -26,7 +26,8 @@ export function interpolate(template: string, params?: Params): string {
 
 /** Picks the form for `count`; an explicit `zero` wins for 0, `other` is the fallback. */
 export function selectPlural(locale: Locale, forms: PluralForms, count: number): string {
-  if (count === 0 && forms.zero !== undefined) return forms.zero;
+  // CLDR puts 0 in pt's "one" category, but Brazilian usage is plural ("0 dias").
+  if (count === 0) return forms.zero ?? forms.other;
   const category = new Intl.PluralRules(INTL_TAG[locale]).select(count);
   return forms[category] ?? forms.other;
 }

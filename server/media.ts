@@ -175,7 +175,7 @@ function escapeXml(value: string): string {
 }
 
 // Bump when the placeholder look changes: older cached placeholders get regenerated.
-const PLACEHOLDER_VERSION = 'v2';
+const PLACEHOLDER_VERSION = 'v3';
 const PLACEHOLDER_VERSION_MARKER = `${PLACEHOLDER_MARKER} ${PLACEHOLDER_VERSION}`;
 
 function isCurrentPlaceholder(filePath: string): boolean {
@@ -194,10 +194,13 @@ function placeholderSvg(category: MediaCategory, label: string): string {
   const w = portrait ? 300 : hero ? 960 : square ? 240 : 460;
   const h = portrait ? 450 : hero ? 420 : 240;
   const safe = escapeXml(label.length > 36 ? `${label.slice(0, 35)}…` : label);
-  const seal = Math.round(Math.min(w, h) * (square ? 0.34 : 0.28));
+  // Square art (achievement and game icons) is shown at 24–48px: a large centred seal, no caption.
+  const seal = Math.round(Math.min(w, h) * (square ? 0.56 : 0.28));
   const sealX = Math.round((w - seal) / 2);
-  const sealY = Math.round(h * (square ? 0.2 : 0.3));
-  const textY = Math.round(sealY + seal + (square ? 26 : 34));
+  const sealY = square ? Math.round((h - seal) / 2) : Math.round(h * 0.3);
+  const textY = Math.round(sealY + seal + 34);
+  const caption = square ? '' : `
+  <text x="50%" y="${textY}" text-anchor="middle" font-family="Inter,system-ui,Segoe UI,sans-serif" font-size="16" font-weight="600" fill="#A59D92">${safe}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">
   <!-- ${PLACEHOLDER_VERSION_MARKER}: replace this file with real art (keep the base name, any image extension) -->
   <rect width="${w}" height="${h}" fill="#1A1817"/>
@@ -205,8 +208,7 @@ function placeholderSvg(category: MediaCategory, label: string): string {
     <path fill="#E5533A" fill-rule="evenodd" d="M13 2H51A11 11 0 0 1 62 13V51A11 11 0 0 1 51 62H13A11 11 0 0 1 2 51V13A11 11 0 0 1 13 2Z"/>
     <path fill="#F3EEE4" fill-rule="evenodd" d="M14 6.5H50A7.5 7.5 0 0 1 57.5 14V50A7.5 7.5 0 0 1 50 57.5H14A7.5 7.5 0 0 1 6.5 50V14A7.5 7.5 0 0 1 14 6.5ZM14 8H50A6 6 0 0 1 56 14V50A6 6 0 0 1 50 56H14A6 6 0 0 1 8 50V14A6 6 0 0 1 14 8Z"/>
     <path fill="#F3EEE4" d="M13.5 28.4L28 11L36 11L50.5 28.4L42.5 28.4L32 15.35L21.5 28.4ZM13.5 47.2L29.4 47.2L29.4 44.2L23 44.2L23 39L29.4 39L29.4 36L18.5 36L18.5 30.8L45.5 30.8L45.5 36L34.6 36L34.6 39L41 39L41 44.2L34.6 44.2L34.6 47.2L50.5 47.2L50.5 52.4L13.5 52.4Z"/>
-  </g>
-  <text x="50%" y="${textY}" text-anchor="middle" font-family="Inter,system-ui,Segoe UI,sans-serif" font-size="${square ? 14 : 16}" font-weight="600" fill="#A59D92">${safe}</text>
+  </g>${caption}
 </svg>`;
 }
 
