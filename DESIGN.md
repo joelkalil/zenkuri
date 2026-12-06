@@ -11,16 +11,16 @@ Direction approved on October 20, 2026 (A + C, "Hanko + Strategy Guide"), with t
 
 Principles: a single accent (vermilion); paper and ink (warm neutrals: sumi in dark, paper in light); the game art is the main decoration, seen through a **glass shell** (December 2026, see below); no neon or glow; planning first, with dense, aligned information.
 
-**Structure.** A floating glass sidebar and a floating glass content stage over a blurred backdrop; inside the stage, content is separated by rules. Navigation has 4 groups (`src/components/nav.ts`), with a subnav per group; `/game/*` belongs to Library, `/sagas/*` and `/comunidade` to Community, and `/settings` lives in the profile menu. Labels are shown in English with the current pt-BR label in parentheses on first mention.
+**Structure.** A floating glass sidebar and a transparent content stage over a blurred backdrop; inside the stage, content sits on glass cards (see Glass shell). Navigation has 4 sections (`src/components/nav.ts`); the desktop sidebar lists every page flat under section labels, and the mobile `TabBar` keeps one tab per section with a subnav. `/game/*` belongs to Games, and Tutorials (Tutoriais) and Settings sit in the sidebar footer. Labels are shown in English with the current pt-BR label in parentheses on first mention.
 
 | Group | Destinations |
 |---|---|
-| Today (Hoje) | Today (`/`), Plan (Plano) |
-| Library (Biblioteca) | Games (Jogos), Collections (Coleções) |
-| Achievements (Conquistas) | Hall, Rankings, Almanac (Almanaque) |
-| Community (Comunidade) | Community, Sagas |
+| Play (Jogar) | Today (`/`), Plan (Plano), Journal (Diário, `/diario`) |
+| Library (Biblioteca) | Games (Jogos), Collections (Coleções), Sagas |
+| Achievements (Conquistas) | Hall, Statistics (Estatísticas, `/estatisticas`), Rankings, Almanac (Almanaque) |
+| Social | Community (Comunidade) |
 
-From 768px up, navigation lives in the floating `SideNav` (`src/components/SideNav.tsx`, `src/styles/sidenav.css`): brand, the 4 groups with icons (`Sun`, `Library`, `Trophy`, `Users`; active = accent-tinted pill + 3px accent bar), then `SyncButton` ("Update"), level chip, `ProfileMenu` (opens to the right) and the expand toggle. Collapsed 64px by default; expandable to 224px from 1100px (`localStorage` `zenkuri-sidebar`). The active group's subnav sits as pills at the top of the stage (`TopNav`). Below 768px there is no sidebar: a 48px topbar (brand, Update, level) plus the bottom `TabBar`, and the profile opens as a sheet. While an update runs, `UpdateProgressToast` (glass popover, fixed bottom-left of the stage, above the `TabBar` on phones) shows one row per source with a step label, a 3px accent bar and the percent; it closes itself 5s after a clean finish and stays open on error until closed.
+From 768px up, navigation lives in the floating `SideNav` (`src/components/SideNav.tsx`, `src/styles/sidenav.css`): brand, then one scrollable list with a small label per section and one 40px row per page, each with its own icon (`ITEM_ICONS`; active = accent-tinted pill + 3px accent bar; 36px rows below 820px of height), then the footer: Tutorials, Settings, `SyncButton` ("Update"), level chip, `ProfileMenu` (opens to the right) and the expand toggle. Expanded (224px) by default from 1440px, collapsed (64px, labels become dividers) below; the toggle works from 1100px and the choice is kept (`localStorage` `zenkuri-sidebar`). There is no subnav on desktop. Below 768px there is no sidebar: a 48px topbar (brand, Update, level) plus the bottom `TabBar`, and the profile opens as a sheet. While an update runs, `UpdateProgressToast` (glass popover, fixed bottom-left of the stage, above the `TabBar` on phones) shows one row per source with a step label, a 3px accent bar and the percent; it closes itself 5s after a clean finish and stays open on error until closed.
 
 
 ## Glass shell (December 2026)
@@ -28,7 +28,10 @@ From 768px up, navigation lives in the floating `SideNav` (`src/components/SideN
 Spec: `.artefacts/designs/2026-12-04-glass/spec.md`. Three layers:
 
 1. **`AppBackdrop`** (fixed, behind everything): the art of the game in focus — Today's focus game, `/game/*`, the saga banner (pages call `useBackdropArt(url)` from `src/context/BackdropContext.tsx`) — blurred once (`--backdrop-img-filter`) under a theme scrim (`--backdrop-scrim`). The last art is kept and persisted (`localStorage` `zenkuri-backdrop`); with none, `--backdrop-ambient` (two faint radial halos, vermilion and jade). Login/Setup use the ambient background.
-2. **Chrome** (sidebar, content stage, auth card): `--glass-bg` (74%) **without** `backdrop-filter` — the backdrop is already blurred, and a filter would trap `position: fixed` descendants. Radius `--radius-shell` (16px), gap `--shell-gap` (12px).
+2. **Chrome and cards** (sidebar, auth card, page cards): `--glass-bg` (80%) for the sidebar; the content stage is only a faint tint (`--stage-bg`, 30–35%) so the art shows between cards, and text lives on **cards** (`--panel-bg`, a 70% gradient + hairline + soft shadow). None of them use `backdrop-filter` — the backdrop is already blurred, and a filter would trap `position: fixed` descendants. Radius `--radius-shell` (16px), gap `--shell-gap` (12px).
+   - `.page` without modifiers is one card. `.page.page-panels` makes **every direct child a card** (top card = head + tabs, via `.page-top` / `.lib-top` / `.hall-top`, then one card per section), spaced by `--stage-pad`.
+   - `.on-stage` opts a child out (transparent: breadcrumbs, side-by-side grids, load-more rows); inside it, `.panel` makes each column its own card (Rankings and Almanac side columns, the game sheet).
+   - Reading pages (Plan, Settings, Tutorials) stay one sheet. On phones the stage is solid glass and cards flatten into 12px panels.
 3. **Floating layers** (`.popover`, profile sheet, toast, `TabBar`, `.lib-menu`, dialogs, sticky editor bar, dragged queue row): `--glass-bg-strong` + `backdrop-filter: var(--glass-blur)` — the only place with real blur.
 
 Inside pages use the fill tokens, never `gray-850/900/950` as a background: `--glass-panel` (panels, forms, `.surface`), `--glass-fill` (placeholders, skeletons, covers loading; Tailwind `bg-glass-fill`), `--glass-hover` (row/button hover; `hover:bg-glass-hover`), `--glass-field` (inputs), `--glass-border` (panel hairlines). Alphas are sized so muted text (gray-500) keeps ≥4.5:1 even over a fully white (dark theme) or black (light theme) artwork: **text always sits on glass, never directly on the backdrop.** Fallbacks: `prefers-reduced-transparency` → solid tokens and no art; no `backdrop-filter` support → solid floating layers; print → no backdrop, no sidebar.
@@ -82,7 +85,7 @@ Scale: display 48/900; H1 32/700; H2 22/700; H3 16/700 (tracking -0.02 to 0); bo
 
 ## Layout
 
-- **Page:** `.page` (max 1480px, `.page-narrow` 1180px; pages may set their own max, e.g. Today 1280px), `--page-gutter: clamp(1rem, 2.6vw, 2.5rem)`, header `.page-head`. The app scrolls inside `.app-content`.
+- **Page:** `.page` is fluid up to `--page-max` (1920px) so 2K and wider screens are used; `.page-narrow` 1180px for reading pages. Spacing is fluid too: `--stage-pad` (stage padding and gap between cards, `clamp(0.75rem, 1.2vw, 1.5rem)`) and `--card-pad-y` / `--card-pad-x` inside cards. Grids add columns instead of growing covers (Library 10 columns from 2200px; shelves 8 from 1800px and 10 from 2200px; Today goes 2-column from 1800px). Header `.page-head`. The app scrolls inside `.app-content`.
 - **Numbered sections** (`SectionHead`): "01 · Title" with the number in mono, a rule above; `.rule` (1px gray-800) separates; `.rule-strong` (2px gray-100) only as an opening rule at the top of the page.
 - **Radii:** 4px on controls and covers (`--radius-cover`), 8px on panels, 2px on stamps/badges. No nested cards; panel surface (`.surface`, `--glass-panel`) only for popovers, modals, inputs and the fixed detail panel.
 - **Breakpoints:** 1280, 1100 and 768px. Below 768px the `TabBar` replaces the top navigation; tables become vertical lists or accordions.
@@ -97,7 +100,10 @@ Scale: display 48/900; H1 32/700; H2 22/700; H3 16/700 (tracking -0.02 to 0); bo
 - **Logo/brand** (`Logo.tsx`, `public/brand/`): square seal with 全 in Zen Kaku 900. Files: `mark.svg`, `mark-16.svg`, `mark-paper.svg`, `mark-mono.svg`, `mark-192.png`, `mark-512.png`, `wordmark.svg`, `wordmark-escuro.svg`, `wordmark-claro.svg`, `stamp-platina.svg`, `stamp-100.svg`. Seal `#E5533A` + glyph `#160B08` in dark; `#B93A23` + white in light. Minimum 16px. Never recolor, rotate more than 4°, or apply shadow, gradient or texture.
 - **Today (`/`):** 01 Now, 02 Plan, 03 Almost there, 04 Recent; editorial line of numbers; a single segmented platform control.
 - **Game:** compact header; trophy checklist above the fold; sticky "Info sheet (Ficha)" on the side; accordion on mobile; breadcrumb via `state.from`.
-- **Library:** view, status, platform and layout come from the URL `searchParams`; list is the default; grid with 2:3 cover, progress as a 3px rule at the bottom (jade at 100%).
+- **Library:** view, status, platform and layout come from the URL `searchParams`; **grid is the default** (`?layout=list` for the list); grid with 2:3 cover, progress as a 3px rule at the bottom (jade at 100%).
+- **Collections:** a game can be in many manual collections. They are grouped by the Steam name prefix (no prefix = Franchises and series, `@` Studios, `!` Genres, `#` Status; `src/lib/collectionGroups.ts`), the prefix is hidden on display, and jump links lead to each group. "Import from Steam (Importar da Steam)" reads the collections saved by the local Steam client and merges or replaces. The right-click menu is a filterable checklist; the game sheet shows chips.
+- **Statistics (`/estatisticas`):** tabs Overview, Rarity, Rhythm and Platforms (`?tab=`); KPI sheet plus hand-written SVG charts (`src/components/charts/Charts.tsx`: columns, line, bar list, weekday × hour grid). Computed server-side in the browser's time zone.
+- **Journal (`/diario`):** one card per day with platinums/100%, started games, plan milestones and the unlocks grouped by game, plus a free note per day; cursor-based "Load more (Carregar mais)".
 - **Hall:** wall of stamps by year; `?tipo=platina|100`.
 - **Plan:** editorial line; `YearStrip` with phase codes and a legend table; vertical list on mobile. With no plan, an empty state with "Create plan (Criar plano)". "Edit plan (Editar plano)" switches to edit mode (`src/components/plan/`, CSS `plano-editor.css`): inline forms, lists reorderable with arrows, phases in an accordion and a confirmation before deleting a phase.
 - **Rankings:** tabs with four automatic lists (computed from achievements) and Essentials (Essenciais; community-curated, with attribution); numbered rows, games outside the library faded, "your note (sua nota)" under the row. **Sagas:** numbered phase sections, with curator attribution. **Community:** numbered spaces and grouped publications.
