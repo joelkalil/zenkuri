@@ -9,6 +9,7 @@ import {
   finishSyncRun,
   getCredential,
   getGameById,
+  importCollections,
   importPlanning,
   latestSyncByPlatform,
   listAchievements,
@@ -24,6 +25,8 @@ import {
   renameCollection,
   reorderBacklog,
   resetPlanning,
+  setCollectionMember,
+  steamGameIdsByAppid,
   updateUserProfile,
   userOwnsGame,
 } from './db';
@@ -47,6 +50,7 @@ import { clearMediaCache, serveMedia, warmAchievementMedia, warmGameMedia } from
 import { getUserLevel, invalidateUserLevel } from './level';
 import { getPlatformLevels, invalidatePlatformLevels } from './platformLevels';
 import { getAutoCollections } from './collections/auto';
+import { findSteamCollectionsFile, readSteamCollections } from './collections/steamLocal';
 import { getAutoRankings } from './rankings/auto';
 import { scheduleStoreMetaFill } from './storeMeta';
 import { importCommunityPacksOnStart } from './community/importPacks';
@@ -493,6 +497,72 @@ app.patch('/api/collections/:id', (req, res) => {
 
 app.delete('/api/collections/:id', (req, res) => {
   res.json(deleteCollection(req.userId!, Number(req.params.id)));
+});
+
+// Membership is many-to-many: PUT adds the game to the collection, DELETE removes it.
+for (const method of ['put', 'delete'] as const) {
+  app[method]('/api/collections/:id/games/:gameId', (req, res) => {
+    const gameId = Number(req.params.gameId);
+    if (method === 'put' && !userOwnsGame(req.userId!, gameId)) {
+      sendError(res, 404, 'game.not_found');
+      return;
+    }
+    const planning = setCollectionMember(req.userId!, Number(req.params.id), gameId, method === 'put');
+    if (!planning) {
+      sendError(res, 404, 'collections.not_found');
+      return;
+    }
+    res.json(planning);
+  });
+}
+
+// ─── Steam collections (read from the local Steam client) ──────────────────
+
+function localSteamCollections(userId: number) {
+  const steamid = getCredential(userId, 'steam')?.data.steamid;
+  const path = findSteamCollectionsFile(typeof steamid === 'string' ? steamid : null);
+  if (!path) return null;
+  const file = readSteamCollections(path);
+  const owned = steamGameIdsByAppid(userId);
+  const collections = file.collections.map((collection) => {
+    const gameIds = collection.appids.flatMap((appid) => {
+      const id = owned.get(appid);
+      return id === undefined ? [] : [id];
+    });
+    return { name: collection.name, total: collection.appids.length, gameIds };
+  });
+  return { modifiedAt: file.modifiedAt, dynamic: file.dynamic, collections };
+}
+
+app.get('/api/collections/steam-local', (req, res) => {
+  const local = localSteamCollections(req.userId!);
+  if (!local) {
+    res.json({ found: false, collections: [], dynamic: [] });
+    return;
+  }
+  res.json({
+    found: true,
+    modifiedAt: local.modifiedAt,
+    dynamic: local.dynamic,
+    collections: local.collections.map(({ name, total, gameIds }) => ({ name, total, matched: gameIds.length })),
+  });
+});
+
+app.post('/api/collections/steam-local/import', (req, res) => {
+  const mode = req.body?.mode === 'replace' ? 'replace' : req.body?.mode === 'merge' ? 'merge' : null;
+  if (!mode) {
+    sendError(res, 400, 'validation.invalid', [{ field: 'mode', code: 'invalid_format' }]);
+    return;
+  }
+  const local = localSteamCollections(req.userId!);
+  if (!local) {
+    sendError(res, 404, 'collections.steam_not_found');
+    return;
+  }
+  // Collections without any game of this library would only add empty cards.
+  const items = local.collections.filter((collection) => collection.gameIds.length > 0).map(({ name, gameIds }) => ({ name, gameIds }));
+  const result = importCollections(req.userId!, items, mode);
+  res.json(result);
 });
 
 app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

@@ -103,6 +103,6 @@ export interface PatinaDb {
   guides: Record<string, string>;
   /** manual collections (franchises/series) created by the user */
   collections: GameCollection[];
-  /** appid -> id of the collection the game belongs to */
-  collectionOf: Record<string, number>;
+  /** appid -> ids of the collections the game belongs to (many-to-many) */
+  collectionsOf: Record<string, number[]>;
 }

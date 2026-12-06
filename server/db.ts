@@ -501,6 +501,31 @@ if (!hasColumn('planning', 'collection_id')) {
   db.prepare('alter table planning add column collection_id integer').run();
 }
 
+/*
+  Collection membership is many-to-many (a game can be in "Persona", "@Atlus"
+  and "!JRPG" at once). planning.collection_id is the legacy single-collection
+  link: on startup any value still there is copied into collection_games and
+  cleared, so the copy happens once and nothing is lost.
+*/
+db.exec(`
+  create table if not exists collection_games (
+    collection_id integer not null references collections(id) on delete cascade,
+    user_id integer not null references users(id) on delete cascade,
+    game_id integer not null,
+    primary key (collection_id, game_id)
+  );
+  create index if not exists idx_collection_games_user on collection_games(user_id, game_id);
+`);
+db.transaction(() => {
+  db.prepare(`
+    insert or ignore into collection_games (collection_id, user_id, game_id)
+    select p.collection_id, p.user_id, p.game_id from planning p
+    join collections c on c.id = p.collection_id and c.user_id = p.user_id
+    where p.collection_id is not null
+  `).run();
+  db.prepare('update planning set collection_id = null where collection_id is not null').run();
+})();
+
 export function parseJson<T>(raw: string | null | undefined, fallback: T): T {
   if (!raw) return fallback;
   try {
@@ -1149,11 +1174,13 @@ export function readPlanning(userId: number): PlanningRecord {
   const rows = db.prepare('select * from planning where user_id = ?').all(userId) as any[];
   const collections = db.prepare('select id, name from collections where user_id = ? order by name collate nocase')
     .all(userId) as { id: number; name: string }[];
-  const collectionIds = new Set(collections.map((collection) => collection.id));
   const result: PlanningRecord = {
     backlog: [], pinned: [], dropped: [], notes: {}, effort: {}, schedule: {}, guides: {},
-    collections, collectionOf: {},
+    collections, collectionsOf: {},
   };
+  const members = db.prepare('select collection_id, game_id from collection_games where user_id = ? order by collection_id')
+    .all(userId) as { collection_id: number; game_id: number }[];
+  for (const member of members) (result.collectionsOf[String(member.game_id)] ??= []).push(member.collection_id);
   for (const row of rows) {
     const id = String(row.game_id);
     if (row.in_backlog) result.backlog.push(id);
@@ -1163,7 +1190,6 @@ export function readPlanning(userId: number): PlanningRecord {
     if (row.effort) result.effort[id] = row.effort;
     if (row.schedule) result.schedule[id] = row.schedule;
     if (row.guide_url) result.guides[id] = row.guide_url;
-    if (row.collection_id && collectionIds.has(row.collection_id)) result.collectionOf[id] = row.collection_id;
   }
   result.backlog.sort((a, b) => {
     const ar = rows.find((row) => String(row.game_id) === a)?.backlog_order ?? 999999;
@@ -1182,7 +1208,6 @@ export function patchPlanning(userId: number, gameId: number, patch: Partial<{
   schedule: string;
   guideUrl: string;
   backlogOrder: number | null;
-  collectionId: number | null;
 }>) {
   db.prepare('insert or ignore into planning (user_id, game_id) values (?, ?)').run(userId, gameId);
   const sets: string[] = [];
@@ -1195,7 +1220,6 @@ export function patchPlanning(userId: number, gameId: number, patch: Partial<{
   if ('schedule' in patch) { sets.push('schedule = @schedule'); params.schedule = patch.schedule ?? ''; }
   if ('guideUrl' in patch) { sets.push('guide_url = @guideUrl'); params.guideUrl = patch.guideUrl ?? ''; }
   if ('backlogOrder' in patch) { sets.push('backlog_order = @backlogOrder'); params.backlogOrder = patch.backlogOrder ?? null; }
-  if ('collectionId' in patch) { sets.push('collection_id = @collectionId'); params.collectionId = patch.collectionId ?? null; }
   if (sets.length > 0) db.prepare(`update planning set ${sets.join(', ')} where user_id = @userId and game_id = @gameId`).run(params);
   return readPlanning(userId);
 }
@@ -1206,12 +1230,8 @@ export function createCollection(userId: number, name: string, gameIds: string[]
   const tx = db.transaction(() => {
     const inserted = db.prepare('insert into collections (user_id, name) values (?, ?)').run(userId, name.trim());
     const collectionId = Number(inserted.lastInsertRowid);
-    const assign = db.prepare('insert or ignore into planning (user_id, game_id) values (?, ?)');
-    const update = db.prepare('update planning set collection_id = ? where user_id = ? and game_id = ?');
-    for (const id of gameIds) {
-      assign.run(userId, Number(id));
-      update.run(collectionId, userId, Number(id));
-    }
+    const add = db.prepare('insert or ignore into collection_games (collection_id, user_id, game_id) values (?, ?, ?)');
+    for (const id of gameIds) add.run(collectionId, userId, Number(id));
   });
   tx();
   return readPlanning(userId);
@@ -1224,11 +1244,72 @@ export function renameCollection(userId: number, collectionId: number, name: str
 
 export function deleteCollection(userId: number, collectionId: number) {
   const tx = db.transaction(() => {
-    db.prepare('update planning set collection_id = null where user_id = ? and collection_id = ?').run(userId, collectionId);
+    db.prepare('delete from collection_games where user_id = ? and collection_id = ?').run(userId, collectionId);
     db.prepare('delete from collections where id = ? and user_id = ?').run(collectionId, userId);
   });
   tx();
   return readPlanning(userId);
+}
+
+/** Adds or removes one game from one of the user's collections. */
+export function setCollectionMember(userId: number, collectionId: number, gameId: number, member: boolean) {
+  const owned = db.prepare('select 1 from collections where id = ? and user_id = ?').get(collectionId, userId);
+  if (!owned) return null;
+  if (member) {
+    db.prepare('insert or ignore into collection_games (collection_id, user_id, game_id) values (?, ?, ?)').run(collectionId, userId, gameId);
+  } else {
+    db.prepare('delete from collection_games where collection_id = ? and user_id = ? and game_id = ?').run(collectionId, userId, gameId);
+  }
+  return readPlanning(userId);
+}
+
+export interface CollectionImportItem {
+  name: string;
+  gameIds: number[];
+}
+
+/**
+  Writes a batch of collections. `merge` reuses collections with the same name
+  (case-insensitive) and only adds games; `replace` first deletes every manual
+  collection of the user.
+*/
+export function importCollections(userId: number, items: CollectionImportItem[], mode: 'merge' | 'replace') {
+  let created = 0;
+  let added = 0;
+  const tx = db.transaction(() => {
+    if (mode === 'replace') {
+      db.prepare('delete from collection_games where user_id = ?').run(userId);
+      db.prepare('delete from collections where user_id = ?').run(userId);
+    }
+    const existing = new Map(
+      (db.prepare('select id, name from collections where user_id = ?').all(userId) as { id: number; name: string }[])
+        .map((row) => [row.name.trim().toLocaleLowerCase(), row.id]),
+    );
+    const insert = db.prepare('insert into collections (user_id, name) values (?, ?)');
+    const add = db.prepare('insert or ignore into collection_games (collection_id, user_id, game_id) values (?, ?, ?)');
+    for (const item of items) {
+      const key = item.name.trim().toLocaleLowerCase();
+      let collectionId = existing.get(key);
+      if (collectionId === undefined) {
+        collectionId = Number(insert.run(userId, item.name.trim()).lastInsertRowid);
+        existing.set(key, collectionId);
+        created++;
+      }
+      for (const gameId of item.gameIds) added += add.run(collectionId, userId, gameId).changes;
+    }
+  });
+  tx();
+  return { created, added, planning: readPlanning(userId) };
+}
+
+/** Steam appid → game id, for the user's owned Steam games. */
+export function steamGameIdsByAppid(userId: number): Map<string, number> {
+  const rows = db.prepare(`
+    select g.id, g.external_id from games g
+    join user_games ug on ug.game_id = g.id and ug.user_id = ?
+    where g.platform = 'steam'
+  `).all(userId) as { id: number; external_id: string }[];
+  return new Map(rows.map((row) => [String(row.external_id), row.id]));
 }
 
 export function reorderBacklog(userId: number, ids: string[]) {
@@ -1242,24 +1323,31 @@ export function reorderBacklog(userId: number, ids: string[]) {
 export function resetPlanning(userId: number, scope: 'all' | 'notes' | 'backlog') {
   if (scope === 'all') {
     db.prepare('delete from planning where user_id = ?').run(userId);
+    db.prepare('delete from collection_games where user_id = ?').run(userId);
     db.prepare('delete from collections where user_id = ?').run(userId);
   }
   else if (scope === 'notes') db.prepare("update planning set note = '' where user_id = ?").run(userId);
   else if (scope === 'backlog') db.prepare('update planning set in_backlog = 0, backlog_order = null where user_id = ?').run(userId);
 }
 
-export function importPlanning(userId: number, record: Partial<PlanningRecord>) {
+export function importPlanning(userId: number, record: Partial<PlanningRecord> & { collectionOf?: Record<string, number> }) {
   const tx = db.transaction(() => {
     db.prepare('delete from planning where user_id = ?').run(userId);
+    db.prepare('delete from collection_games where user_id = ?').run(userId);
     db.prepare('delete from collections where user_id = ?').run(userId);
     const collectionIdMap = new Map<number, number>();
     for (const collection of record.collections ?? []) {
       const inserted = db.prepare('insert into collections (user_id, name) values (?, ?)').run(userId, collection.name);
       collectionIdMap.set(collection.id, Number(inserted.lastInsertRowid));
     }
-    Object.entries(record.collectionOf ?? {}).forEach(([id, oldCollectionId]) => {
-      const collectionId = collectionIdMap.get(Number(oldCollectionId));
-      if (collectionId) patchPlanning(userId, Number(id), { collectionId });
+    // Files exported before many-to-many carry `collectionOf` (one id per game).
+    const memberships: Record<string, unknown> = { ...(record.collectionOf ?? {}), ...(record.collectionsOf ?? {}) };
+    const add = db.prepare('insert or ignore into collection_games (collection_id, user_id, game_id) values (?, ?, ?)');
+    Object.entries(memberships).forEach(([id, value]) => {
+      for (const oldCollectionId of Array.isArray(value) ? value : [value]) {
+        const collectionId = collectionIdMap.get(Number(oldCollectionId));
+        if (collectionId) add.run(collectionId, userId, Number(id));
+      }
     });
     (record.backlog ?? []).forEach((id, index) => patchPlanning(userId, Number(id), { inBacklog: true, backlogOrder: index }));
     (record.pinned ?? []).forEach((id) => patchPlanning(userId, Number(id), { pinned: true }));

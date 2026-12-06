@@ -541,7 +541,7 @@ function ExportTab({ db, refresh, exportDb, flash }: {
   const payload = useMemo(() => {
     const out: Record<string, unknown> = {
       backlog: db.backlog, pinned: db.pinned, dropped: db.dropped, effort: db.effort, schedule: db.schedule,
-      collections: db.collections, collectionOf: db.collectionOf,
+      collections: db.collections, collectionsOf: db.collectionsOf,
     };
     if (includeNotes) out.notes = db.notes;
     if (includeGuides) out.guides = db.guides;

@@ -10,6 +10,8 @@ import {
 import { franchisesFromTitle, isExcludedTitle, normalizeKey, resolveName, sagaSeedOf, stripDecorations } from './rules';
 import { loadPacks } from '../community/packs';
 import { parseSteamStoreItems } from '../steamStoreMeta';
+import { accountIdOf, parseSteamCollections } from './steamLocal';
+import { collectionDisplayName, collectionGroupOf } from '../../src/lib/collectionGroups';
 
 let failures = 0;
 function check(name: string, cond: boolean, detail = '') {
@@ -278,6 +280,41 @@ console.log('\n— Fixture: 257 real Steam apps —');
   check('CD Projekt Red / FromSoftware / SEGA with display override', count(companies, 'CD Projekt Red') >= 2 && count(companies, 'FromSoftware') >= 2 && count(companies, 'SEGA') >= 2);
   check('every collection has >= 2 groups', [...franchises, ...companies].every((c) => c.groupCount >= 2));
   check('ordered by groupCount desc', companies.every((c, i) => i === 0 || companies[i - 1].groupCount >= c.groupCount));
+}
+
+console.log('\n— Steam local collections —');
+{
+  const entry = (value: unknown, extra: Record<string, unknown> = {}) => ({ key: '', timestamp: 1, value: JSON.stringify(value), ...extra });
+  const raw = JSON.stringify([
+    ['user-collections.favorite', entry({ id: 'favorite', name: 'Favoritos', added: [10] })],
+    ['user-collections.hidden', entry({ id: 'hidden', name: 'Ocultos', added: [11] })],
+    ['user-collections.uc-a', entry({ id: 'uc-a', name: 'Persona', added: [1687950, 1113000, 1113000, -1, 'x'], removed: [] })],
+    ['user-collections.uc-b', entry({ id: 'uc-b', name: '#Platináveis', filterSpec: { nFormatVersion: 2 } })],
+    ['user-collections.uc-c', { key: '', timestamp: 1, is_deleted: true }],
+    ['user-collections.uc-d', entry({ id: 'uc-d', name: '  ', added: [1] })],
+    ['user-collections.uc-e', entry({ id: 'uc-e', name: '!JRPG', added: [1687950] })],
+    ['showcases.1', entry({ name: 'not a collection', added: [1] })],
+  ]);
+  const parsed = parseSteamCollections(raw);
+  const names = parsed.collections.map((c) => c.name);
+  check('static collections only, sorted', JSON.stringify(names) === JSON.stringify(['!JRPG', 'Persona']), names.join('|'));
+  check('appids deduplicated, invalid dropped', JSON.stringify(parsed.collections.find((c) => c.name === 'Persona')?.appids) === JSON.stringify(['1687950', '1113000']));
+  check('dynamic collections listed apart', JSON.stringify(parsed.dynamic) === JSON.stringify(['#Platináveis']));
+  check('favourites and hidden are skipped', !names.includes('Favoritos') && !names.includes('Ocultos'));
+  check('broken JSON yields nothing', parseSteamCollections('{nope').collections.length === 0 && parseSteamCollections('{}').collections.length === 0);
+  check('SteamID64 → account id', accountIdOf('76561198155545433') === '195279705');
+  check('invalid SteamID64 → null', accountIdOf('123') === null && accountIdOf('abc') === null);
+}
+
+console.log('\n— Collection groups (name prefix) —');
+{
+  check('"!" is a genre', collectionGroupOf('!JRPG') === 'genre');
+  check('"@" is a studio', collectionGroupOf('@FromSoftware') === 'studio');
+  check('"#" and "##" are status', collectionGroupOf('#100%') === 'status' && collectionGroupOf('##Platinando') === 'status');
+  check('no prefix is a franchise', collectionGroupOf('Final Fantasy') === 'franchise' && collectionGroupOf('  GTA') === 'franchise');
+  check('display name drops the prefix', collectionDisplayName('##Platinando') === 'Platinando' && collectionDisplayName('!Ação & Aventura') === 'Ação & Aventura');
+  check('franchise names stay as they are', collectionDisplayName("Assassin's Creed") === "Assassin's Creed");
+  check('a bare prefix keeps the name', collectionDisplayName('#') === '#');
 }
 
 console.log(`\n${failures === 0 ? '✅ all passed' : `❌ ${failures} failure(s)`}`);

@@ -292,6 +292,28 @@ export function deleteCollectionApi(id: number) {
   return apiFetch<PatinaDb>(`/api/collections/${id}`, { method: 'DELETE' });
 }
 
+export function setCollectionMemberApi(id: number, gameId: string, member: boolean) {
+  return apiFetch<PatinaDb>(`/api/collections/${id}/games/${gameId}`, { method: member ? 'PUT' : 'DELETE' });
+}
+
+export interface SteamLocalCollections {
+  found: boolean;
+  modifiedAt?: string;
+  dynamic: string[];
+  collections: { name: string; total: number; matched: number }[];
+}
+
+export function fetchSteamLocalCollections() {
+  return apiFetch<SteamLocalCollections>('/api/collections/steam-local');
+}
+
+export function importSteamCollectionsApi(mode: 'merge' | 'replace') {
+  return apiFetch<{ created: number; added: number; planning: PatinaDb }>('/api/collections/steam-local/import', {
+    method: 'POST',
+    body: JSON.stringify({ mode }),
+  });
+}
+
 export function reorderBacklogApi(order: string[]) {
   return apiFetch<PatinaDb>('/api/planning/backlog/reorder', {
     method: 'POST',

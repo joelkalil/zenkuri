@@ -68,7 +68,7 @@ export default function Library() {
   const { formatNumber, plural } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const { gamesWithStats, loading, error, completionMap } = useSteam();
-  const { db, toggleBacklog, togglePinned, createCollection, renameCollection, deleteCollection, setCollection } = useLocalDb();
+  const { db, toggleBacklog, togglePinned, createCollection, renameCollection, deleteCollection, setCollectionMember, importSteamCollections } = useLocalDb();
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<SortMode>('name');
   const storageKey = STORAGE_PREFIX + searchParams.toString();
@@ -284,9 +284,9 @@ export default function Library() {
         ) : isCollections ? (
           <CollectionsView
             games={filtered} completionMap={completionMap}
-            collections={db.collections} collectionOf={db.collectionOf}
+            collections={db.collections} collectionsOf={db.collectionsOf}
             onCreate={createCollection} onRename={renameCollection}
-            onDelete={deleteCollection} onAssign={setCollection}
+            onDelete={deleteCollection} onToggle={setCollectionMember} onImportSteam={importSteamCollections}
           />
         ) : layout === 'list' ? (
           <div className="lib-table" role="table" aria-label={t('table.label')}>

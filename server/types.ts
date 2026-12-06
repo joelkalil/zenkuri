@@ -56,8 +56,8 @@ export interface PlanningRecord {
   guides: Record<string, string>;
   /** the user's manual collections (franchises/series) */
   collections: { id: number; name: string }[];
-  /** game_id -> id of the collection the game belongs to */
-  collectionOf: Record<string, number>;
+  /** game_id -> ids of the collections the game belongs to (many-to-many) */
+  collectionsOf: Record<string, number[]>;
 }
 
 export interface CompletionHistoryItem {

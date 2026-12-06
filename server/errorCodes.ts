@@ -32,6 +32,8 @@ export const API_ERROR_CODES = [
   'sync.in_progress',
   'game.not_found',
   'collections.name_required',
+  'collections.not_found',
+  'collections.steam_not_found',
   'plan.not_found',
   'plan.item_not_found',
   'plan.already_exists',
