@@ -52,6 +52,12 @@ export default function Stats() {
     const [y, m] = month.split('-').map(Number);
     return m === 1 ? String(y) : monthShortName(locale, m - 1);
   };
+  /** Long series: one tick per year (January) so labels never repeat; the tooltip keeps month + year. */
+  const trendPoint = (month: string, value: number, length: number) => {
+    const [y, m] = month.split('-').map(Number);
+    const label = `${monthShortName(locale, m - 1)} ${y}`;
+    return length > 18 ? { label, value, tick: m === 1 ? String(y) : '' } : { label: monthLabel(month), value };
+  };
 
   function selectTab(next: Tab) {
     setSearchParams(next === 'overview' ? {} : { tab: next }, { replace: true });
@@ -78,7 +84,7 @@ export default function Stats() {
 
   if (failure) {
     return (
-      <div className="page page-panels st">
+      <div className={tab === 'rarity' ? 'page page-panels st st-rarity' : 'page page-panels st'}>
         {header}
         <p role="alert" className="text-sm text-zk-danger">{t('errors.load')}: {describe(failure)}</p>
       </div>
@@ -143,7 +149,7 @@ export default function Stats() {
             <SectionHead number="02" title={t('overview.trend')} sub={t('overview.trendSub')} />
             <LineChart
               ariaLabel={t('overview.trend')}
-              data={stats.monthly.map((m) => ({ label: monthLabel(m.month), value: m.avgCompletion }))}
+              data={stats.monthly.map((m) => trendPoint(m.month, m.avgCompletion, stats.monthly.length))}
               labelEvery={Math.max(1, Math.ceil(stats.monthly.length / 8))}
               domain={[0, 100]}
               format={pct}

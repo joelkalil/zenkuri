@@ -143,46 +143,48 @@ export function SideNav() {
         {NAV_FOOTER.map((item) => renderItem(item))}
         <SyncButton />
         {level && <LevelChip level={level} compact={!expanded} />}
-        <div
-          ref={profileRef}
-          className="profile-control"
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setProfileOpen(false);
-          }}
-        >
-          <button
-            ref={triggerRef}
-            type="button"
-            className="sidenav-item sidenav-profile"
-            aria-label={t('shell.profile.openMenu')}
-            aria-haspopup="true"
-            aria-expanded={profileOpen}
-            aria-controls="profile-panel"
-            title={expanded ? undefined : displayName}
-            onClick={() => setProfileOpen(!profileOpen)}
+        <div className="sidenav-foot-row">
+          <div
+            ref={profileRef}
+            className="profile-control"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setProfileOpen(false);
+            }}
           >
-            <span className="profile-avatar">{(user?.displayName ?? 'Z').charAt(0).toUpperCase()}</span>
-            <span className="sidenav-label">{displayName}</span>
-          </button>
-          {profileOpen && (
-            <div id="profile-panel" className="popover profile-panel">
-              <ProfileMenu onNavigate={() => setProfileOpen(false)} />
-            </div>
+            <button
+              ref={triggerRef}
+              type="button"
+              className="sidenav-item sidenav-profile"
+              aria-label={t('shell.profile.openMenu')}
+              aria-haspopup="true"
+              aria-expanded={profileOpen}
+              aria-controls="profile-panel"
+              title={expanded ? undefined : displayName}
+              onClick={() => setProfileOpen(!profileOpen)}
+            >
+              <span className="profile-avatar">{(user?.displayName ?? 'Z').charAt(0).toUpperCase()}</span>
+              <span className="sidenav-label">{displayName}</span>
+            </button>
+            {profileOpen && (
+              <div id="profile-panel" className="popover profile-panel">
+                <ProfileMenu onNavigate={() => setProfileOpen(false)} />
+              </div>
+            )}
+          </div>
+          {wide && (
+            <button
+              type="button"
+              className="sidenav-item sidenav-toggle"
+              aria-controls="sidenav"
+              aria-expanded={expanded}
+              aria-label={expanded ? t('shell.sidebar.collapse') : t('shell.sidebar.expand')}
+              title={expanded ? t('shell.sidebar.collapse') : t('shell.sidebar.expand')}
+              onClick={toggle}
+            >
+              {expanded ? <PanelLeftClose size={18} strokeWidth={1.75} aria-hidden="true" /> : <PanelLeftOpen size={18} strokeWidth={1.75} aria-hidden="true" />}
+            </button>
           )}
         </div>
-        {wide && (
-          <button
-            type="button"
-            className="sidenav-item sidenav-toggle"
-            aria-controls="sidenav"
-            aria-expanded={expanded}
-            aria-label={expanded ? t('shell.sidebar.collapse') : t('shell.sidebar.expand')}
-            title={expanded ? t('shell.sidebar.collapse') : t('shell.sidebar.expand')}
-            onClick={toggle}
-          >
-            {expanded ? <PanelLeftClose size={18} strokeWidth={1.75} aria-hidden="true" /> : <PanelLeftOpen size={18} strokeWidth={1.75} aria-hidden="true" />}
-          </button>
-        )}
       </div>
     </aside>
   );

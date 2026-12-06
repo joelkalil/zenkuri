@@ -58,9 +58,15 @@
   .plan-lines dd { color: var(--color-gray-100); min-width: 0; }
   .plan-lines .dim { color: var(--color-gray-400); }
   .plan-lines .dim > a { color: var(--color-violet-400); text-decoration: underline; text-underline-offset: 2px; }
-  .plan-queue { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
-  .plan-queue a { color: inherit; text-decoration: none; }
-  .plan-queue a:hover { color: var(--color-violet-400); }
+  /* Queue: one row per game (cover, name, progress), like the Recentes ledger beside it. */
+  .plan-queue { display: grid; list-style: none; margin: -0.375rem 0; padding: 0; }
+  .plan-queue-row { display: grid; grid-template-columns: 1rem 28px minmax(0, 1fr) 9rem; align-items: center; gap: 0.75rem; min-height: 44px; padding-block: 0.375rem; color: inherit; text-decoration: none; transition: background var(--motion-fast); }
+  .plan-queue li + li .plan-queue-row { border-top: 1px solid var(--color-gray-800); }
+  .plan-queue-row:hover { background: var(--glass-hover); }
+  .plan-queue-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .plan-queue-row:hover .plan-queue-name { color: var(--color-violet-400); }
+  .plan-queue-prog { display: flex; align-items: center; gap: 0.625rem; justify-content: flex-end; font-size: 0.8125rem; }
+  .plan-queue-prog .bar { flex: 1 1 auto; }
 
   /* 04 · Recent: dense table */
   .ledger { width: 100%; }
@@ -112,6 +118,8 @@
     .now { gap: 1rem; }
     .now-also { display: none; }
     .plan-lines { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .plan-queue-row { grid-template-columns: 1rem 28px minmax(0, 1fr) auto; }
+    .plan-queue-prog .bar { display: none; }
     .ledger-head { display: none; }
     .ledger-row { grid-template-columns: minmax(0, 1fr) 7rem; grid-template-areas: "game prog"; min-height: 56px; }
     .ledger-row .ledger-plat, .ledger-row .ledger-time { display: none; }

@@ -42,11 +42,12 @@ check('en one', selectPlural('en', forms, 1) === '{count} item');
 check('en other', selectPlural('en', forms, 2) === '{count} items');
 check('en zero falls to other', selectPlural('en', forms, 0) === '{count} items');
 check('pt-BR one', selectPlural('pt-BR', forms, 1) === '{count} item');
-check('pt-BR zero is "one" (CLDR)', selectPlural('pt-BR', forms, 0) === '{count} item');
+check('pt-BR zero reads as plural ("0 dias", not "0 dia")', selectPlural('pt-BR', forms, 0) === '{count} items');
 check('pt-BR other', selectPlural('pt-BR', forms, 5) === '{count} items');
 check('explicit zero wins', selectPlural('en', { ...forms, zero: 'none' }, 0) === 'none');
 check('missing category falls back to other', selectPlural('en', { one: 'a', other: 'b' }, 3) === 'b');
 check('plural() formats count per locale', createI18n('pt-BR').plural('rankings.reasons.remaining', 1200) === '1.200 conquistas restantes');
+check('plural() zero is plural in pt-BR', createI18n('pt-BR').plural('rankings.reasons.remaining', 0) === '0 conquistas restantes');
 check('plural() singular', createI18n('en').plural('rankings.reasons.remaining', 1) === '1 achievement left');
 
 console.log('\n— Detection —');

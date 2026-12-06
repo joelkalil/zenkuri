@@ -855,7 +855,7 @@ export function listGames(userId: number, platform?: Platform): ApiGame[] {
     select distinct g.platform
     from user_games ug
     join games g on g.id = ug.game_id
-    where ug.user_id = ? and g.group_id = ? and g.id != ?
+    where ug.user_id = ? and g.group_id = ? and g.id != ? and g.platform != ?
     order by g.platform
   `);
 
@@ -910,7 +910,7 @@ export function listGames(userId: number, platform?: Platform): ApiGame[] {
         percent,
       },
       metadata,
-      relatedPlatforms: (relatedStmt.all(userId, row.group_id, row.id) as { platform: Platform }[]).map((item) => item.platform),
+      relatedPlatforms: (relatedStmt.all(userId, row.group_id, row.id, row.platform) as { platform: Platform }[]).map((item) => item.platform),
     };
   });
 }

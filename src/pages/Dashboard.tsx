@@ -308,9 +308,17 @@ function PlanSummary({ queue, completionOf }: { queue: Game[]; completionOf: (ga
               const c = completionOf(game);
               return (
                 <li key={game.appid}>
-                  <span className="num dim">{index + 1}</span>{' '}
-                  <Link to={`/game/${game.appid}`} state={fromToday}>{game.name}</Link>
-                  {c && <span className="num dim"> {c.percent}%</span>}
+                  <Link to={`/game/${game.appid}`} state={fromToday} className="plan-queue-row">
+                    <span className="num dim">{index + 1}</span>
+                    <GameCover game={game} portrait className="ledger-cover" imgClassName="object-cover" />
+                    <span className="plan-queue-name">{game.name}</span>
+                    {c ? (
+                      <span className="plan-queue-prog">
+                        <ProgressBar className="bar" percent={c.percent} />
+                        <span className="num">{c.percent}%</span>
+                      </span>
+                    ) : <span className="plan-queue-prog dim">—</span>}
+                  </Link>
                 </li>
               );
             })}
