@@ -8,7 +8,7 @@
   .crumb { display: inline-flex; align-items: center; gap: 0.25rem; width: fit-content; min-height: 28px; color: var(--color-gray-400); font-size: 0.8125rem; text-decoration: none; transition: color var(--motion-fast); }
   .crumb:hover { color: var(--color-violet-400); }
 
-  .jogo-head { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto; grid-template-areas: 'cover main stamp numbers' 'cover actions stamp numbers'; gap: 0.5rem 1.25rem; align-items: start; padding: 1rem; border-radius: var(--radius-panel); background: var(--glass-panel); box-shadow: inset 0 0 0 1px var(--glass-border); }
+  .jogo-head { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto; grid-template-areas: 'cover main stamp numbers' 'cover actions stamp numbers'; gap: 0.5rem 1.25rem; align-items: start; padding: var(--card-pad-y) var(--card-pad-x); border-radius: var(--radius-shell); background: var(--panel-bg); box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px var(--glass-border), var(--glass-shadow); }
   /* art as background: header strip only, low opacity, no gradient */
   .jogo-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: var(--backdrop-opacity); }
   .jogo-cover { grid-area: cover; width: 72px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--radius-cover); background: var(--glass-fill); }
@@ -30,11 +30,11 @@
     .jogo-head[data-stamp="false"] { grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-areas: 'cover main numbers' 'cover actions numbers'; }
   }
 
-  .jogo-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; border-bottom: 1px solid var(--color-gray-800); }
+  .jogo-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
   .jogo-filters { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.25rem; }
   .jogo-filters .field { width: auto; height: 32px; padding-right: 0.5rem; cursor: pointer; }
 
-  .jogo-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem; align-items: start; }
+  .jogo-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--stage-pad); align-items: start; }
   .jogo-body { min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
   .jogo-body .section-head { margin-bottom: 0.25rem; }
 
@@ -85,7 +85,7 @@
   .jogo-activity img { width: 40px; height: 40px; border-radius: 2px; object-fit: cover; }
 
   @media (max-width: 1099px) {
-    .jogo-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .jogo-layout { grid-template-columns: minmax(0, 1fr); }
     .ficha { position: static; }
     .ficha-summary { display: flex; align-items: baseline; gap: 0.625rem; padding-block: 0.75rem; border-top: 1px solid var(--color-gray-800); cursor: pointer; list-style: none; }
     .ficha-summary::-webkit-details-marker { display: none; }

@@ -420,7 +420,8 @@ export default function Rankings() {
   const noGames = !gamesLoading && games.length === 0;
 
   return (
-    <div className="page">
+    <div className="page page-panels">
+      <div className="page-top">
       <header className="page-head">
         <div>
           <span className="page-eyebrow">{t('page.eyebrow')}</span>
@@ -450,9 +451,10 @@ export default function Rankings() {
           <button type="button" aria-pressed={active === CURATED_TAB} onClick={() => selectTab(CURATED_TAB)} className="subtab">{t('lists.essentials.label')}</button>
         </div>
       </div>
+      </div>
 
-      <div className="grid items-start gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0">
+      <div className="on-stage grid items-start gap-[var(--stage-pad)] xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="panel min-w-0">
           {active === CURATED_TAB ? (
             <CuratedList gamesByKey={gamesByKey} notes={notes} />
           ) : noGames ? (
@@ -466,7 +468,7 @@ export default function Rankings() {
           )}
         </div>
 
-        <aside className="space-y-8 xl:sticky xl:top-0">
+        <aside className="panel space-y-8 xl:sticky xl:top-0">
           {historyLoading ? (
             <div className="h-80 animate-pulse rounded-sm bg-glass-fill" />
           ) : (

@@ -217,7 +217,8 @@ export default function Library() {
   }
 
   return (
-    <div className="page biblioteca">
+    <div className="page page-panels biblioteca">
+      <div className="lib-top">
       <header className="lib-head">
         <h1 className="lib-title">
           {isCollections ? t('title.collections') : t('title.library')}
@@ -268,6 +269,8 @@ export default function Library() {
           </span>}
         </div>
       )}
+
+      </div>
 
       {error && <p role="alert" className="text-sm text-zk-danger">{error}</p>}
 

@@ -224,8 +224,8 @@ export default function GameDetail() {
   const trophyCountLabel = trophyFilter === 'all' ? displayTotal : trophyFilter === 'earned' ? earnedCount : displayTotal - earnedCount;
 
   return (
-    <div className="page jogo">
-      <Link to={back.to} className="crumb"><ChevronLeft size={14} aria-hidden="true" />{back.label}</Link>
+    <div className="page page-panels jogo">
+      <Link to={back.to} className="crumb on-stage"><ChevronLeft size={14} aria-hidden="true" />{back.label}</Link>
 
       <header className="jogo-head" data-stamp={Boolean(stamp)} aria-label={t('summaryLabel')}>
         {/* art that is too small looks blurry when stretched; a plain background is better */}
@@ -316,8 +316,8 @@ export default function GameDetail() {
         )}
       </div>
 
-      <div className="jogo-layout">
-        <div className="jogo-body">
+      <div className="jogo-layout on-stage">
+        <div className="jogo-body panel">
           {error && <p role="alert" className="py-2 text-sm text-zk-danger">{error}</p>}
 
           {tab === DETAIL_TAB.TROPHIES && (
@@ -387,7 +387,7 @@ export default function GameDetail() {
           )}
         </div>
 
-        <aside className="ficha" aria-label={t('sheet.label')}>
+        <aside className="ficha panel" aria-label={t('sheet.label')}>
           <details open={isWide}>
             <summary className="ficha-summary"><span className="num text-gray-600">03 ·</span><span className="font-display text-xl font-bold">{t('sheet.summary')}</span></summary>
             <div className="ficha-body">

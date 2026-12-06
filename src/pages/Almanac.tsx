@@ -121,7 +121,8 @@ export default function Almanac() {
   const n = (value: number) => formatNumber(value);
 
   return (
-    <div className="page page-narrow almanac">
+    <div className="page page-panels almanac">
+      <div className="page-top">
       <header className="page-head">
         <div>
           <Link to="/hall" className="page-eyebrow no-print hover:text-gray-100">{t('backToHall')}</Link>
@@ -139,14 +140,16 @@ export default function Almanac() {
         </div>
       </header>
 
-      {error && <p role="alert" className="border-l-2 border-zk-danger py-1 pl-3 text-sm text-zk-danger">{error}</p>}
+      {error && <p role="alert" className="mt-3 border-l-2 border-zk-danger py-1 pl-3 text-sm text-zk-danger">{error}</p>}
 
-      <p className="lede" aria-label={t('summaryLabel', { year })}>
+      <p className="lede mt-4" aria-label={t('summaryLabel', { year })}>
         {t('summary.in')} <strong>{year}</strong>: <span className="num">{n(stats.total)}</span> {t.plural('summary.achievements', stats.total)},
         {' '}<span className="num">{stats.platinums}</span> {t.plural('summary.platinums', stats.platinums)},
         {' '}<span className="num">{stats.perfects}</span> {t.plural('summary.perfects', stats.perfects)}.
         {stats.busiest && <> {t('summary.busiestDay')} {busiestLabel} (<span className="num">{stats.busiest.count}</span>).</>}
       </p>
+
+      </div>
 
       <section aria-labelledby="al-heat">
         <SectionHead className="sh-wrap"
@@ -161,8 +164,8 @@ export default function Almanac() {
         )}
       </section>
 
-      <div className="grid items-start gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <section aria-labelledby="al-done">
+      <div className="on-stage grid items-start gap-[var(--stage-pad)] lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <section className="panel" aria-labelledby="al-done">
           <SectionHead className="sh-wrap" number="02" title={<span id="al-done">{t('completions.title', { year })}</span>} sub={t('completions.inYear', { count: yearCompletions.length })} />
           {yearCompletions.length === 0 ? (
             <p className="py-6 text-sm text-gray-500">{t('completions.empty')}</p>
@@ -193,7 +196,7 @@ export default function Almanac() {
           )}
         </section>
 
-        <aside className="space-y-8">
+        <aside className="panel space-y-8">
           {stats.rarest && (
             <section>
               <SectionHead className="sh-wrap" number="03" title={t('rarest.title')} />

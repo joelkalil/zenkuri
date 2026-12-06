@@ -90,7 +90,8 @@ export default function Community() {
   const { spaces, publications, loading, error, retry } = useCommunity();
 
   return (
-    <div className="page page-narrow">
+    <div className="page page-panels page-narrow">
+      <div className="page-top">
       <header className="page-head">
         <div>
           <span className="page-eyebrow">{t('eyebrow')}</span>
@@ -105,6 +106,7 @@ export default function Community() {
       <p className="cm-how">
         <RichText text={t('how')} codeClassName="" />
       </p>
+      </div>
 
       {loading ? (
         <div className="space-y-3" aria-busy="true">

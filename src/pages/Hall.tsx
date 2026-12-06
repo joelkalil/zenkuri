@@ -120,7 +120,8 @@ export default function Hall() {
   const error = failure === null ? null : describe(failure, 'hall.errors.load');
 
   return (
-    <div className="page hall">
+    <div className="page page-panels hall">
+      <div className="hall-top">
       <header>
         <div className="hall-head">
           <h1 className="hall-title">{t('title')}</h1>
@@ -147,6 +148,8 @@ export default function Hall() {
             </button>
           ))}
         </div>
+      </div>
+
       </div>
 
       {error && <p role="alert" className="text-sm text-zk-danger">{error}</p>}
